@@ -210,6 +210,24 @@
         display: none;
       }
       body.editing .tile .del { display: block; }
+      .tile .edt {
+        position: absolute;
+        top: -9px;
+        left: -9px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        background: #0a1c2c;
+        color: var(--cyan);
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        display: none;
+        z-index: 3;
+      }
+      body.editing .tile .edt { display: block; }
       body.editing #myTiles .tile { border-style: dashed; }
       .tile .mv {
         position: absolute;
@@ -349,6 +367,14 @@
         cursor: pointer;
       }
       form.add .err { min-height: 18px; margin-top: 10px; font-size: 13px; color: #ff9db1; }
+      form.add .form-title {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--ink);
+      }
+      form.add .form-title span { color: var(--cyan); }
 
       footer {
         margin-top: 38px;
@@ -386,7 +412,7 @@
           <button type="button" id="addBtn" aria-expanded="false">＋ 添加</button>
         </div>
       </div>
-      <p class="edit-hint" id="editHint">挪位置：按住格子拖到想要的地方松手就行；拖不动时，点格子左下角 ←、右下角 → 也能一步步挪。排好后点「完成」，顺序会自动存下来。上面 GitHub 那排是固定的，不用管。</p>
+      <p class="edit-hint" id="editHint">改内容：点格子左上角的 ✎，就能改这个书签的名字和网址，改完点「保存修改」。挪位置：按住格子拖到想要的地方松手就行；拖不动时，点格子左下角 ←、右下角 → 也能一步步挪。删书签点右上角 ×。都弄好后点「完成」，会自动存下来。上面 GitHub 那排是固定的，不用管。</p>
       <div class="tiles" id="myTiles"></div>
       <p class="empty" id="emptyNote">这里是空的——点右上角「＋ 添加」，把你常去的网站加进来，名字和网址都由你定。</p>
 
@@ -400,6 +426,19 @@
           <button type="button" class="cancel" id="cancelAdd">取消</button>
         </div>
         <div class="err" id="addErr" role="alert"></div>
+      </form>
+
+      <form class="add" id="editForm">
+        <p class="form-title">编辑书签 <span id="editWho"></span></p>
+        <label for="edName">名字</label>
+        <input id="edName" type="text" autocomplete="off" />
+        <label for="edUrl">网址</label>
+        <input id="edUrl" type="text" autocomplete="off" autocapitalize="off" />
+        <div class="row">
+          <button type="submit" class="save">保存修改</button>
+          <button type="button" class="cancel" id="cancelEdit">取消</button>
+        </div>
+        <div class="err" id="editErr" role="alert"></div>
       </form>
 
       <footer>书签只存在这台设备这个浏览器里，清除浏览器数据会一并清掉</footer>
@@ -506,8 +545,32 @@
         if (m && m.length >= 2 && t.indexOf(m[0]) === 0) return (m[0] + m[1]).toUpperCase();
         return t.charAt(0).toUpperCase();
       }
+      var editingIdx = -1;
+      function setEditOpen(idx) {
+        var f = D.getElementById("editForm");
+        if (!f) return;
+        if (idx < 0 || idx >= mine.length) {
+          editingIdx = -1;
+          f.classList.remove("open");
+          return;
+        }
+        editingIdx = idx;
+        /* close the add form so the two never stack */
+        var af = D.getElementById("addForm");
+        if (af) af.classList.remove("open");
+        var ab = D.getElementById("addBtn");
+        if (ab) ab.setAttribute("aria-expanded", "false");
+        D.getElementById("edName").value = mine[idx].name;
+        D.getElementById("edUrl").value = mine[idx].url;
+        D.getElementById("editWho").textContent = "「" + mine[idx].name + "」";
+        D.getElementById("editErr").textContent = "";
+        f.classList.add("open");
+        D.getElementById("edName").focus();
+        if (f.scrollIntoView) f.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
       function moveMine(from, to) {
         if (from === to || to < 0 || to >= mine.length || from < 0 || from >= mine.length) return;
+        setEditOpen(-1);
         var it = mine.splice(from, 1)[0];
         mine.splice(to, 0, it);
         saveMine();
@@ -537,7 +600,7 @@
         myEl.innerHTML = "";
         emptyNote.style.display = mine.length ? "none" : "block";
         var hintEl = D.getElementById("editHint");
-        if (hintEl) hintEl.style.display = mine.length >= 2 ? "" : "none";
+        if (hintEl) hintEl.style.display = mine.length >= 1 ? "" : "none";
         mine.forEach(function (bm, i) {
           var a = D.createElement("a");
           a.className = "tile";
@@ -545,6 +608,16 @@
           a.setAttribute("data-index", String(i));
           var b = D.createElement("b"); b.textContent = mono(bm.name);
           var s = D.createElement("span"); s.textContent = bm.name;
+          var edt = D.createElement("button");
+          edt.type = "button";
+          edt.className = "edt";
+          edt.textContent = "✎";
+          edt.setAttribute("aria-label", "编辑书签 " + bm.name);
+          edt.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            setEditOpen(editingIdx === i ? -1 : i);
+          });
           var del = D.createElement("button");
           del.type = "button";
           del.className = "del";
@@ -553,6 +626,7 @@
           del.addEventListener("click", function (ev) {
             ev.preventDefault();
             ev.stopPropagation();
+            setEditOpen(-1);
             mine.splice(i, 1);
             saveMine();
             renderMine();
@@ -579,7 +653,7 @@
             ev.stopPropagation();
             moveMine(i, i + 1);
           });
-          a.appendChild(b); a.appendChild(s); a.appendChild(del); a.appendChild(mvL); a.appendChild(mvR);
+          a.appendChild(b); a.appendChild(s); a.appendChild(edt); a.appendChild(del); a.appendChild(mvL); a.appendChild(mvR);
           /* In manage mode a tap must not open the site, and a drag reorders. */
           a.addEventListener("click", function (ev) {
             if (D.body.classList.contains("editing")) ev.preventDefault();
@@ -628,11 +702,13 @@
         var on = D.body.classList.toggle("editing");
         editBtn.setAttribute("aria-pressed", on ? "true" : "false");
         editBtn.textContent = on ? "完成" : "管理";
+        if (!on) setEditOpen(-1);
       });
 
       var addForm = D.getElementById("addForm");
       var addBtn = D.getElementById("addBtn");
       function setAddOpen(open) {
+        if (open) setEditOpen(-1);
         addForm.classList.toggle("open", open);
         addBtn.setAttribute("aria-expanded", open ? "true" : "false");
         D.getElementById("addErr").textContent = "";
@@ -657,6 +733,25 @@
         D.getElementById("bmUrl").value = "";
         err.textContent = "";
         setAddOpen(false);
+      });
+
+      /* ---------- edit existing bookmark ---------- */
+      var editForm = D.getElementById("editForm");
+      D.getElementById("cancelEdit").addEventListener("click", function () { setEditOpen(-1); });
+      editForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = D.getElementById("editErr");
+        if (editingIdx < 0 || editingIdx >= mine.length) { setEditOpen(-1); return; }
+        var name = D.getElementById("edName").value.trim();
+        var url = D.getElementById("edUrl").value.trim();
+        if (!name) { err.textContent = "名字不能空着。"; return; }
+        if (!url) { err.textContent = "网址还没填。"; return; }
+        if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+        if (!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(url)) { err.textContent = "这个网址看着不对，检查一下再存。"; return; }
+        mine[editingIdx] = { name: name, url: url };
+        saveMine();
+        setEditOpen(-1);
+        renderMine();
       });
     </script>
   </body>
