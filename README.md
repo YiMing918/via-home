@@ -75,15 +75,9 @@ https://yiming918.github.io/via-home/
 
 ## ⑦ 苹果（iPhone）怎么用
 
-iPhone 上没有 Via 浏览器，走 Safari 这条路：
+iPhone 上**也有 Via 浏览器**（App Store 里就有），装法跟安卓**完全一样**，不用 Safari：
 
-**脚本（4 个都能用，文件还是仓库里这批）**
-1. App Store 装免费 App「Userscripts」
-2. iPhone 设置 → Safari → 扩展 → 把 Userscripts 打开
-3. 用 Safari 打开第 ② 项里的脚本链接，点安装即可（管理和开关在 Userscripts App 里）
-
-**整页主页**
-- Safari 不能把主页设成自定义网址，替代法：Safari 打开 https://yiming918.github.io/via-home/ → 点分享按钮 → 「添加到主屏幕」。桌面上会出现一个图标，点开就是主页，效果一样。
-- 主页上的「我的书签」在 iPhone 上是单独一份（存在 iPhone 的 Safari 里），跟安卓那台不互通，两台各加各的。
-
-**用不上的**：第 ③④⑤ 项（Logo 代码、壁纸、收藏样式）是安卓 Via 专属设置，iPhone 没有。
+- **整页主页**：Via 设置 → 通用 → 主页 → 选「网页」→ 填 `https://yiming918.github.io/via-home/`
+- **4 个脚本**：在 iPhone 的 Via 里打开第 ② 项的链接安装，管理在 Via 设置 → 脚本
+- **Logo 代码 / 壁纸 / 收藏样式**：同样在 Via 的「定制」里，跟安卓一样填
+- 提醒：主页上的「我的书签」是每台设备各存各的，iPhone 上要重新加一遍，跟安卓那台不互通。个别菜单位置若与安卓略有不同，在附近找一下即可。
