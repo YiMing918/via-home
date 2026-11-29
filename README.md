@@ -42,7 +42,7 @@ https://yiming918.github.io/via-home/
 
 ## ④ 壁纸 —— 备用（默认主页模式下换背景用）
 
-- 文件：仓库里的 `wallpaper.webp`（电路隧道，1152×2048）
+- 文件：仓库里的 `wallpaper.jpg`（电路隧道，1152×2048；`wallpaper.webp` 是同一张图的老格式，GitHub 里点开看不了预览，要看/要存就用 jpg 这个）
 - 放哪：先下载到手机，再到 Via **设置 → 定制 → 背景** 选这张图
 
 ## ⑤ 收藏格子样式 —— 默认主页模式下，在「定制 → 收藏」里这样设
@@ -68,7 +68,7 @@ https://yiming918.github.io/via-home/
 | `scripts/via-search-card.user.js` | 搜索卡片美化 | 同上 |
 | `scripts/via-greasyfork-style.user.js` | Greasyfork 美化 | 同上 |
 | `logo-code.html` | Logo 区展示代码（备用） | 粘到 定制 → Logo → HTML 代码 |
-| `wallpaper.webp` | 主页壁纸（备用） | 下载后在 定制 → 背景 里选 |
+| `wallpaper.jpg` / `wallpaper.webp` | 主页壁纸（备用，同一张图两种格式） | 下载后在 定制 → 背景 里选 |
 | `README.md` | 本说明 | —— |
 
 ---
