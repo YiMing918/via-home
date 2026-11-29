@@ -25,7 +25,7 @@ https://yiming918.github.io/via-home/
 
 | 脚本 | 干什么 | 在 Via 里打开这个链接装 |
 |---|---|---|
-| Via 美化全套 v2.2.0（主脚本） | 全站暗色科技风 + 点击波纹飘字 + 星星拖尾 + 樱花 + 页面样式美化（**护眼已去掉**） | https://yiming918.github.io/via-home/scripts/via-tech-style.user.js |
+| Via 美化全套 v2.2.1（主脚本） | 全站暗色科技风 + 点击波纹飘字 + 星星拖尾 + 樱花 + 页面样式美化（**护眼已去掉**） | https://yiming918.github.io/via-home/scripts/via-tech-style.user.js |
 | Via 看板娘 | 网页右下角 Live2D 看板娘（模型联网加载） | https://yiming918.github.io/via-home/scripts/via-kanban.user.js |
 | Via 搜索卡片美化 | 百度 / 必应 / 谷歌搜索结果变成圆角卡片 | https://yiming918.github.io/via-home/scripts/via-search-card.user.js |
 | Via Greasyfork 美化 | Greasyfork 网站列表卡片化 | https://yiming918.github.io/via-home/scripts/via-greasyfork-style.user.js |
@@ -63,7 +63,7 @@ https://yiming918.github.io/via-home/
 | 文件 | 用途 | 去向 |
 |---|---|---|
 | `index.html` | 整页主页本体 | 不用动，网址就是它 |
-| `scripts/via-tech-style.user.js` | 主脚本（美化全套 v2.2.0，无护眼） | 在 Via 里打开链接安装 |
+| `scripts/via-tech-style.user.js` | 主脚本（美化全套 v2.2.1，无护眼） | 在 Via 里打开链接安装 |
 | `scripts/via-kanban.user.js` | 看板娘 | 同上 |
 | `scripts/via-search-card.user.js` | 搜索卡片美化 | 同上 |
 | `scripts/via-greasyfork-style.user.js` | Greasyfork 美化 | 同上 |

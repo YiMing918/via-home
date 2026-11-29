@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化全套
 // @namespace    ym.via.techstyle
-// @version      2.2.0
+// @version      2.2.1
 // @description  美化全套：全站暗色科技风（智能排除自带黑底的网站）+ 点击特效（波纹/飘字/爱心）+ 星星拖尾 + 樱花飘落 + 页面样式美化（选中霓虹、发光滚动条、输入框光圈、图片圆角微光、代码块）。安卓 Via 与 iPhone Safari（Userscripts）通用。
 // @match        *://*/*
 // @run-at       document-start
@@ -19,6 +19,8 @@
   var STAR_TRAIL = true;  // 星星拖尾（手指滑动时带小星星）
   var SAKURA     = true;  // 樱花飘落（页面上一直有花瓣慢慢飘）
 
+  var OWN_PAGE = /(^|\.)yiming918\.github\.io$/.test(location.hostname);  // 自己的整页主页本身就是深色成品，不反色
+
   /* ---------- 滤镜（暗色/护眼）：单独一个 style，方便智能排除时调整 ---------- */
   function buildFilterCss(useDark) {
     var chain = [];
@@ -31,6 +33,7 @@
   }
   var filterStyle = null;
   function injectFilter(useDark) {
+    if (OWN_PAGE) useDark = false;
     if (!document.documentElement) return;
     if (!filterStyle) {
       filterStyle = document.createElement('style');
