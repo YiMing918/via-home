@@ -210,7 +210,44 @@
         display: none;
       }
       body.editing .tile .del { display: block; }
-      body.editing .tile { border-style: dashed; }
+      body.editing #myTiles .tile { border-style: dashed; }
+      .tile .mv {
+        position: absolute;
+        bottom: -9px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        background: #0a1c2c;
+        color: var(--cyan);
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        display: none;
+        z-index: 3;
+      }
+      .tile .mv-left { left: -9px; }
+      .tile .mv-right { right: -9px; }
+      .tile .mv[disabled] { opacity: 0.3; cursor: default; }
+      body.editing .tile .mv { display: block; }
+      body.editing #myTiles .tile { touch-action: none; }
+      .tile.dragging {
+        z-index: 6;
+        opacity: 0.94;
+        border-color: var(--cyan);
+        box-shadow: 0 10px 28px rgba(0, 229, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.6);
+      }
+      .edit-hint {
+        display: none;
+        margin: 12px 2px 0;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--ink-dim);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+        text-align: left;
+      }
+      body.editing .edit-hint { display: block; }
 
       /* ---------- my bookmarks ---------- */
       .mine-head {
@@ -349,6 +386,7 @@
           <button type="button" id="addBtn" aria-expanded="false">＋ 添加</button>
         </div>
       </div>
+      <p class="edit-hint" id="editHint">挪位置：按住格子拖到想要的地方松手就行；拖不动时，点格子左下角 ←、右下角 → 也能一步步挪。排好后点「完成」，顺序会自动存下来。上面 GitHub 那排是固定的，不用管。</p>
       <div class="tiles" id="myTiles"></div>
       <p class="empty" id="emptyNote">这里是空的——点右上角「＋ 添加」，把你常去的网站加进来，名字和网址都由你定。</p>
 
@@ -468,13 +506,43 @@
         if (m && m.length >= 2 && t.indexOf(m[0]) === 0) return (m[0] + m[1]).toUpperCase();
         return t.charAt(0).toUpperCase();
       }
+      function moveMine(from, to) {
+        if (from === to || to < 0 || to >= mine.length || from < 0 || from >= mine.length) return;
+        var it = mine.splice(from, 1)[0];
+        mine.splice(to, 0, it);
+        saveMine();
+        renderMine();
+      }
+      function targetIndexFromPoint(x, y) {
+        var first = myEl.querySelector(".tile");
+        if (!first) return mine.length - 1;
+        var rect = myEl.getBoundingClientRect();
+        var fr = first.getBoundingClientRect();
+        var gap = 10;
+        var cols = 4;
+        var cellW = fr.width + gap;
+        var cellH = fr.height + gap;
+        if (cellW <= 0 || cellH <= 0) return mine.length - 1;
+        var col = Math.floor((x - rect.left) / cellW);
+        var row = Math.floor((y - rect.top) / cellH);
+        if (col < 0) col = 0;
+        if (col > cols - 1) col = cols - 1;
+        if (row < 0) row = 0;
+        var idx = row * cols + col;
+        if (idx >= mine.length) idx = mine.length - 1;
+        if (idx < 0) idx = 0;
+        return idx;
+      }
       function renderMine() {
         myEl.innerHTML = "";
         emptyNote.style.display = mine.length ? "none" : "block";
+        var hintEl = D.getElementById("editHint");
+        if (hintEl) hintEl.style.display = mine.length >= 2 ? "" : "none";
         mine.forEach(function (bm, i) {
           var a = D.createElement("a");
           a.className = "tile";
           a.href = bm.url;
+          a.setAttribute("data-index", String(i));
           var b = D.createElement("b"); b.textContent = mono(bm.name);
           var s = D.createElement("span"); s.textContent = bm.name;
           var del = D.createElement("button");
@@ -489,7 +557,67 @@
             saveMine();
             renderMine();
           });
-          a.appendChild(b); a.appendChild(s); a.appendChild(del);
+          var mvL = D.createElement("button");
+          mvL.type = "button";
+          mvL.className = "mv mv-left";
+          mvL.textContent = "←";
+          mvL.setAttribute("aria-label", "把书签 " + bm.name + " 往前挪一位");
+          if (i === 0) mvL.disabled = true;
+          mvL.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            moveMine(i, i - 1);
+          });
+          var mvR = D.createElement("button");
+          mvR.type = "button";
+          mvR.className = "mv mv-right";
+          mvR.textContent = "→";
+          mvR.setAttribute("aria-label", "把书签 " + bm.name + " 往后挪一位");
+          if (i === mine.length - 1) mvR.disabled = true;
+          mvR.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            moveMine(i, i + 1);
+          });
+          a.appendChild(b); a.appendChild(s); a.appendChild(del); a.appendChild(mvL); a.appendChild(mvR);
+          /* In manage mode a tap must not open the site, and a drag reorders. */
+          a.addEventListener("click", function (ev) {
+            if (D.body.classList.contains("editing")) ev.preventDefault();
+          });
+          a.addEventListener("pointerdown", function (ev) {
+            if (!D.body.classList.contains("editing")) return;
+            if (ev.target && ev.target.tagName === "BUTTON") return;
+            var startX = ev.clientX, startY = ev.clientY;
+            var moved = false;
+            var lastX = ev.clientX, lastY = ev.clientY;
+            function onMove(e) {
+              lastX = e.clientX; lastY = e.clientY;
+              var dx = e.clientX - startX, dy = e.clientY - startY;
+              if (!moved && Math.sqrt(dx * dx + dy * dy) > 10) {
+                moved = true;
+                a.classList.add("dragging");
+              }
+              if (moved) {
+                a.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.04)";
+                if (e.cancelable) e.preventDefault();
+              }
+            }
+            function onEnd(e) {
+              window.removeEventListener("pointermove", onMove, true);
+              window.removeEventListener("pointerup", onEnd, true);
+              window.removeEventListener("pointercancel", onEnd, true);
+              if (!moved) return;
+              var endX = (e && typeof e.clientX === "number") ? e.clientX : lastX;
+              var endY = (e && typeof e.clientY === "number") ? e.clientY : lastY;
+              var to = targetIndexFromPoint(endX, endY);
+              a.classList.remove("dragging");
+              a.style.transform = "";
+              moveMine(i, to);
+            }
+            window.addEventListener("pointermove", onMove, true);
+            window.addEventListener("pointerup", onEnd, true);
+            window.addEventListener("pointercancel", onEnd, true);
+          });
           myEl.appendChild(a);
         });
       }
