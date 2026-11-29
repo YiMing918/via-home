@@ -1,0 +1,11 @@
+<!-- Via 设置 → 定制 → Logo → HTML 代码：把本文件全部内容粘进去（主页为「默认」模式时显示；整页主页模式下不显示） -->
+<div style="text-align:center;padding:6px 0 2px">
+<div id="vmq" style="color:#8fb8cc;font-size:13px;letter-spacing:3px"></div>
+<div id="vmt" style="font-size:56px;font-weight:900;letter-spacing:2px;line-height:1.2;background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;color:transparent"></div>
+<div id="vmd" style="color:#a9cbe0;font-size:14px"></div>
+<div style="height:5px;background:rgba(255,255,255,.12);border-radius:5px;margin:14px 10px 5px;overflow:hidden"><i id="vmb" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#00e5ff,#7c4dff);border-radius:5px"></i></div>
+<div style="font-size:10px;color:#5f8299;letter-spacing:3px">DAY PROGRESS <span id="vmn"></span></div>
+</div>
+<script>
+(function(){var Q=["桃红复含宿雨，柳绿更带朝烟。","长风破浪会有时，直挂云帆济沧海。","不畏浮云遮望眼，自缘身在最高层。","海内存知己，天涯若比邻。"];document.getElementById('vmq').textContent=Q[Math.random()*Q.length|0];function p(n){return(n<10?'0':'')+n}function f(){var d=new Date(),h=d.getHours(),pc=(h*3600+d.getMinutes()*60+d.getSeconds())/864;document.getElementById('vmt').innerHTML=p(h)+':'+p(d.getMinutes())+'<span style="font-size:24px">:'+p(d.getSeconds())+'</span>';document.getElementById('vmd').textContent=(h<12?'上午好':h<18?'下午好':'晚上好')+' · '+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()];document.getElementById('vmb').style.width=pc+'%';document.getElementById('vmn').textContent=pc.toFixed(1)+'%'}f();setInterval(f,1000)})();
+</script>
