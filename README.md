@@ -70,3 +70,20 @@ https://yiming918.github.io/via-home/
 | `logo-code.html` | Logo 区展示代码（备用） | 粘到 定制 → Logo → HTML 代码 |
 | `wallpaper.webp` | 主页壁纸（备用） | 下载后在 定制 → 背景 里选 |
 | `README.md` | 本说明 | —— |
+
+---
+
+## ⑦ 苹果（iPhone）怎么用
+
+iPhone 上没有 Via 浏览器，走 Safari 这条路：
+
+**脚本（4 个都能用，文件还是仓库里这批）**
+1. App Store 装免费 App「Userscripts」
+2. iPhone 设置 → Safari → 扩展 → 把 Userscripts 打开
+3. 用 Safari 打开第 ② 项里的脚本链接，点安装即可（管理和开关在 Userscripts App 里）
+
+**整页主页**
+- Safari 不能把主页设成自定义网址，替代法：Safari 打开 https://yiming918.github.io/via-home/ → 点分享按钮 → 「添加到主屏幕」。桌面上会出现一个图标，点开就是主页，效果一样。
+- 主页上的「我的书签」在 iPhone 上是单独一份（存在 iPhone 的 Safari 里），跟安卓那台不互通，两台各加各的。
+
+**用不上的**：第 ③④⑤ 项（Logo 代码、壁纸、收藏样式）是安卓 Via 专属设置，iPhone 没有。
