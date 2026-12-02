@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 套装：纯文字套（Via 美化主页变体） -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Via 主页 · 纯文字套</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1c1917; --dim: #57534e; --faint: #a8a29e;
+        --acc: #b45309; --acc-rgb: 180,83,9;
+        --line: #e7e2d9; --field: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        font-family: Georgia, "Songti SC", "STSong", "SimSun", serif;
+        background: #faf9f6;
+        color: var(--ink);
+      }
+      main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: max(6vh, 36px) 24px 48px; }
+      .poem { font-size: 13.5px; letter-spacing: 3px; color: var(--faint); text-align: center; min-height: 19px; }
+      .clock { margin-top: 8px; text-align: center; font-size: 30px; font-weight: 400; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+      .greet { margin-top: 6px; text-align: center; font-size: 13.5px; letter-spacing: 2px; color: var(--dim); }
+      .bar, .bar-label { display: none; }
+      .engines { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+      .engines button { border: 0; background: none; padding: 6px 2px; min-height: 36px; font: inherit; font-size: 14px; color: var(--faint); cursor: pointer; }
+      .engines button[aria-pressed="true"] { color: var(--acc); font-weight: 700; }
+      .search { margin-top: 8px; display: flex; gap: 10px; }
+      .search input {
+        flex: 1; min-width: 0; min-height: 46px; padding: 10px 4px;
+        border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0;
+        background: transparent; color: var(--ink); font: inherit; font-size: 16px; outline: none;
+      }
+      .search input:focus { border-bottom-color: var(--acc); }
+      .search button { border: 0; background: none; color: var(--acc); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 6px; }
+      .mine-head { margin-top: 36px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .mine-head h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 4px; color: var(--dim); }
+      .mine-head .tools { display: flex; gap: 8px; }
+      .mine-head button {
+        min-height: 34px; padding: 4px 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; color: var(--dim);
+        font: inherit; font-size: 13px; cursor: pointer;
+      }
+      .mine-head button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 700; }
+      .edit-hint { display: none; margin: 12px 0 0; font-size: 12.5px; line-height: 1.9; color: var(--dim); }
+      body.editing .edit-hint { display: block; }
+      .group { margin-top: 26px; }
+      .group-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+      .group-title {
+        border: 0; background: none; padding: 4px 0; font: inherit; cursor: pointer;
+        font-size: 16.5px; font-weight: 700; letter-spacing: 3px; color: var(--acc); text-align: left;
+      }
+      .group-title .arrow { font-size: 12px; color: var(--faint); margin-left: 6px; }
+      .group-tools { margin-left: auto; display: none; gap: 6px; }
+      body.editing .group-tools { display: flex; }
+      .group-tools button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; min-height: 30px; font: inherit; font-size: 12px; color: var(--dim); cursor: pointer; }
+      .links { list-style: none; margin: 0; padding: 0; }
+      .links li { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f0ece4; line-height: 2; }
+      .links a { color: var(--ink); text-decoration: none; font-size: 16.5px; }
+      .links a:hover { color: var(--acc); }
+      .links .dom { font-size: 12.5px; color: var(--faint); letter-spacing: 0.5px; }
+      .links .ops { margin-left: auto; display: none; gap: 4px; flex: none; }
+      body.editing .links .ops { display: flex; }
+      .links .ops button { border: 1px solid var(--line); background: #fff; border-radius: 50%; width: 32px; height: 32px; font-size: 13px; color: var(--dim); cursor: pointer; padding: 0; }
+      .links .ops button[disabled] { opacity: 0.3; cursor: default; }
+      .empty { margin-top: 16px; font-size: 13.5px; line-height: 1.9; color: var(--faint); }
+      form.add { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: none; }
+      form.add.open { display: block; }
+      form.add label { display: block; font-size: 12px; letter-spacing: 2px; color: var(--faint); margin: 10px 0 6px; }
+      form.add label:first-child { margin-top: 0; }
+      form.add input, form.add select {
+        width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 8px;
+        border: 1px solid var(--line); background: var(--field); color: var(--ink); font: inherit; font-size: 15px; outline: none;
+      }
+      form.add .row { display: flex; gap: 10px; margin-top: 16px; }
+      form.add .save { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: var(--acc); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+      form.add .cancel { min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--dim); font: inherit; font-size: 15px; cursor: pointer; }
+      form.add .err { min-height: 18px; margin-top: 10px; font-size: 13px; color: #c2410c; }
+      form.add .form-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 2px; }
+      form.add .form-title span { color: var(--acc); }
+      footer { margin-top: 44px; font-size: 11px; letter-spacing: 1px; color: var(--faint); text-align: center; }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="poem" id="poem"></div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="greet" id="greet"></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="bar-label">DAY PROGRESS<b id="barPct"></b></div>
+
+      <div class="engines" id="engines" role="group" aria-label="搜索引擎"></div>
+
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="text" placeholder="搜索，或输入网址" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="搜索内容或网址" />
+        <button type="submit">搜索</button>
+      </form>
+
+      <div class="mine-head">
+        <h2>我的书签</h2>
+        <div class="tools">
+          <button type="button" id="groupBtn">＋ 新分组</button>
+          <button type="button" id="editBtn" aria-pressed="false">管理</button>
+          <button type="button" id="addBtn" aria-expanded="false">＋ 添加</button>
+        </div>
+      </div>
+      <p class="edit-hint" id="editHint">改内容：点条目右边的 ✎ 改名字和网址。挪位置：点 ←、→ 一步步挪（只能在同一组里挪）。删条目点 ×。分组：点分组名右边的「改名」能改组名，「删组」会把组删掉，组里的书签会移到「未分组」里，不会丢。都弄好后点「完成」，会自动存下来。</p>
+      <div id="groups"></div>
+      <p class="empty" id="emptyNote">这里是空的——点右上角「＋ 添加」，把你常去的网站加进来，名字、网址、放哪个组，都由你定。</p>
+
+      <form class="add" id="addForm">
+        <label for="bmName">名字</label>
+        <input id="bmName" type="text" placeholder="比如：我的博客" autocomplete="off" />
+        <label for="bmUrl">网址</label>
+        <input id="bmUrl" type="text" placeholder="比如：example.com 或 https://…" autocomplete="off" autocapitalize="off" />
+        <label for="bmGroup">放进哪个组</label>
+        <select id="bmGroup"></select>
+        <div class="row">
+          <button type="submit" class="save">加到主页</button>
+          <button type="button" class="cancel" id="cancelAdd">取消</button>
+        </div>
+        <div class="err" id="addErr" role="alert"></div>
+      </form>
+
+      <form class="add" id="editForm">
+        <p class="form-title">编辑书签 <span id="editWho"></span></p>
+        <label for="edName">名字</label>
+        <input id="edName" type="text" autocomplete="off" />
+        <label for="edUrl">网址</label>
+        <input id="edUrl" type="text" autocomplete="off" autocapitalize="off" />
+        <label for="edGroup">放进哪个组</label>
+        <select id="edGroup"></select>
+        <div class="row">
+          <button type="submit" class="save">保存修改</button>
+          <button type="button" class="cancel" id="cancelEdit">取消</button>
+        </div>
+        <div class="err" id="editErr" role="alert"></div>
+      </form>
+
+      <footer>书签只存在这台设备这个浏览器里，清除浏览器数据会一并清掉</footer>
+    </main>
+
+    <script>
+
+var POEMS = [
+  "桃红复含宿雨，柳绿更带朝烟。",
+  "长风破浪会有时，直挂云帆济沧海。",
+  "不畏浮云遮望眼，自缘身在最高层。",
+  "海内存知己，天涯若比邻。"
+];
+var D = document;
+D.getElementById("poem").textContent = POEMS[Math.floor(Math.random() * POEMS.length)];
+function tick() {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? "0" : "") + n; };
+  var h = d.getHours();
+  D.getElementById("clock").textContent = p(h) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  D.getElementById("greet").textContent =
+    (h < 6 ? "夜深了" : h < 12 ? "上午好" : h < 14 ? "中午好" : h < 18 ? "下午好" : "晚上好") +
+    " · " + (d.getMonth() + 1) + "月" + d.getDate() + "日 星期" + "日一二三四五六"[d.getDay()];
+  var pc = (h * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 864;
+  D.getElementById("barFill").style.width = pc + "%";
+  D.getElementById("barPct").textContent = pc.toFixed(1) + "%";
+}
+tick();
+setInterval(tick, 1000);
+
+var ENGINES = [
+  ["百度", "https://www.baidu.com/s?wd="],
+  ["必应", "https://www.bing.com/search?q="],
+  ["谷歌", "https://www.google.com/search?q="],
+  ["搜狗", "https://www.sogou.com/web?query="],
+  ["360", "https://www.so.com/s?q="],
+  ["Duck", "https://duckduckgo.com/?q="],
+  ["Yandex", "https://yandex.com/search/?text="],
+  ["神马", "https://m.sm.cn/s?q="]
+];
+var KEY_ENG = "via-home-engine";
+var D = document;
+var engineIdx = 0;
+try {
+  var savedEng = parseInt(localStorage.getItem(KEY_ENG), 10);
+  if (!isNaN(savedEng) && savedEng >= 0 && savedEng < ENGINES.length) engineIdx = savedEng;
+} catch (e) {}
+var enginesEl = D.getElementById("engines");
+ENGINES.forEach(function (e, i) {
+  var b = D.createElement("button");
+  b.type = "button";
+  b.textContent = e[0];
+  b.setAttribute("aria-pressed", i === engineIdx ? "true" : "false");
+  b.addEventListener("click", function () {
+    engineIdx = i;
+    try { localStorage.setItem(KEY_ENG, String(i)); } catch (err) {}
+    var all = enginesEl.querySelectorAll("button");
+    for (var j = 0; j < all.length; j++) all[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+    D.getElementById("searchInput").focus();
+  });
+  enginesEl.appendChild(b);
+});
+D.getElementById("searchForm").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var v = D.getElementById("searchInput").value.trim();
+  if (!v) return;
+  var isUrl = /^https?:\/\//i.test(v) || (!/\s/.test(v) && v.indexOf(".") > 0 && !/[\u4e00-\u9fa5]/.test(v));
+  location.href = isUrl ? (/^https?:\/\//i.test(v) ? v : "https://" + v) : ENGINES[engineIdx][1] + encodeURIComponent(v);
+});
+
+/* ---------- wenzi: grouped bookmarks (same shared key as every other set) ---------- */
+var KEY = "via-home-bookmarks-v1";
+var GKEY = "via-home-bookmark-groups-v1";
+var CKEY = "via-home-wenzi-collapse-v1";
+var mine = [];
+try { mine = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(mine)) mine = []; } catch (e) { mine = []; }
+var groups = [];
+try { groups = JSON.parse(localStorage.getItem(GKEY) || '["常用"]'); if (!Array.isArray(groups) || !groups.length) groups = ["常用"]; } catch (e) { groups = ["常用"]; }
+var collapsed = {};
+try { collapsed = JSON.parse(localStorage.getItem(CKEY) || "{}"); if (!collapsed || typeof collapsed !== "object") collapsed = {}; } catch (e) { collapsed = {}; }
+function saveMine() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} }
+function saveGroups() { try { localStorage.setItem(GKEY, JSON.stringify(groups)); } catch (e) {} }
+function saveCollapsed() { try { localStorage.setItem(CKEY, JSON.stringify(collapsed)); } catch (e) {} }
+function groupOf(bm) { return bm.group && groups.indexOf(bm.group) >= 0 ? bm.group : "未分组"; }
+function groupNames() {
+  var names = groups.slice();
+  if (mine.some(function (bm) { return groupOf(bm) === "未分组"; })) names.push("未分组");
+  return names;
+}
+var groupsEl = D.getElementById("groups");
+var emptyNote = D.getElementById("emptyNote");
+var editingIdx = -1;
+function fillGroupSelect(sel, current) {
+  sel.innerHTML = "";
+  groupNames().forEach(function (g) {
+    var o = D.createElement("option");
+    o.value = g; o.textContent = g;
+    if (g === current) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function setEditOpen(idx) {
+  var f = D.getElementById("editForm");
+  if (idx < 0 || idx >= mine.length) { editingIdx = -1; f.classList.remove("open"); return; }
+  editingIdx = idx;
+  var af = D.getElementById("addForm");
+  af.classList.remove("open");
+  D.getElementById("addBtn").setAttribute("aria-expanded", "false");
+  D.getElementById("edName").value = mine[idx].name;
+  D.getElementById("edUrl").value = mine[idx].url;
+  fillGroupSelect(D.getElementById("edGroup"), groupOf(mine[idx]));
+  D.getElementById("editWho").textContent = "「" + mine[idx].name + "」";
+  D.getElementById("editErr").textContent = "";
+  f.classList.add("open");
+  D.getElementById("edName").focus();
+  if (f.scrollIntoView) f.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function moveInGroup(idx, dir) {
+  var g = groupOf(mine[idx]);
+  var idxs = [];
+  mine.forEach(function (bm, i) { if (groupOf(bm) === g) idxs.push(i); });
+  var pos = idxs.indexOf(idx);
+  var swapPos = pos + dir;
+  if (pos < 0 || swapPos < 0 || swapPos >= idxs.length) return;
+  var other = idxs[swapPos];
+  var tmp = mine[idx]; mine[idx] = mine[other]; mine[other] = tmp;
+  saveMine(); renderGroups();
+}
+function renderGroups() {
+  groupsEl.innerHTML = "";
+  emptyNote.style.display = mine.length ? "none" : "block";
+  var hintEl = D.getElementById("editHint");
+  if (hintEl) hintEl.style.display = mine.length >= 1 ? "" : "none";
+  groupNames().forEach(function (g) {
+    var idxs = [];
+    mine.forEach(function (bm, i) { if (groupOf(bm) === g) idxs.push(i); });
+    var sec = D.createElement("section");
+    sec.className = "group";
+    var head = D.createElement("div");
+    head.className = "group-head";
+    var title = D.createElement("button");
+    title.type = "button";
+    title.className = "group-title";
+    title.textContent = g;
+    var arrow = D.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = collapsed[g] ? "▸ 展开" : "▾ 收起";
+    title.appendChild(arrow);
+    title.setAttribute("aria-expanded", collapsed[g] ? "false" : "true");
+    title.addEventListener("click", function () {
+      collapsed[g] = !collapsed[g];
+      saveCollapsed(); renderGroups();
+    });
+    head.appendChild(title);
+    if (g !== "未分组") {
+      var tools = D.createElement("div");
+      tools.className = "group-tools";
+      var rn = D.createElement("button");
+      rn.type = "button"; rn.textContent = "改名";
+      rn.addEventListener("click", function () {
+        var nv = prompt("给分组「" + g + "」起个新名字：", g);
+        if (nv === null) return;
+        nv = nv.trim();
+        if (!nv || nv === "未分组" || groups.indexOf(nv) >= 0) { alert("这个名字不能用（空的、和别的组重名、或是保留名都不行）。"); return; }
+        var gi = groups.indexOf(g);
+        groups[gi] = nv;
+        mine.forEach(function (bm) { if (bm.group === g) bm.group = nv; });
+        if (collapsed[g]) { collapsed[nv] = true; delete collapsed[g]; saveCollapsed(); }
+        saveGroups(); saveMine(); renderGroups();
+      });
+      var dg = D.createElement("button");
+      dg.type = "button"; dg.textContent = "删组";
+      dg.addEventListener("click", function () {
+        if (!confirm("删掉分组「" + g + "」？组里的书签会移到「未分组」，不会丢。")) return;
+        groups.splice(groups.indexOf(g), 1);
+        mine.forEach(function (bm) { if (bm.group === g) delete bm.group; });
+        saveGroups(); saveMine(); renderGroups();
+      });
+      tools.appendChild(rn); tools.appendChild(dg);
+      head.appendChild(tools);
+    }
+    sec.appendChild(head);
+    if (!collapsed[g]) {
+      var ul = D.createElement("ul");
+      ul.className = "links";
+      if (!idxs.length) {
+        var liE = D.createElement("li");
+        liE.innerHTML = '<span style="color:#a8a29e;font-size:13.5px">这个组还是空的。</span>';
+        ul.appendChild(liE);
+      }
+      idxs.forEach(function (i, pos) {
+        var bm = mine[i];
+        var li = D.createElement("li");
+        var a = D.createElement("a");
+        a.href = bm.url;
+        a.textContent = bm.name;
+        a.addEventListener("click", function (ev) { if (D.body.classList.contains("editing")) ev.preventDefault(); });
+        var dom = D.createElement("span");
+        dom.className = "dom";
+        dom.textContent = bm.url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+        var ops = D.createElement("span");
+        ops.className = "ops";
+        function opBtn(txt, label, fn, disabled) {
+          var b = D.createElement("button");
+          b.type = "button"; b.textContent = txt;
+          b.setAttribute("aria-label", label);
+          if (disabled) b.disabled = true;
+          b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); fn(); });
+          return b;
+        }
+        ops.appendChild(opBtn("✎", "编辑书签 " + bm.name, function () { setEditOpen(editingIdx === i ? -1 : i); }, false));
+        ops.appendChild(opBtn("←", "把书签 " + bm.name + " 往前挪一位", function () { moveInGroup(i, -1); }, pos === 0));
+        ops.appendChild(opBtn("→", "把书签 " + bm.name + " 往后挪一位", function () { moveInGroup(i, 1); }, pos === idxs.length - 1));
+        ops.appendChild(opBtn("×", "删除书签 " + bm.name, function () { setEditOpen(-1); mine.splice(i, 1); saveMine(); renderGroups(); }, false));
+        li.appendChild(a); li.appendChild(dom); li.appendChild(ops);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+    }
+    groupsEl.appendChild(sec);
+  });
+}
+renderGroups();
+var editBtn = D.getElementById("editBtn");
+editBtn.addEventListener("click", function () {
+  var on = D.body.classList.toggle("editing");
+  editBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  editBtn.textContent = on ? "完成" : "管理";
+  if (!on) setEditOpen(-1);
+});
+D.getElementById("groupBtn").addEventListener("click", function () {
+  var nv = prompt("给新分组起个名字（比如：社区、工具、视频）：", "");
+  if (nv === null) return;
+  nv = nv.trim();
+  if (!nv || nv === "未分组" || groups.indexOf(nv) >= 0) { alert("这个名字不能用（空的、和别的组重名、或是保留名都不行）。"); return; }
+  groups.push(nv);
+  saveGroups(); renderGroups();
+});
+var addForm = D.getElementById("addForm");
+var addBtn = D.getElementById("addBtn");
+function setAddOpen(open) {
+  if (open) { setEditOpen(-1); fillGroupSelect(D.getElementById("bmGroup"), groupNames()[0]); }
+  addForm.classList.toggle("open", open);
+  addBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  D.getElementById("addErr").textContent = "";
+  if (open) D.getElementById("bmName").focus();
+}
+addBtn.addEventListener("click", function () { setAddOpen(!addForm.classList.contains("open")); });
+D.getElementById("cancelAdd").addEventListener("click", function () { setAddOpen(false); });
+addForm.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = D.getElementById("bmName").value.trim();
+  var url = D.getElementById("bmUrl").value.trim();
+  var grp = D.getElementById("bmGroup").value;
+  var err = D.getElementById("addErr");
+  if (!name) { err.textContent = "先给书签起个名字。"; return; }
+  if (!url) { err.textContent = "网址还没填。"; return; }
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(url)) { err.textContent = "这个网址看着不对，检查一下再加。"; return; }
+  var bm = { name: name, url: url };
+  if (grp && grp !== "未分组") bm.group = grp;
+  mine.push(bm);
+  saveMine(); renderGroups();
+  D.getElementById("bmName").value = "";
+  D.getElementById("bmUrl").value = "";
+  err.textContent = "";
+  setAddOpen(false);
+});
+var editForm = D.getElementById("editForm");
+D.getElementById("cancelEdit").addEventListener("click", function () { setEditOpen(-1); });
+editForm.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var err = D.getElementById("editErr");
+  if (editingIdx < 0 || editingIdx >= mine.length) { setEditOpen(-1); return; }
+  var name = D.getElementById("edName").value.trim();
+  var url = D.getElementById("edUrl").value.trim();
+  var grp = D.getElementById("edGroup").value;
+  if (!name) { err.textContent = "名字不能空着。"; return; }
+  if (!url) { err.textContent = "网址还没填。"; return; }
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(url)) { err.textContent = "这个网址看着不对，检查一下再存。"; return; }
+  var prevBm = mine[editingIdx];
+  var nextBm = { name: name, url: url };
+  if (prevBm.mono && prevBm.name === name) nextBm.mono = prevBm.mono;
+  if (grp && grp !== "未分组") nextBm.group = grp;
+  mine[editingIdx] = nextBm;
+  saveMine();
+  setEditOpen(-1);
+  renderGroups();
+});
+
+    </script>
+  </body>
+</html>

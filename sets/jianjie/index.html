@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 套装：只剩搜索套（Via 美化主页变体） -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Via 主页 · 只剩搜索套</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100dvh;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        background: #ffffff;
+        color: #111827;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.4s ease, color 0.4s ease;
+      }
+      body.dark { background: #0b0f14; color: #e5e9f0; color-scheme: dark; }
+      main { width: 100%; max-width: 620px; padding: 24px 22px 60px; text-align: center; }
+      .engines { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-bottom: 18px; }
+      .engines button {
+        border: 0; background: none; padding: 8px 4px; min-height: 38px;
+        font: inherit; font-size: 14.5px; color: #9aa3af; cursor: pointer;
+      }
+      .engines button[aria-pressed="true"] { color: #111827; font-weight: 700; }
+      body.dark .engines button[aria-pressed="true"] { color: #ffffff; }
+      .search { display: flex; }
+      .search input {
+        flex: 1; min-width: 0; min-height: 58px; padding: 15px 24px;
+        border-radius: 999px; border: 1.5px solid #e5e7eb; background: #ffffff;
+        color: #111827; font: inherit; font-size: 17px; outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .search input:focus { border-color: #b9c4d0; box-shadow: 0 6px 24px rgba(20,40,80,0.08); }
+      body.dark .search input { background: #131a22; border-color: #1f2937; color: #e5e9f0; }
+      .darkbtn {
+        margin-top: 30px; border: 1px solid #e5e7eb; background: none; color: #9aa3af;
+        border-radius: 999px; padding: 8px 18px; min-height: 38px; font: inherit; font-size: 13px; cursor: pointer;
+      }
+      body.dark .darkbtn { border-color: #1f2937; }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="engines" id="engines" role="group" aria-label="搜索引擎"></div>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="text" placeholder="搜索，或输入网址" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="搜索内容或网址" />
+      </form>
+      <button type="button" class="darkbtn" id="darkBtn" aria-pressed="false">切换深色版</button>
+    </main>
+
+    <script>
+
+var ENGINES = [
+  ["百度", "https://www.baidu.com/s?wd="],
+  ["必应", "https://www.bing.com/search?q="],
+  ["谷歌", "https://www.google.com/search?q="],
+  ["搜狗", "https://www.sogou.com/web?query="],
+  ["360", "https://www.so.com/s?q="],
+  ["Duck", "https://duckduckgo.com/?q="],
+  ["Yandex", "https://yandex.com/search/?text="],
+  ["神马", "https://m.sm.cn/s?q="]
+];
+var KEY_ENG = "via-home-engine";
+var D = document;
+var engineIdx = 0;
+try {
+  var savedEng = parseInt(localStorage.getItem(KEY_ENG), 10);
+  if (!isNaN(savedEng) && savedEng >= 0 && savedEng < ENGINES.length) engineIdx = savedEng;
+} catch (e) {}
+var enginesEl = D.getElementById("engines");
+ENGINES.forEach(function (e, i) {
+  var b = D.createElement("button");
+  b.type = "button";
+  b.textContent = e[0];
+  b.setAttribute("aria-pressed", i === engineIdx ? "true" : "false");
+  b.addEventListener("click", function () {
+    engineIdx = i;
+    try { localStorage.setItem(KEY_ENG, String(i)); } catch (err) {}
+    var all = enginesEl.querySelectorAll("button");
+    for (var j = 0; j < all.length; j++) all[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+    D.getElementById("searchInput").focus();
+  });
+  enginesEl.appendChild(b);
+});
+D.getElementById("searchForm").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var v = D.getElementById("searchInput").value.trim();
+  if (!v) return;
+  var isUrl = /^https?:\/\//i.test(v) || (!/\s/.test(v) && v.indexOf(".") > 0 && !/[\u4e00-\u9fa5]/.test(v));
+  location.href = isUrl ? (/^https?:\/\//i.test(v) ? v : "https://" + v) : ENGINES[engineIdx][1] + encodeURIComponent(v);
+});
+
+/* ---------- jianjie: dark version toggle ---------- */
+var DARK_KEY = "via-home-jianjie-dark";
+try { if (localStorage.getItem(DARK_KEY) === "1") D.body.classList.add("dark"); } catch (e) {}
+var darkBtn = D.getElementById("darkBtn");
+function syncDarkBtn() {
+  var on = D.body.classList.contains("dark");
+  darkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  darkBtn.textContent = on ? "切换浅色版" : "切换深色版";
+}
+syncDarkBtn();
+darkBtn.addEventListener("click", function () {
+  var on = D.body.classList.toggle("dark");
+  try { localStorage.setItem(DARK_KEY, on ? "1" : "0"); } catch (e) {}
+  syncDarkBtn();
+});
+
+    </script>
+  </body>
+</html>
