@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Via 美化 · 搭配预览图（全量）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #14161c; color: #e8eaf0; line-height: 1.65; }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1 { font-size: 22px; margin: 10px 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-top: 18px; border-top: 1px solid #2b2f3a; }
+  p { margin: 6px 0; font-size: 14px; color: #c9cdd8; }
+  .cfg { background: #1d2029; border: 1px solid #2b2f3a; border-radius: 10px; padding: 10px 12px; word-break: break-all; }
+  .steps { background: #1d2029; border: 1px solid #2b2f3a; border-radius: 10px; padding: 10px 16px 10px 34px; font-size: 14px; color: #c9cdd8; }
+  .ok { color: #8be09a; }
+  nav { font-size: 13px; line-height: 2; }
+  nav a { color: #8ab8ff; text-decoration: none; margin-right: 6px; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; background: #1d2029; border: 1px solid #2b2f3a; border-radius: 10px; overflow: hidden; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 12.5px; padding: 7px 9px; color: #c9cdd8; }
+  figure.combo figcaption { font-size: 12.5px; line-height: 1.6; }
+  .note { font-size: 12.5px; color: #9aa0b0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>搭配预览图（全量）</h1>
+  <p>13 种主页，每种都拍了「原样」和「各加一个效果」的全部样子，一共 156 张，再加 8 张热门叠加。先在这里看好长什么样，再去装，不用一个个试。截图都是手机尺寸（390×844）真实渲染的；下雪、烟花、猫爪这类效果图是触发后抓拍的，实际用起来是动的。</p>
+
+  <h2>先看：脚本统一装法（所有效果都一样）</h2>
+  <ol class="steps">
+    <li>用 <b>Via 本身</b>打开脚本的文件页（每个脚本的链接在总菜单里，仓库 <b>scripts/</b> 文件夹下，文件名就是效果名）。</li>
+    <li>在文件页右上角点「Raw」按钮，页面会变成纯代码。</li>
+    <li>Via 认出这是脚本后会弹出安装提示；没弹的话，点 Via 菜单里的「安装脚本」。</li>
+    <li>点「安装」确认。</li>
+    <li>随便打开一个网页验证。</li>
+  </ol>
+  <p class="ok"><b>成功标志：</b>打开任意网页，效果立刻出现（点屏幕有烟花、页面顶上有进度条，就是装好了）。</p>
+  <p>主页换法统一是：Via 菜单 →「设置」→「通用」→「主页」→选「网页」→把下面每套写的<b>主页网址</b>粘贴进去保存，再重启 Via。<span class="ok"><b>成功标志：</b>重新打开 Via，第一屏就是这套主页的样子。</span></p>
+  <p class="note">同类效果装重了不怕：进度条、猫爪印、飘雪这几类，装几个只生效一个，谁先装谁生效。搭配细则看总菜单的「搭配说明」。</p>
+  <p class="note">两个先说清的：①「阅读进度条」「页面精致化」的进度条是看长文章时用的，主页只有一屏、滚不动，所以在这批图里顶上那条线几乎看不出来，不是没装上；②「流星」是白色拖尾，在浅色主页的静图上几乎看不见，实际动起来才明显，深色主页上看得最清楚。</p>
+
+  <nav>
+    <b>跳到某一套：</b>
+    <a href="#set-tech">现行科技风</a><a href="#set-kuake">夸克风</a><a href="#set-jianjie">只剩搜索</a><a href="#set-ningjing">宁静</a><a href="#set-wenzi">纯文字</a><a href="#set-anye">暗夜</a><a href="#set-wanan">晚安</a><a href="#set-catppuccin">Catppuccin</a><a href="#set-biantian">变天</a><a href="#set-yinghua">樱花动态</a><a href="#set-fengwo">蜂窝</a><a href="#set-yibiaopan">仪表盘</a><a href="#set-elong">恶龙</a>
+    <a href="#combos">热门叠加</a>
+  </nav>
+
+  <section id="set-tech">
+    <h2>现行科技风</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/<br><b>这一套：</b>深色电路壁纸打底，青紫渐变大时钟——仓库主人自己在用的那套，特效（反色＋点击＋星星拖尾＋樱花）自带在主脚本里。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/tech-bare.jpg" alt="现行科技风 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/tech-jiguang.jpg" alt="现行科技风 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/tech-maoxi.jpg" alt="现行科技风 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/tech-molandi.jpg" alt="现行科技风 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/tech-siji.jpg" alt="现行科技风 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/tech-xiaxue.jpg" alt="现行科技风 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/tech-yanhua.jpg" alt="现行科技风 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/tech-jingzhihua.jpg" alt="现行科技风 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/tech-liuxing.jpg" alt="现行科技风 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/tech-jindutiao.jpg" alt="现行科技风 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/tech-ziti.jpg" alt="现行科技风 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/tech-maozhua.jpg" alt="现行科技风 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-kuake">
+    <h2>夸克风</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/kuake/<br><b>这一套：</b>白底浅灰，顶部搜索框，书签是一颗颗圆形图标，干净清爽，像夸克浏览器那样。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/kuake-bare.jpg" alt="夸克风 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/kuake-jiguang.jpg" alt="夸克风 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/kuake-maoxi.jpg" alt="夸克风 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/kuake-molandi.jpg" alt="夸克风 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/kuake-siji.jpg" alt="夸克风 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/kuake-xiaxue.jpg" alt="夸克风 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/kuake-yanhua.jpg" alt="夸克风 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/kuake-jingzhihua.jpg" alt="夸克风 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/kuake-liuxing.jpg" alt="夸克风 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/kuake-jindutiao.jpg" alt="夸克风 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/kuake-ziti.jpg" alt="夸克风 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/kuake-maozhua.jpg" alt="夸克风 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-jianjie">
+    <h2>只剩搜索</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/jianjie/<br><b>这一套：</b>整个页面正中只有一个大搜索框，其余全空，带深色版切换。这一套不显示书签格（书签用 Via 自带收藏），是故意的极简。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/jianjie-bare.jpg" alt="只剩搜索 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/jianjie-jiguang.jpg" alt="只剩搜索 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/jianjie-maoxi.jpg" alt="只剩搜索 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/jianjie-molandi.jpg" alt="只剩搜索 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/jianjie-siji.jpg" alt="只剩搜索 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/jianjie-xiaxue.jpg" alt="只剩搜索 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/jianjie-yanhua.jpg" alt="只剩搜索 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/jianjie-jingzhihua.jpg" alt="只剩搜索 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/jianjie-liuxing.jpg" alt="只剩搜索 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/jianjie-jindutiao.jpg" alt="只剩搜索 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/jianjie-ziti.jpg" alt="只剩搜索 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/jianjie-maozhua.jpg" alt="只剩搜索 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-ningjing">
+    <h2>宁静</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/ningjing/<br><b>这一套：</b>米白到浅灰绿的素净底色，大量留白，细字体，看着心里安静。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/ningjing-bare.jpg" alt="宁静 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/ningjing-jiguang.jpg" alt="宁静 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/ningjing-maoxi.jpg" alt="宁静 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/ningjing-molandi.jpg" alt="宁静 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/ningjing-siji.jpg" alt="宁静 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/ningjing-xiaxue.jpg" alt="宁静 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/ningjing-yanhua.jpg" alt="宁静 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/ningjing-jingzhihua.jpg" alt="宁静 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/ningjing-liuxing.jpg" alt="宁静 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/ningjing-jindutiao.jpg" alt="宁静 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/ningjing-ziti.jpg" alt="宁静 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/ningjing-maozhua.jpg" alt="宁静 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-wenzi">
+    <h2>纯文字</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/wenzi/<br><b>这一套：</b>纸色底，没有图标没有图片，书签是带分组标题的文字列表，点分组名能折叠。打开速度全套最快。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/wenzi-bare.jpg" alt="纯文字 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/wenzi-jiguang.jpg" alt="纯文字 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/wenzi-maoxi.jpg" alt="纯文字 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/wenzi-molandi.jpg" alt="纯文字 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/wenzi-siji.jpg" alt="纯文字 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/wenzi-xiaxue.jpg" alt="纯文字 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/wenzi-yanhua.jpg" alt="纯文字 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/wenzi-jingzhihua.jpg" alt="纯文字 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/wenzi-liuxing.jpg" alt="纯文字 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/wenzi-jindutiao.jpg" alt="纯文字 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/wenzi-ziti.jpg" alt="纯文字 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/wenzi-maozhua.jpg" alt="纯文字 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-anye">
+    <h2>暗夜</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/anye/<br><b>这一套：</b>近乎纯黑的底，灰白的字，几乎没有彩色，晚上玩手机不晃眼。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/anye-bare.jpg" alt="暗夜 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/anye-jiguang.jpg" alt="暗夜 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/anye-maoxi.jpg" alt="暗夜 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/anye-molandi.jpg" alt="暗夜 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/anye-siji.jpg" alt="暗夜 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/anye-xiaxue.jpg" alt="暗夜 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/anye-yanhua.jpg" alt="暗夜 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/anye-jingzhihua.jpg" alt="暗夜 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/anye-liuxing.jpg" alt="暗夜 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/anye-jindutiao.jpg" alt="暗夜 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/anye-ziti.jpg" alt="暗夜 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/anye-maozhua.jpg" alt="暗夜 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-wanan">
+    <h2>晚安</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/wanan/<br><b>这一套：</b>深棕暖调，打开先是一句大大的问候语（随时间变），暖橙色点缀，有点仪式感。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/wanan-bare.jpg" alt="晚安 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/wanan-jiguang.jpg" alt="晚安 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/wanan-maoxi.jpg" alt="晚安 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/wanan-molandi.jpg" alt="晚安 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/wanan-siji.jpg" alt="晚安 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/wanan-xiaxue.jpg" alt="晚安 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/wanan-yanhua.jpg" alt="晚安 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/wanan-jingzhihua.jpg" alt="晚安 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/wanan-liuxing.jpg" alt="晚安 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/wanan-jindutiao.jpg" alt="晚安 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/wanan-ziti.jpg" alt="晚安 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/wanan-maozhua.jpg" alt="晚安 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-catppuccin">
+    <h2>Catppuccin</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/catppuccin/<br><b>这一套：</b>深蓝灰底，粉、紫、蓝的柔和配色，所有卡片都是大圆角，颜值派网红配色。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/catppuccin-bare.jpg" alt="Catppuccin · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/catppuccin-jiguang.jpg" alt="Catppuccin ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/catppuccin-maoxi.jpg" alt="Catppuccin ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/catppuccin-molandi.jpg" alt="Catppuccin ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/catppuccin-siji.jpg" alt="Catppuccin ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/catppuccin-xiaxue.jpg" alt="Catppuccin ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/catppuccin-yanhua.jpg" alt="Catppuccin ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/catppuccin-jingzhihua.jpg" alt="Catppuccin ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/catppuccin-liuxing.jpg" alt="Catppuccin ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/catppuccin-jindutiao.jpg" alt="Catppuccin ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/catppuccin-ziti.jpg" alt="Catppuccin ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/catppuccin-maozhua.jpg" alt="Catppuccin ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-biantian">
+    <h2>变天</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/biantian/<br><b>这一套：</b>背景跟着一天的时间自动变：清晨粉蓝、正午明亮蓝、黄昏暖橙、夜里深蓝，一天四副面孔。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/biantian-bare.jpg" alt="变天 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/biantian-jiguang.jpg" alt="变天 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/biantian-maoxi.jpg" alt="变天 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/biantian-molandi.jpg" alt="变天 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/biantian-siji.jpg" alt="变天 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/biantian-xiaxue.jpg" alt="变天 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/biantian-yanhua.jpg" alt="变天 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/biantian-jingzhihua.jpg" alt="变天 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/biantian-liuxing.jpg" alt="变天 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/biantian-jindutiao.jpg" alt="变天 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/biantian-ziti.jpg" alt="变天 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/biantian-maozhua.jpg" alt="变天 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-yinghua">
+    <h2>樱花动态</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/yinghua/<br><b>这一套：</b>深粉紫的夜色底，樱花瓣一片片飘落（动效自带），背景就是主角。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/yinghua-bare.jpg" alt="樱花动态 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/yinghua-jiguang.jpg" alt="樱花动态 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/yinghua-maoxi.jpg" alt="樱花动态 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/yinghua-molandi.jpg" alt="樱花动态 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/yinghua-siji.jpg" alt="樱花动态 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/yinghua-xiaxue.jpg" alt="樱花动态 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/yinghua-yanhua.jpg" alt="樱花动态 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/yinghua-jingzhihua.jpg" alt="樱花动态 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/yinghua-liuxing.jpg" alt="樱花动态 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/yinghua-jindutiao.jpg" alt="樱花动态 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/yinghua-ziti.jpg" alt="樱花动态 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/yinghua-maozhua.jpg" alt="樱花动态 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-fengwo">
+    <h2>蜂窝</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/fengwo/<br><b>这一套：</b>书签不用方格子，用六边形蜂窝排布，错位咬合，深底蓝描边，一眼就和别人不一样。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/fengwo-bare.jpg" alt="蜂窝 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/fengwo-jiguang.jpg" alt="蜂窝 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/fengwo-maoxi.jpg" alt="蜂窝 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/fengwo-molandi.jpg" alt="蜂窝 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/fengwo-siji.jpg" alt="蜂窝 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/fengwo-xiaxue.jpg" alt="蜂窝 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/fengwo-yanhua.jpg" alt="蜂窝 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/fengwo-jingzhihua.jpg" alt="蜂窝 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/fengwo-liuxing.jpg" alt="蜂窝 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/fengwo-jindutiao.jpg" alt="蜂窝 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/fengwo-ziti.jpg" alt="蜂窝 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/fengwo-maozhua.jpg" alt="蜂窝 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-yibiaopan">
+    <h2>仪表盘</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/yibiaopan/<br><b>这一套：</b>浅灰底蓝点缀，有天气卡、备忘卡、每日一言卡，打开先看信息再点书签。天气是实时数据，拿不到会明确标「示例数据」。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/yibiaopan-bare.jpg" alt="仪表盘 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/yibiaopan-jiguang.jpg" alt="仪表盘 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/yibiaopan-maoxi.jpg" alt="仪表盘 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/yibiaopan-molandi.jpg" alt="仪表盘 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/yibiaopan-siji.jpg" alt="仪表盘 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/yibiaopan-xiaxue.jpg" alt="仪表盘 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/yibiaopan-yanhua.jpg" alt="仪表盘 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/yibiaopan-jingzhihua.jpg" alt="仪表盘 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/yibiaopan-liuxing.jpg" alt="仪表盘 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/yibiaopan-jindutiao.jpg" alt="仪表盘 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/yibiaopan-ziti.jpg" alt="仪表盘 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/yibiaopan-maozhua.jpg" alt="仪表盘 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="set-elong">
+    <h2>恶龙</h2>
+    <p class="cfg"><b>主页网址：</b>https://yiming918.github.io/via-home/sets/elong/<br><b>这一套：</b>深底配火焰橙红，顶上「恶龙咆哮」四个大字，书签格描边带着橙光，像游戏界面。<br><b>书签：</b>所有套共用同一份书签，不预置任何网站，自己加、自己改，换主页不会丢。</p>
+    <div class="grid">
+      <figure><img src="previews/elong-bare.jpg" alt="恶龙 · 原样" loading="lazy"><figcaption>原样（不加效果）</figcaption></figure>
+      <figure><img src="previews/elong-jiguang.jpg" alt="恶龙 ＋ 极光套" loading="lazy"><figcaption>＋ 极光套</figcaption></figure>
+      <figure><img src="previews/elong-maoxi.jpg" alt="恶龙 ＋ 猫系套" loading="lazy"><figcaption>＋ 猫系套</figcaption></figure>
+      <figure><img src="previews/elong-molandi.jpg" alt="恶龙 ＋ 莫兰迪套" loading="lazy"><figcaption>＋ 莫兰迪套</figcaption></figure>
+      <figure><img src="previews/elong-siji.jpg" alt="恶龙 ＋ 四季套" loading="lazy"><figcaption>＋ 四季套</figcaption></figure>
+      <figure><img src="previews/elong-xiaxue.jpg" alt="恶龙 ＋ 下雪" loading="lazy"><figcaption>＋ 下雪</figcaption></figure>
+      <figure><img src="previews/elong-yanhua.jpg" alt="恶龙 ＋ 点击烟花" loading="lazy"><figcaption>＋ 点击烟花</figcaption></figure>
+      <figure><img src="previews/elong-jingzhihua.jpg" alt="恶龙 ＋ 页面精致化" loading="lazy"><figcaption>＋ 页面精致化</figcaption></figure>
+      <figure><img src="previews/elong-liuxing.jpg" alt="恶龙 ＋ 流星" loading="lazy"><figcaption>＋ 流星</figcaption></figure>
+      <figure><img src="previews/elong-jindutiao.jpg" alt="恶龙 ＋ 阅读进度条" loading="lazy"><figcaption>＋ 阅读进度条</figcaption></figure>
+      <figure><img src="previews/elong-ziti.jpg" alt="恶龙 ＋ 字体美化" loading="lazy"><figcaption>＋ 字体美化</figcaption></figure>
+      <figure><img src="previews/elong-maozhua.jpg" alt="恶龙 ＋ 猫爪印点击" loading="lazy"><figcaption>＋ 猫爪印点击</figcaption></figure>
+    </div>
+  </section>
+  <section id="combos">
+    <h2>热门叠加（多个效果一起上）</h2>
+    <p class="cfg">上面是「一个主页配一个效果」的全图。下面这 8 张是把两三个效果叠在一起的热门搭法，照着配就行。</p>
+    <div class="grid">
+      <figure class="combo"><img src="previews/combo-fengwo-maoxi.jpg" alt="蜂窝 + 猫系套" loading="lazy"><figcaption><b>蜂窝 + 猫系套</b><br>用了什么：主页「蜂窝」＋脚本「猫系套」<br>怎么配置：主页网址填蜂窝的，再装猫系套脚本。点屏幕落粉色猫爪印，蜂窝格配暖粉正好。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-biantian-jiguang.jpg" alt="变天 + 极光套" loading="lazy"><figcaption><b>变天 + 极光套</b><br>用了什么：主页「变天」＋脚本「极光套」<br>怎么配置：主页网址填变天的，再装极光套脚本。背景本来就会随时间变，再铺一层淡淡极光，层次刚好。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-yibiaopan-jingzhihua.jpg" alt="仪表盘 + 页面精致化" loading="lazy"><figcaption><b>仪表盘 + 页面精致化</b><br>用了什么：主页「仪表盘」＋脚本「页面精致化」<br>怎么配置：主页网址填仪表盘的，再装页面精致化脚本。信息卡配上圆角阴影和顶部进度条，质感拉满。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-ningjing-siji.jpg" alt="宁静 + 四季套" loading="lazy"><figcaption><b>宁静 + 四季套</b><br>用了什么：主页「宁静」＋脚本「四季套」<br>怎么配置：主页网址填宁静的，再装四季套脚本。素净底色上随季节飘雪/落樱/气泡/落叶，一年不用管。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-anye-liuxing-yanhua.jpg" alt="暗夜 + 流星 + 点击烟花" loading="lazy"><figcaption><b>暗夜 + 流星 + 点击烟花</b><br>用了什么：主页「暗夜」＋脚本「流星」＋脚本「点击烟花」<br>怎么配置：主页网址填暗夜的，再装流星和点击烟花两个脚本。纯黑底上流星划过、点哪炸哪，夜里最出效果。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-kuake-molandi.jpg" alt="夸克风 + 莫兰迪套" loading="lazy"><figcaption><b>夸克风 + 莫兰迪套</b><br>用了什么：主页「夸克风」＋脚本「莫兰迪套」<br>怎么配置：主页网址填夸克风的，再装莫兰迪套脚本。浅色清爽底配粉灰点缀，安静耐看。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-yinghua-maozhua.jpg" alt="樱花动态 + 猫爪印点击" loading="lazy"><figcaption><b>樱花动态 + 猫爪印点击</b><br>用了什么：主页「樱花动态」＋脚本「猫爪印点击」<br>怎么配置：主页网址填樱花动态的，再装猫爪印点击脚本。樱花飘着，点哪落一个粉爪印。</figcaption></figure>
+      <figure class="combo"><img src="previews/combo-wenzi-jindutiao-ziti.jpg" alt="纯文字 + 阅读进度条 + 字体美化" loading="lazy"><figcaption><b>纯文字 + 阅读进度条 + 字体美化</b><br>用了什么：主页「纯文字」＋脚本「阅读进度条」＋脚本「字体美化」<br>怎么配置：主页网址填纯文字的，再装阅读进度条和字体美化两个脚本。看长文一派：纸面排版＋顶部进度＋顺滑字体。</figcaption></figure>
+    </div>
+  </section>
+
+  <p class="note">说明：截图时间、星期、天气等内容随拍摄当时情况，和效果无关；书签在截图里是空的（或现行套的合并格），你自己加什么就显示什么。</p>
+</main>
+</body>
+</html>

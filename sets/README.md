@@ -140,6 +140,92 @@
 
 ---
 
+---
+
+## 搭配预览图（先看图，再动手）
+
+懒得一个个装上试？这里每套主页放一张原样图，全量搭配（13 种主页 × 原样和 11 个效果逐一搭配，共 156 张，外加 8 张热门叠加）在图库页里：**[打开图库页看全部 164 张](https://yiming918.github.io/via-home/sets/gallery.html)**。截图都是手机尺寸真实渲染的；下雪、烟花这类是动的，图里是触发后抓拍的一帧。
+
+两个先说清的：「阅读进度条/页面精致化」的进度条是看长文章用的，主页只有一屏滚不动，图里几乎看不出来，不是没装上；「流星」是白色拖尾，在浅色主页的静图上几乎看不见，深色主页上最清楚。
+
+### 现行科技风
+
+![现行科技风原样预览](previews/tech-bare.jpg)
+
+深色电路壁纸＋青紫大时钟，仓库主人自己在用的那套。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-tech)
+
+### 夸克风
+
+![夸克风原样预览](previews/kuake-bare.jpg)
+
+白底浅灰＋圆形书签，干净清爽。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-kuake)
+
+### 只剩搜索
+
+![只剩搜索原样预览](previews/jianjie-bare.jpg)
+
+整个页面只有一个大搜索框，极简到极致。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-jianjie)
+
+### 宁静
+
+![宁静原样预览](previews/ningjing-bare.jpg)
+
+米白浅灰绿，大量留白，安安静静。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-ningjing)
+
+### 纯文字
+
+![纯文字原样预览](previews/wenzi-bare.jpg)
+
+纸色底、分组文字书签，没有一张图片。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wenzi)
+
+### 暗夜
+
+![暗夜原样预览](previews/anye-bare.jpg)
+
+近乎纯黑，灰白字，晚上不晃眼。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-anye)
+
+### 晚安
+
+![晚安原样预览](previews/wanan-bare.jpg)
+
+深棕暖调，大问候语＋暖橙点缀。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wanan)
+
+### Catppuccin
+
+![Catppuccin原样预览](previews/catppuccin-bare.jpg)
+
+深蓝灰底＋粉紫柔和配色，全是圆角。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-catppuccin)
+
+### 变天
+
+![变天原样预览](previews/biantian-bare.jpg)
+
+背景随一天时段自动变，一天四副面孔。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-biantian)
+
+### 樱花动态
+
+![樱花动态原样预览](previews/yinghua-bare.jpg)
+
+深粉紫夜色，樱花瓣飘落。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yinghua)
+
+### 蜂窝
+
+![蜂窝原样预览](previews/fengwo-bare.jpg)
+
+六边形蜂窝书签，深底蓝描边。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-fengwo)
+
+### 仪表盘
+
+![仪表盘原样预览](previews/yibiaopan-bare.jpg)
+
+天气卡＋备忘卡＋一言卡，打开先看信息。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yibiaopan)
+
+### 恶龙
+
+![恶龙原样预览](previews/elong-bare.jpg)
+
+火焰橙红＋发光书签格，游戏界面风。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-elong)
+
 ## 脚本装法（特效套装和单个效果都一样）
 
 1. 用 **Via 本身**打开下面给的文件页链接（别用别的浏览器）。
