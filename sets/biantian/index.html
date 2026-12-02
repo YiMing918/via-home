@@ -694,10 +694,10 @@ editForm.addEventListener("submit", function (ev) {
     
 /* ---------- biantian: background follows the time of day ---------- */
 var BT_GRADS = {
-  dawn: 'linear-gradient(180deg,#a8c0ff 0%,#fbc2eb 100%)',
-  noon: 'linear-gradient(180deg,#89f7fe 0%,#66a6ff 100%)',
-  dusk: 'linear-gradient(180deg,#f6d365 0%,#fda085 100%)',
-  night: 'linear-gradient(180deg,#0f2027 0%,#2c5364 100%)'
+  dawn: 'linear-gradient(rgba(24,26,64,0.10), rgba(24,26,64,0.10)), url("wallpaper-dawn.jpg") center / cover no-repeat, linear-gradient(180deg,#a8c0ff 0%,#fbc2eb 100%)',
+  noon: 'linear-gradient(rgba(16,36,86,0.15), rgba(16,36,86,0.15)), url("wallpaper-day.jpg") center / cover no-repeat, linear-gradient(180deg,#89f7fe 0%,#66a6ff 100%)',
+  dusk: 'linear-gradient(rgba(43,14,32,0.14), rgba(43,14,32,0.14)), url("wallpaper-dusk.jpg") center / cover no-repeat, linear-gradient(180deg,#f6d365 0%,#fda085 100%)',
+  night: 'linear-gradient(rgba(3,6,18,0.18), rgba(3,6,18,0.18)), url("wallpaper-night.jpg") center / cover no-repeat, linear-gradient(180deg,#0f2027 0%,#2c5364 100%)'
 };
 var btCur = null, btFlip = false;
 function btPeriod() {

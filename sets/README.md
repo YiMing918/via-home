@@ -144,87 +144,87 @@
 
 ## 搭配预览图（先看图，再动手）
 
-懒得一个个装上试？这里每套主页放一张原样图，全量搭配（13 种主页 × 原样和 11 个效果逐一搭配，共 156 张，外加 8 张热门叠加）在图库页里：**[打开图库页看全部 164 张](https://yiming918.github.io/via-home/sets/gallery.html)**。截图都是手机尺寸真实渲染的；下雪、烟花这类是动的，图里是触发后抓拍的一帧。
+懒得一个个装上试？这里每套主页放一张原样图，全量搭配（13 种主页 × 原样和 11 个效果逐一搭配，共 156 张，外加 8 张热门叠加）在图库页里：**[打开图库页看全部](https://yiming918.github.io/via-home/sets/gallery.html)**。每套主页都配了一张主题壁纸图（见下面各套说明），原样图就是带壁纸的样子。
 
-两个先说清的：「阅读进度条/页面精致化」的进度条是看长文章用的，主页只有一屏滚不动，图里几乎看不出来，不是没装上；「流星」是白色拖尾，在浅色主页的静图上几乎看不见，深色主页上最清楚。
+图库页最前面有「效果演示」区：会动的效果（极光、下雪、流星、烟花、猫爪印、四季）是循环动图，细微的效果（字体、精致化、进度条、莫兰迪、猫系）是左右对比图——先在那儿看明白效果长什么样，再翻每个主页的搭配图。搭配图里凡是标了「左右对比图」的格子，是这个效果在那张主页静图上实在看不出差别、临时换的对比图，不是漏拍。
 
 ### 现行科技风
 
 ![现行科技风原样预览](previews/tech-bare.jpg)
 
-深色电路壁纸＋青紫大时钟，仓库主人自己在用的那套。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-tech)
+深色电路壁纸＋青紫大时钟，仓库主人自己在用的那套（壁纸：自带电路图）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-tech)
 
 ### 夸克风
 
 ![夸克风原样预览](previews/kuake-bare.jpg)
 
-白底浅灰＋圆形书签，干净清爽。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-kuake)
+白底浅灰＋圆形书签，干净清爽。壁纸：浅蓝白柔光抽象图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-kuake)
 
 ### 只剩搜索
 
 ![只剩搜索原样预览](previews/jianjie-bare.jpg)
 
-整个页面只有一个大搜索框，极简到极致。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-jianjie)
+整个页面只有一个大搜索框，极简到极致。壁纸：极简雾气图（程序绘制），深色版自动压暗。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-jianjie)
 
 ### 宁静
 
 ![宁静原样预览](previews/ningjing-bare.jpg)
 
-米白浅灰绿，大量留白，安安静静。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-ningjing)
+米白浅灰绿，大量留白，安安静静。壁纸：枯山水沙纹与石图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-ningjing)
 
 ### 纯文字
 
 ![纯文字原样预览](previews/wenzi-bare.jpg)
 
-纸色底、分组文字书签，没有一张图片。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wenzi)
+纸色底、分组文字书签。壁纸：暖色纸纹理图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wenzi)
 
 ### 暗夜
 
 ![暗夜原样预览](previews/anye-bare.jpg)
 
-近乎纯黑，灰白字，晚上不晃眼。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-anye)
+近乎纯黑，灰白字，晚上不晃眼。壁纸：深黑星空图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-anye)
 
 ### 晚安
 
 ![晚安原样预览](previews/wanan-bare.jpg)
 
-深棕暖调，大问候语＋暖橙点缀。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wanan)
+深棕暖调，大问候语＋暖橙点缀。壁纸：暖橙月夜图（AI 生成），大月亮配山下灯火。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-wanan)
 
 ### Catppuccin
 
 ![Catppuccin原样预览](previews/catppuccin-bare.jpg)
 
-深蓝灰底＋粉紫柔和配色，全是圆角。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-catppuccin)
+深蓝灰底＋粉紫柔和配色，全是圆角。壁纸：粉紫圆点星星图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-catppuccin)
 
 ### 变天
 
 ![变天原样预览](previews/biantian-bare.jpg)
 
-背景随一天时段自动变，一天四副面孔。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-biantian)
+背景随一天时段自动变，一天四副面孔。壁纸：同一片山水湖景四张图（AI 生成水彩风），清晨/正午/黄昏/夜晚自动换。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-biantian)
 
 ### 樱花动态
 
 ![樱花动态原样预览](previews/yinghua-bare.jpg)
 
-深粉紫夜色，樱花瓣飘落。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yinghua)
+深粉紫夜色，樱花瓣飘落。壁纸：夜樱图（AI 生成），花枝探进画面。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yinghua)
 
 ### 蜂窝
 
 ![蜂窝原样预览](previews/fengwo-bare.jpg)
 
-六边形蜂窝书签，深底蓝描边。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-fengwo)
+六边形蜂窝书签，深底蓝描边。壁纸：深蓝蜂窝纹理图（程序绘制）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-fengwo)
 
 ### 仪表盘
 
 ![仪表盘原样预览](previews/yibiaopan-bare.jpg)
 
-天气卡＋备忘卡＋一言卡，打开先看信息。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yibiaopan)
+天气卡＋备忘卡＋一言卡，打开先看信息。壁纸：深色数据流世界地图（AI 生成）。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-yibiaopan)
 
 ### 恶龙
 
 ![恶龙原样预览](previews/elong-bare.jpg)
 
-火焰橙红＋发光书签格，游戏界面风。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-elong)
+火焰橙红＋发光书签格，游戏界面风。壁纸：喷火小恶龙插画（AI 生成），趴在页面下方。 [看这套的全部 12 张搭配图 →](https://yiming918.github.io/via-home/sets/gallery.html#set-elong)
 
 ## 脚本装法（特效套装和单个效果都一样）
 
