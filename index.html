@@ -403,7 +403,6 @@
         <button type="submit">搜索</button>
       </form>
 
-      <nav class="tiles" id="fixedTiles" aria-label="固定书签"></nav>
 
       <div class="mine-head">
         <h2>我的书签</h2>
@@ -412,7 +411,7 @@
           <button type="button" id="addBtn" aria-expanded="false">＋ 添加</button>
         </div>
       </div>
-      <p class="edit-hint" id="editHint">改内容：点格子左上角的 ✎，就能改这个书签的名字和网址，改完点「保存修改」。挪位置：按住格子拖到想要的地方松手就行；拖不动时，点格子左下角 ←、右下角 → 也能一步步挪。删书签点右上角 ×。都弄好后点「完成」，会自动存下来。上面 GitHub 那排是固定的，不用管。</p>
+      <p class="edit-hint" id="editHint">改内容：点格子左上角的 ✎，就能改这个书签的名字和网址，改完点「保存修改」。挪位置：按住格子拖到想要的地方松手就行；拖不动时，点格子左下角 ←、右下角 → 也能一步步挪。删书签点右上角 ×。都弄好后点「完成」，会自动存下来。这里每个格子都归你管，想留哪个、删哪个都行。</p>
       <div class="tiles" id="myTiles"></div>
       <p class="empty" id="emptyNote">这里是空的——点右上角「＋ 添加」，把你常去的网站加进来，名字和网址都由你定。</p>
 
@@ -519,18 +518,6 @@
         location.href = isUrl ? (/^https?:\/\//i.test(v) ? v : "https://" + v) : ENGINES[engineIdx][1] + encodeURIComponent(v);
       });
 
-      /* ---------- fixed tiles ---------- */
-      var fixedEl = D.getElementById("fixedTiles");
-      FIXED.forEach(function (t) {
-        var a = D.createElement("a");
-        a.className = "tile";
-        a.href = t[2];
-        var b = D.createElement("b"); b.textContent = t[0];
-        var s = D.createElement("span"); s.textContent = t[1];
-        a.appendChild(b); a.appendChild(s);
-        fixedEl.appendChild(a);
-      });
-
       /* ---------- my bookmarks ---------- */
       var mine = [];
       try { mine = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(mine)) mine = []; } catch (e) { mine = []; }
@@ -538,6 +525,19 @@
       var emptyNote = D.getElementById("emptyNote");
 
       function saveMine() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} }
+      /* ---------- old fixed tiles become ordinary bookmarks (one-time merge) ---------- */
+      try {
+        if (!localStorage.getItem("via-home-fixed-merged-v1")) {
+          var haveUrl = {};
+          mine.forEach(function (bm) { haveUrl[bm.url] = true; });
+          var seedTiles = [];
+          FIXED.forEach(function (t) {
+            if (!haveUrl[t[2]]) seedTiles.push({ name: t[1], url: t[2], mono: t[0] });
+          });
+          if (seedTiles.length) { mine = seedTiles.concat(mine); saveMine(); }
+          localStorage.setItem("via-home-fixed-merged-v1", "1");
+        }
+      } catch (e) {}
       function mono(name) {
         var t = (name || "").trim();
         if (!t) return "?";
@@ -606,7 +606,7 @@
           a.className = "tile";
           a.href = bm.url;
           a.setAttribute("data-index", String(i));
-          var b = D.createElement("b"); b.textContent = mono(bm.name);
+          var b = D.createElement("b"); b.textContent = bm.mono || mono(bm.name);
           var s = D.createElement("span"); s.textContent = bm.name;
           var edt = D.createElement("button");
           edt.type = "button";
@@ -748,7 +748,10 @@
         if (!url) { err.textContent = "网址还没填。"; return; }
         if (!/^https?:\/\//i.test(url)) url = "https://" + url;
         if (!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(url)) { err.textContent = "这个网址看着不对，检查一下再存。"; return; }
-        mine[editingIdx] = { name: name, url: url };
+        var prevBm = mine[editingIdx];
+        var nextBm = { name: name, url: url };
+        if (prevBm.mono && prevBm.name === name) nextBm.mono = prevBm.mono;
+        mine[editingIdx] = nextBm;
         saveMine();
         setEditOpen(-1);
         renderMine();
