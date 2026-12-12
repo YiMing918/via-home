@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Via 主页全部搭配清单（848 种）</title>
+<style>
+body{font-family:sans-serif;background:#0b1220;color:#e5eef7;margin:0;padding:16px;line-height:1.65}
+h1{font-size:22px}h2{font-size:17px;margin-top:22px}a{color:#7dd3fc}
+.box{background:#16233a;border-radius:14px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:#16233a;border-radius:14px;padding:12px}.card img{width:100%;border-radius:10px}
+button{padding:8px 12px;border-radius:9px;border:0;background:#2563eb;color:#fff;margin:4px 2px;font-size:14px}
+button.ghost{background:#334155}code{word-break:break-all;background:#0b1220;padding:2px 6px;border-radius:6px;font-size:12px}
+select,input[type=search]{padding:9px;border-radius:8px;margin:4px;font-size:15px;max-width:100%}
+iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
+.tag{display:inline-block;background:#1e3a5f;border-radius:99px;padding:1px 10px;margin:2px;font-size:13px}
+.warn{color:#fbbf24}.ok{color:#4ade80}
+</style></head><body>
+<h1>Via 主页全部搭配清单：一共 848 种，每种都有现成入口</h1>
+<div class="box">
+<p><b>先把账算清（数字对账）：</b></p>
+<ul>
+<li><b>主页 13 套</b>：套装库 12 套（暗夜套、变天套、奶油配色套、恶龙套、蜂窝套、只剩搜索套、夸克风、宁静套、晚安套、纯文字套、仪表盘套、樱花动态套）＋根目录科技风整页主页 1 套。</li>
+<li><b>内置效果 3 种</b>：极光、下雪、樱花。套装库 12 套的网址后面加 <code>?fx=极光</code> 这类尾巴，打开就是带效果的样子；不加尾巴就是原样。所以每套有「原样＋3 种效果」共 4 种打开样子。科技风整页自带效果，不支持加尾巴，只有原样 1 种。</li>
+<li><b>仪表盘套多一个收藏样式</b>：格子收藏 / 蜂窝收藏（网址加 <code>?fav=fengwo</code>），所以仪表盘套的样子数翻倍。</li>
+<li><b>脚本 15 个</b>：11 个美化特效脚本（极光套、猫系套、莫兰迪套、四季套、下雪特效、流星特效、点击烟花、猫爪印点击、字体美化、阅读进度条、页面精致化）＋4 个专用脚本（科技风美化、看板娘、搜索卡片美化、脚本站美化）。脚本装在 Via 里，对所有网页生效；也可以一个都不装。</li>
+<li><b>总数这样算</b>：一种搭配＝选 1 套主页样子 ＋ 选 0 或 1 个脚本。主页样子数＝普通 11 套×4 种效果 ＋ 仪表盘套×4 种效果×2 种收藏 ＋ 科技风整页×1 ＝ 44＋8＋1＝<b>53 种主页样子</b>。脚本选择＝15 个脚本＋不装＝16 种。53×16＝<b>848 种搭配</b>，下面一条不少全列出来了。</li>
+<li>想叠两个以上脚本也可以（比如字体美化＋点击烟花），那是自由叠加，不单独计数；清单里每种都写了能不能叠、和谁打架。</li>
+</ul>
+<p><b>怎么用这页：</b>下面用筛选挑主页/效果/脚本，或搜名字；点任意一条「点开看详情」，里面有预览、用了哪些东西、一步一步怎么装、搭配后网址一键复制、直接打开看效果、脚本安装链接。</p>
+<p><a href="图库.html">← 回图库看大图和拖动对比</a></p>
+</div>
+
+<div class="box">
+<label>主页 <select id="fHome"></select></label>
+<label>内置效果 <select id="fFx"></select></label>
+<label>脚本 <select id="fScript"></select></label>
+<input type="search" id="fQ" placeholder="搜搭配名，如：恶龙 极光">
+<p id="count"></p>
+</div>
+<div class="grid" id="list"></div>
+<p style="text-align:center"><button id="more" class="ghost">显示更多</button></p>
+
+<script>
+var BASE='https://yiming918.github.io/via-home/';
+var HOMES=[
+ {n:'暗夜套',d:'深色安静风，晚上用不刺眼',fx:1},
+ {n:'变天套',d:'壁纸随清晨/正午/黄昏/夜晚自动换',fx:1},
+ {n:'奶油配色套',d:'柔和奶油色，浅色清爽',fx:1},
+ {n:'恶龙套',d:'深底火焰橙红，顶上「恶龙咆哮」大字，像游戏界面',fx:1},
+ {n:'蜂窝套',d:'书签是六边形蜂窝，错位咬合',fx:1},
+ {n:'只剩搜索套',d:'只有一个搜索框，极简',fx:1},
+ {n:'夸克风',d:'仿夸克浏览器主页，用惯夸克的人顺手',fx:1},
+ {n:'宁静套',d:'深色安静风',fx:1},
+ {n:'晚安套',d:'深色安静风，睡前氛围',fx:1},
+ {n:'纯文字套',d:'纸色底，书签是分组文字列表，不用图标',fx:1},
+ {n:'仪表盘套',d:'天气卡（自动定位）＋备忘卡＋每日一言＋标签搜索＋书签',fx:1,fav:1},
+ {n:'樱花动态套',d:'樱花飘落动态背景（自带）',fx:1},
+ {n:'科技风整页',d:'根目录现行整页主页，暗色科技风，自带效果，不支持 ?fx= 尾巴',fx:0,root:1}
+];
+var FX=[
+ {n:'原样',d:'不加任何内置效果，就是主页本来的样子'},
+ {n:'极光',d:'页面上铺一层缓慢流动的极光光晕（紫/绿/蓝）'},
+ {n:'下雪',d:'全屏飘雪，雪花大小速度随机，不挡点击'},
+ {n:'樱花',d:'樱花瓣飘落'}
+];
+var SCRIPTS=[
+ {n:'不装脚本',d:'只用主页，不装任何脚本，最省事',none:1},
+ {n:'极光套',d:'流动极光光晕＋偶尔流星＋点击星尘＋极光渐变阅读进度条，全站生效'},
+ {n:'猫系套',d:'点屏幕落粉色猫爪印＋滑动飘气泡＋暖粉滚动条，全站生效'},
+ {n:'莫兰迪套',d:'莫兰迪粉灰点缀＋图片圆角柔光＋阅读进度细线，安静耐看，全站生效'},
+ {n:'四季套',d:'按月份自动换：冬飘雪、春樱花、夏气泡、秋落叶，全站生效'},
+ {n:'下雪特效',d:'全屏飘雪，不挡点击；和樱花类二选一',fxdup:'下雪'},
+ {n:'流星特效',d:'时不时一颗流星划过；极光套里已有流星，装了极光套不用再装它'},
+ {n:'点击烟花',d:'点哪里哪里炸开一小朵彩色烟花'},
+ {n:'猫爪印点击',d:'点哪里落粉色猫爪印；猫系套里已有同款，二选一'},
+ {n:'字体美化',d:'全站字体更顺滑整齐，和任何特效都不打架，可随便叠'},
+ {n:'阅读进度条',d:'屏幕顶部细线，读到哪走到哪；极光套/莫兰迪套/页面精致化里已有同类，只生效一个'},
+ {n:'页面精致化',d:'阅读进度条＋图片按钮圆角阴影＋细滚动条三件套'},
+ {n:'科技风美化',d:'全站暗色科技风＋点击特效＋星星拖尾＋樱花飘落，力度最大；和深色主页叠会更暗'},
+ {n:'看板娘',d:'网页右下角 Live2D 小人，需联网加载模型'},
+ {n:'搜索卡片美化',d:'只对百度/Bing/Google 搜索结果页生效，变圆角卡片；主页上看不到变化，搜东西时才有'},
+ {n:'脚本站美化',d:'只对 Greasyfork 脚本站生效，列表卡片化；别处看不到变化'}
+];
+function enc(s){return encodeURIComponent(s);}
+function homeUrl(h,fx,fav){
+  if(h.root)return BASE;
+  var u=BASE+enc('套装库')+'/'+enc(h.n)+'/';
+  var q=[];
+  if(fav==='蜂窝收藏')q.push('fav=fengwo');
+  if(fx&&fx!=='原样')q.push('fx='+enc(fx));
+  if(q.length)u+='?'+q.join('&');
+  return u;
+}
+function scriptUrl(s){return BASE+enc('脚本')+'/'+enc(s.n)+'.user.js';}
+function previewImg(h){return h.root?'':('预览图/'+h.n+'.jpg');}
+// 生成全部 848 种
+var ALL=[];
+HOMES.forEach(function(h){
+  var fxs=h.fx?FX:[FX[0]];
+  var favs=h.fav?['格子收藏','蜂窝收藏']:[null];
+  fxs.forEach(function(fx){favs.forEach(function(fav){SCRIPTS.forEach(function(s){
+    var name=h.n+(fav?'（'+fav+'）':'')+'＋'+(fx.n==='原样'?'原样效果':fx.n+'效果')+'＋'+s.n;
+    ALL.push({h:h,fx:fx,fav:fav,s:s,name:name,url:homeUrl(h,fx.n,fav)});
+  });});});
+});
+document.getElementById('count').dataset.total=ALL.length;
+
+var fHome=document.getElementById('fHome'),fFx=document.getElementById('fFx'),fScript=document.getElementById('fScript'),fQ=document.getElementById('fQ');
+function fill(sel,items){sel.innerHTML='<option value="">全部</option>'+items.map(function(x){return '<option>'+x+'</option>';}).join('');}
+fill(fHome,HOMES.map(function(h){return h.n;}));
+fill(fFx,FX.map(function(f){return f.n;}));
+fill(fScript,SCRIPTS.map(function(s){return s.n;}));
+
+var shown=60,filtered=ALL;
+function warn(c){
+  var w=[];
+  if(c.s.fxdup&&c.fx.n===c.s.fxdup)w.push('注意：主页内置'+c.fx.n+'效果和「'+c.s.n+'」脚本是同一种效果，叠一起会重复，选一个就行。');
+  if(c.fx.n==='樱花'&&c.s.n==='四季套')w.push('注意：四季套春天也是樱花，和主页樱花效果叠一起会更密，嫌花就把效果换原样。');
+  if(c.fx.n==='下雪'&&c.s.n==='四季套')w.push('注意：四季套冬天也是飘雪，和主页下雪效果叠一起雪更密。');
+  if(c.h.n==='樱花动态套'&&c.fx.n==='樱花')w.push('注意：樱花动态套自带樱花，再加樱花效果花瓣翻倍。');
+  if(c.s.n==='科技风美化')w.push('注意：科技风美化会把全站变暗色，主页也会被它盖一层；想看主页原样配色就别装它，或在 Via 设置→脚本里临时关掉。');
+  return w;
+}
+function detail(c){
+  var w=warn(c);
+  var html='';
+  html+='<p><span class="tag">主页：'+c.h.n+'</span><span class="tag">效果：'+c.fx.n+'</span>'+(c.fav?'<span class="tag">收藏：'+c.fav+'</span>':'')+'<span class="tag">脚本：'+c.s.n+'</span></p>';
+  html+='<p><b>用了哪些东西：</b></p><ul>';
+  html+='<li>主页「'+c.h.n+'」：'+c.h.d+'。含搜索和书签区，书签不预置任何网站，自己加；所有套共用一份书签，换搭配书签不丢。</li>';
+  html+='<li>内置效果「'+c.fx.n+'」：'+c.fx.d+'。'+(c.fx.n==='原样'?'网址不加尾巴。':'靠网址尾巴 ?fx='+c.fx.n+' 打开，不用装任何东西。')+'</li>';
+  if(c.fav)html+='<li>收藏样式「'+c.fav+'」：'+(c.fav==='蜂窝收藏'?'书签区六边形蜂窝排布，网址带 fav=fengwo；也可以在主页书签区点「蜂窝收藏/格子收藏」切换，会记住。':'书签区普通格子排布。')+'</li>';
+  html+='<li>脚本「'+c.s.n+'」：'+c.s.d+'。</li></ul>';
+  if(w.length)html+='<p class="warn">'+w.join('<br>')+'</p>';
+  html+='<p><b>怎么使用（一步一步）：</b></p><ol>';
+  html+='<li>先点下面「直接打开看搭配效果」，确认就是你要的样子。成功标志：打开的页面是「'+c.h.n+'」'+(c.fx.n==='原样'?'':'带'+c.fx.n+'效果')+(c.fav==='蜂窝收藏'?'、书签是蜂窝排布':'')+'。</li>';
+  html+='<li>点「一键复制搭配网址」，然后打开 Via → 右下角菜单 → 设置 → 通用 → 主页 → 选「网页」→ 粘贴网址保存。搭配网址：<code>'+c.url+'</code></li>';
+  html+='<li>回 Via 主页下拉刷新。成功标志：主页变成这个搭配的样子；没变就把 Via 关掉重开一次。常见坑：网址要填在「网页」栏，不是搜索框。</li>';
+  if(c.s.none){
+    html+='<li>这款不装脚本，到这就完事了。加书签：点书签区「＋ 添加」填名字和网址，成功标志是多出一个格子、点开能进网站。</li>';
+  }else{
+    html+='<li>装脚本：在 Via 地址栏打开脚本安装链接 <a href="'+scriptUrl(c.s)+'">'+c.s.n+' 脚本安装链接</a>，弹出安装点确认。成功标志：Via 设置 → 脚本 里能看到「'+c.s.n+'」且是开启状态。</li>';
+    html+='<li>回主页和随便打开一个网页看效果：'+c.s.d+'。不喜欢了：Via 设置 → 脚本 里关掉或删掉它，主页不受影响。</li>';
+    html+='<li>加书签：点书签区「＋ 添加」填名字和网址。成功标志：多出格子、点开能进网站。书签只存在这台手机这个浏览器里，清数据会清掉。</li>';
+  }
+  html+='</ol>';
+  html+='<p><a href="'+c.url+'" target="_blank" rel="noopener">直接打开看搭配效果</a> ';
+  html+='<button data-copy="'+c.url+'">一键复制搭配网址</button>';
+  if(!c.s.none)html+='<button data-copy="'+scriptUrl(c.s)+'">复制脚本安装链接</button>';
+  html+='<button class="ghost" data-live="'+c.url+'">在这页里看动态预览</button></p>';
+  html+='<div class="live"></div>';
+  if(previewImg(c.h))html+='<p>主页原样预览图（效果和脚本是动态的，点上面「直接打开」或「动态预览」看真效果）：</p><img src="'+previewImg(c.h)+'" alt="'+c.h.n+'预览图" loading="lazy">';
+  return html;
+}
+function render(){
+  var list=document.getElementById('list');
+  document.getElementById('count').innerHTML='共 <b>'+ALL.length+'</b> 种搭配，当前筛选出 <b>'+filtered.length+'</b> 种，显示前 '+Math.min(shown,filtered.length)+' 种。';
+  list.innerHTML=filtered.slice(0,shown).map(function(c,i){
+    return '<article class="card">'+(previewImg(c.h)?'<img src="'+previewImg(c.h)+'" alt="'+c.h.n+'预览图" loading="lazy">':'')
+      +'<h3>'+c.name+'</h3><p>'+c.h.d+'；效果：'+c.fx.d+'；脚本：'+c.s.d+'</p>'
+      +'<button class="toggle" data-i="'+i+'">点开看详情：用了啥、怎么用</button>'
+      +'<div class="detail" hidden></div></article>';
+  }).join('');
+  document.getElementById('more').style.display=filtered.length>shown?'':'none';
+  list.querySelectorAll('.toggle').forEach(function(b){
+    b.onclick=function(){
+      var d=b.nextElementSibling,c=filtered[+b.dataset.i];
+      if(d.hidden&&!d.innerHTML)d.innerHTML=detail(c);
+      d.hidden=!d.hidden;
+      b.textContent=d.hidden?'点开看详情：用了啥、怎么用':'收起详情';
+      bindDetail(d);
+    };
+  });
+}
+function bindDetail(d){
+  d.querySelectorAll('[data-copy]').forEach(function(b){
+    b.onclick=function(){
+      var t=b.getAttribute('data-copy'),old=b.textContent;
+      function done(){b.textContent='已复制 ✓';setTimeout(function(){b.textContent=old;},1500);}
+      function fb(){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done();}catch(e){prompt('复制这个网址',t);}i.remove();}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();
+    };
+  });
+  d.querySelectorAll('[data-live]').forEach(function(b){
+    b.onclick=function(){
+      var box=d.querySelector('.live');
+      box.innerHTML='<iframe src="'+b.getAttribute('data-live')+'" title="搭配动态预览"></iframe><p>上面就是这个搭配打开后的真样子（书签区是空的，自己加）。</p>';
+    };
+  });
+}
+function apply(){
+  var q=fQ.value.trim();
+  filtered=ALL.filter(function(c){
+    if(fHome.value&&c.h.n!==fHome.value)return false;
+    if(fFx.value&&c.fx.n!==fFx.value)return false;
+    if(fScript.value&&c.s.n!==fScript.value)return false;
+    if(q&&c.name.indexOf(q)<0)return false;
+    return true;
+  });
+  shown=60;render();
+}
+[fHome,fFx,fScript].forEach(function(s){s.onchange=apply;});
+fQ.oninput=apply;
+document.getElementById('more').onclick=function(){shown+=60;render();};
+render();
+</script></body></html>
