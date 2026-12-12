@@ -439,13 +439,13 @@ editForm.addEventListener("submit", function (ev) {
 <script>
 /* 搭配特效：网址加 ?fx=极光 / ?fx=下雪 / ?fx=樱花，打开就是搭配好的样子 */
 (function(){
- var fx=new URLSearchParams(location.search).get('fx'); if(!fx) return;
- var d=document.createElement('div'); d.setAttribute('aria-hidden','true');
- d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden';
- if(fx==='极光'){d.style.background='linear-gradient(120deg,rgba(0,255,170,.28),rgba(0,140,255,.10) 40%,rgba(190,0,255,.28) 75%,transparent)';d.style.mixBlendMode='screen';}
+ var fx=new URLSearchParams(location.search).get('fx'); if(!fx||fx==='天气变化') return;
+ var d=document.createElement('div'); d.setAttribute('aria-hidden','true'); d.className='combo-fx';
+ d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;opacity:.75';
+ if(fx==='极光'){d.style.background='linear-gradient(120deg,rgba(0,255,170,.20),rgba(0,140,255,.08) 40%,rgba(190,0,255,.20) 75%,transparent)';d.style.mixBlendMode='screen';}
  else{
    var ch=fx==='下雪'?'❄':fx==='樱花'?'🌸':'✨';
-   for(var i=0;i<36;i++){var s=document.createElement('span');s.textContent=ch;s.style.cssText='position:absolute;top:-40px;left:'+(Math.random()*100)+'%;font-size:'+(12+Math.random()*16)+'px;opacity:'+(0.5+Math.random()*0.5)+';animation:fxfall '+(5+Math.random()*6)+'s linear '+(Math.random()*5)+'s infinite';d.appendChild(s);}
+   for(var i=0;i<18;i++){var s=document.createElement('span');s.textContent=ch;s.style.cssText='position:absolute;top:-40px;left:'+(Math.random()*100)+'%;font-size:'+(10+Math.random()*10)+'px;opacity:'+(0.35+Math.random()*0.4)+';animation:fxfall '+(6+Math.random()*6)+'s linear '+(Math.random()*5)+'s infinite';d.appendChild(s);}
    var st=document.createElement('style');st.textContent='@keyframes fxfall{to{transform:translateY(110vh) rotate(300deg)}}';document.head.appendChild(st);
  }
  document.body.appendChild(d);
@@ -537,15 +537,15 @@ window.__wxSearchCityImpl=function(name,cb){
   /* 收藏样式：格子 / 蜂窝（每套主页都支持） */
   if(fav==='fengwo'||fav==='grid'){
     var honey=fav==='fengwo';
-    var css='.tiles.honeycomb{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px 4px!important}'
-      +'.tiles.honeycomb .tile{grid-column:span 2;aspect-ratio:1/1.08;padding:18px 8px 12px;border-radius:0!important;border:0!important;background:#1e293b;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}'
+    var css='.tiles.gridforce{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}'+'.tiles.gridforce .tile{grid-column:auto!important;aspect-ratio:auto!important;clip-path:none!important;border-radius:14px!important;padding:14px 8px!important}'+'#groups.gridforce a{clip-path:none!important;border-radius:14px!important;width:auto!important;height:auto!important}'+'.tiles.honeycomb{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px 4px!important}'
+      +'.tiles.honeycomb .tile{grid-column:span 2;aspect-ratio:1/1.08;padding:18px 8px 12px;border-radius:0!important;border:0!important;background:#1e293b!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}'
       +'.tiles.honeycomb .tile:nth-child(6n+4){grid-column:2/span 2}.tiles.honeycomb .tile:nth-child(6n+5){grid-column:4/span 2}'
       +'#groups.honeycomb a{display:inline-flex;align-items:center;justify-content:center;width:104px;height:112px;margin:4px;padding:10px;background:#1e293b;color:#e5eef7;text-align:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);vertical-align:top}';
     var st2=document.createElement('style');st2.textContent=css;document.head.appendChild(st2);
     var tiles=document.getElementById('myTiles')||document.querySelector('.tiles');
     var groups=document.getElementById('groups');
-    if(tiles)tiles.classList.toggle('honeycomb',honey);
-    if(groups)groups.classList.toggle('honeycomb',honey);
+    if(tiles){tiles.classList.toggle('honeycomb',honey);tiles.classList.toggle('gridforce',!honey);}
+    if(groups){groups.classList.toggle('honeycomb',honey);groups.classList.toggle('gridforce',!honey);}
     if(!tiles&&!groups){
       /* 这套本来没书签区（如只剩搜索套）：补一个，共用同一份书签 */
       var sec=document.createElement('section');
@@ -625,6 +625,7 @@ window.__wxSearchCityImpl=function(name,cb){
 (function(){
   var Q=new URLSearchParams(location.search),wall=Q.get('wall');
   function applyWall(src,label){
+    if(src&&src.indexOf('data:')!==0){var im=new Image();im.onerror=function(){var d=document.createElement('div');d.textContent='壁纸没换上：图片打不开（'+label+'），检查网址或换一张';d.style.cssText='position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(180,30,30,.85);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},5000);};im.src=src;}
     var st=document.createElement('style');
     st.textContent='body{background-image:url("'+src.replace(/"/g,'')+'")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}';
     document.head.appendChild(st);
@@ -634,8 +635,11 @@ window.__wxSearchCityImpl=function(name,cb){
   }
   function resolve(w){
     if(!w)return null;
-    if(/^https?:\/\//.test(w))return w;
-    var base=location.pathname.indexOf('/套装库/')>=0?'../':'套装库/';
+    if(/^https?:\/\//.test(w)||w.indexOf('data:')===0)return w;
+    var inSets=false;try{inSets=decodeURIComponent(location.pathname).indexOf('/套装库/')>=0;}catch(e){}
+    var base=inSets?'../':'套装库/';
+    if(w==='科技风'||w==='科技风整页')return inSets?'../../wallpaper.jpg':'wallpaper.jpg';
+    if(w==='变天套')return base+encodeURIComponent(w)+'/'+encodeURIComponent('壁纸-夜晚.jpg');
     return base+encodeURIComponent(w)+'/'+encodeURIComponent('壁纸.jpg');
   }
   var saved=null;try{saved=localStorage.getItem('via-home-wallpaper');}catch(e){}

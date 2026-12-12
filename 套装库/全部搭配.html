@@ -77,7 +77,7 @@ var HOMES=[
  {n:'纯文字套',d:'纸色底，书签是分组文字列表，不用图标',fx:1,fav:1},
  {n:'仪表盘套',d:'天气卡（自动定位）＋备忘卡＋每日一言＋标签搜索＋书签',fx:1,fav:1},
  {n:'樱花动态套',d:'樱花飘落动态背景（自带）',fx:1,fav:1},
- {n:'科技风整页',d:'根目录现行整页主页，暗色科技风，自带效果，不支持 ?fx= 尾巴',fx:1,fav:1,root:1}
+ {n:'科技风整页',d:'根目录现行整页主页，暗色科技风，自带效果，全部搭配尾巴都支持',fx:1,fav:1,root:1}
 ];
 var FX=[
  {n:'原样',d:'不加任何内置效果，就是主页本来的样子'},
@@ -106,8 +106,7 @@ var SCRIPTS=[
 ];
 function enc(s){return encodeURIComponent(s);}
 function homeUrl(h,fx,fav){
-  if(h.root)return BASE;
-  var u=BASE+enc('套装库')+'/'+enc(h.n)+'/';
+  var u=h.root?BASE:(BASE+enc('套装库')+'/'+enc(h.n)+'/');
   var q=[];
   if(fav==='蜂窝收藏')q.push('fav=fengwo');
   if(fx&&fx!=='原样')q.push('fx='+enc(fx));
@@ -230,7 +229,7 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
   var ENGS=['默认','百度','必应','谷歌','搜狗','360','Duck','Yandex','神马'];
   var COMPS=['天气','备忘','一言'];
   var cWall=document.getElementById('cWall');
-  cWall.innerHTML='<option value="">原壁纸（这套自己的）</option>'+HOMES.filter(function(h){return !h.root;}).map(function(h){return '<option value="'+h.n+'">'+h.n+'的壁纸</option>';}).join('');
+  cWall.innerHTML='<option value="">原壁纸（这套自己的）</option>'+HOMES.map(function(h){return '<option value="'+h.n+'">'+h.n+'的壁纸</option>';}).join('');
   var cHome=document.getElementById('cHome'),cBg=document.getElementById('cBg'),cEng=document.getElementById('cEng');
   cHome.innerHTML=HOMES.map(function(h){return '<option>'+h.n+'</option>';}).join('');
   cBg.innerHTML=BGS.map(function(x){return '<option>'+x+'</option>';}).join('');
