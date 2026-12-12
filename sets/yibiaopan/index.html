@@ -751,24 +751,37 @@ function wxRender(data, place, isSample) {
   var cur = data.current, day = data.daily;
   var txt = WX_CODES[cur.weather_code] || '未知';
   D.getElementById('wxBig').innerHTML = place + ' ' + Math.round(cur.temperature_2m) + '° ' + txt + (isSample ? '<span class="wx-tag">示例数据</span>' : '<span class="wx-tag">实时</span>');
-  D.getElementById('wxSub').textContent = '今日 ' + Math.round(day.temperature_2m_min[0]) + '° ~ ' + Math.round(day.temperature_2m_max[0]) + '°' + (isSample ? '。定位和网络都拿不到时，先给你看北京的样子做参考。' : '。出门前瞄一眼，心里有数。');
+  D.getElementById('wxSub').textContent = '今日 ' + Math.round(day.temperature_2m_min[0]) + '° ~ ' + Math.round(day.temperature_2m_max[0]) + '°' + (isSample ? '。' : '。出门前瞄一眼，心里有数。');
+}
+function wxFail(msg) {
+  D.getElementById('wxBig').textContent = '天气没定位到';
+  D.getElementById('wxSub').textContent = msg || '定位没成功——在下面输入你的城市，选一次就记住，下次自动显示。';
 }
 function wxLoad(lat, lon, place) {
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
   fetch(url).then(function (r) { return r.json(); }).then(function (data) {
-    if (data && data.current) wxRender(data, place, false); else wxSample();
-  }).catch(wxSample);
+    if (data && data.current) wxRender(data, place, false); else wxFail('天气数据没拿到，检查网络，或在下面改城市。');
+  }).catch(function(){ wxFail('天气数据没拿到，检查网络，或在下面改城市。'); });
 }
-function wxSample() {
-  wxRender({ current: { temperature_2m: 6, weather_code: 2 }, daily: { temperature_2m_min: [1], temperature_2m_max: [11] } }, '北京', true);
+function wxByIp() {
+  fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
+    if (d && d.success !== false && d.latitude) { wxLoad(d.latitude, d.longitude, d.city || '当前位置'); }
+    else { return fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d2){
+      if (d2 && d2.latitude) wxLoad(d2.latitude, d2.longitude, d2.city || '当前位置'); else wxFail();
+    }); }
+  }).catch(function(){
+    fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d2){
+      if (d2 && d2.latitude) wxLoad(d2.latitude, d2.longitude, d2.city || '当前位置'); else wxFail();
+    }).catch(function(){ wxFail(); });
+  });
 }
 var savedCity=null; try{savedCity=JSON.parse(localStorage.getItem('via-home-wx-city')||'null');}catch(e){}
 if (savedCity && savedCity.lat) { wxLoad(savedCity.lat, savedCity.lon, savedCity.name); }
 else if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(function (pos) {
     wxLoad(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4), '当前位置');
-  }, function () { wxLoad(39.9042, 116.4074, '北京'); }, { timeout: 6000 });
-} else { wxLoad(39.9042, 116.4074, '北京'); }
+  }, function () { wxByIp(); }, { timeout: 6000 });
+} else { wxByIp(); }
 
 /* ---------- yibiaopan: memo (localStorage) ---------- */
 var MEMO_KEY = 'via-home-memo-v1';
