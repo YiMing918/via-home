@@ -61,17 +61,25 @@ Via 定制（Logo/搜索框/背景/收藏/高级）每个类目怎么调、填�
 
 ## 网页脚本（可选，不装也不影响主页）
 
-在 Via 地址栏打开下面链接，弹出安装点确认即可。管理位置：Via 设置 → 脚本。
+点下面「安装说明」打开说明页，点里面大按钮安装；Via 没弹安装确认时，按说明页办法一：复制脚本链接 → Via 设置 → 脚本 → 右上角「+」→ 从 URL 安装 → 粘贴确定。管理位置：Via 设置 → 脚本。成功标志：脚本列表里能看到它且开关是开的。
 
-| 脚本（中文名） | 干什么 | 安装链接 |
-|---|---|---|
-| 科技风美化 | 全站暗色科技风＋点击特效 | https://yiming918.github.io/via-home/脚本/科技风美化.user.js |
-| 看板娘 | 网页右下角小人 | https://yiming918.github.io/via-home/脚本/看板娘.user.js |
-| 搜索卡片美化 | 搜索结果变圆角卡片 | https://yiming918.github.io/via-home/脚本/搜索卡片美化.user.js |
-| 脚本站美化 | Greasyfork 列表卡片化 | https://yiming918.github.io/via-home/脚本/脚本站美化.user.js |
-| 极光套/猫系套/莫兰迪套/四季套 | 整套配色特效 | 在仓库「脚本」文件夹里，点开对应文件 |
-| 下雪/流星/点击烟花/猫爪印 | 单个特效 | 同上 |
-| 字体美化/阅读进度条/页面精致化 | 小优化 | 同上 |
+| 脚本（中文名） | 安装 |
+|---|---|
+| 下雪特效 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/下雪特效.html) |
+| 四季套 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/四季套.html) |
+| 字体美化 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/字体美化.html) |
+| 搜索卡片美化 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/搜索卡片美化.html) |
+| 极光套 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/极光套.html) |
+| 流星特效 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/流星特效.html) |
+| 点击烟花 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/点击烟花.html) |
+| 猫爪印点击 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/猫爪印点击.html) |
+| 猫系套 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/猫系套.html) |
+| 看板娘 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/看板娘.html) |
+| 科技风美化 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/科技风美化.html) |
+| 脚本站美化 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/脚本站美化.html) |
+| 莫兰迪套 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/莫兰迪套.html) |
+| 阅读进度条 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/阅读进度条.html) |
+| 页面精致化 | [点开安装说明](https://yiming918.github.io/via-home/脚本/安装说明/页面精致化.html) |
 
 ## 仓库里每个文件是干啥的（中文名，一眼看懂）
 
@@ -83,7 +91,8 @@ Via 定制（Logo/搜索框/背景/收藏/高级）每个类目怎么调、填�
 | `套装库/预览图/` | 每套的真截图预览 |
 | `套装库/仪表盘套/index.html` | 仪表盘套本体（index.html 是平台规定名，意思是「主页文件」，不能改） |
 | `套装库/每套/壁纸.jpg` | 这套的背景图 |
-| `脚本/` | 网页脚本，中文名，打开链接点安装 |
+| `脚本/` | 网页脚本本体（.user.js） |
+| `脚本/安装说明/` | 每个脚本的安装说明页，点开照着装，日夜都看得清 |
 | `index.html`（根目录） | 现行科技风整页主页（平台规定名） |
 | `README.md` | 就是你正在看的这页说明（平台规定名，GitHub 自动显示） |
 | `logo-code.html` | 备用 Logo 代码，主页切回默认时才用 |

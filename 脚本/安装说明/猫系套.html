@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫系套 · 安装说明</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;line-height:1.7;background:#ffffff;color:#111111}
+@media(prefers-color-scheme:dark){body{background:#111418;color:#f2f4f8}a{color:#7db4ff}pre{background:#1b1f26!important;color:#e8ecf2!important}}
+h1{font-size:24px} .btn{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#2563eb;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;border:0;width:100%;font-size:17px;box-sizing:border-box}
+.btn2{background:#e8eefc;color:#123!important} @media(prefers-color-scheme:dark){.btn2{background:#26314a;color:#eaf0ff!important}}
+pre{white-space:pre-wrap;word-break:break-all;background:#f2f4f8;color:#111;padding:14px;border-radius:12px;font-size:12px;max-height:40vh;overflow:auto}
+code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
+</style></head><body>
+<h1>猫系套</h1><p>猫系套：点屏幕落一个小猫爪印、慢慢淡掉；滑动时偶尔飘过小气泡；图片按钮大圆角，暖粉色滚动条。暖乎乎的日常款。</p>
+<p><b>先点下面大按钮安装。</b>Via 认出脚本会弹出安装确认，点「安装/确定」。</p>
+<a class="btn" href="https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%8C%AB%E7%B3%BB%E5%A5%97.user.js">点这里安装「猫系套」</a>
+<p>如果点了只打开一页代码、没弹安装（Via 没认出中文链接时会这样），别慌，用下面任一办法：</p>
+<h2>办法一：复制链接去 Via 里装（推荐）</h2>
+<ol><li>点下面按钮复制脚本链接。</li><li>打开 Via → 右下角菜单 → 设置 → 脚本 → 右上角「+」→ 从 URL 安装（或添加脚本）。</li><li>粘贴链接，点确定，弹出安装再点确认。</li></ol>
+<button class="btn btn2" onclick="cp('https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%8C%AB%E7%B3%BB%E5%A5%97.user.js',this)">一键复制脚本链接</button>
+<p>链接：<code>https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%8C%AB%E7%B3%BB%E5%A5%97.user.js</code></p>
+<h2>办法二：复制代码手动加</h2>
+<ol><li>点下面按钮复制全部代码。</li><li>Via → 设置 → 脚本 →「+」→ 新建/手动添加，粘贴保存并开启。</li></ol>
+<button class="btn btn2" onclick="cp(document.getElementById('code').textContent,this)">一键复制全部代码</button>
+<p class="ok">成功标志：Via 设置 → 脚本 里能看到「猫系套」且开关是开的。回主页刷新看效果；不喜欢在脚本列表关掉或删掉，主页不受影响。</p>
+<h2>脚本代码（日夜都看得清）</h2>
+<pre id="code">// ==UserScript==
+// @name         Via 美化大全套 · 猫系套
+// @namespace    ym.via.beautify.sets
+// @version      1.0.0
+// @description  猫系套：点屏幕落一个小猫爪印、慢慢淡掉；滑动时偶尔飘过小气泡；图片按钮大圆角，暖粉色滚动条。暖乎乎的日常款。
+// @match        *://*/*
+// @run-at       document-end
+// @grant        none
+// ==/UserScript==
+(function () {
+  &#x27;use strict&#x27;;
+  if (window.__ymSetCat) return; window.__ymSetCat = true;
+  var PAW = &#x27;data:image/svg+xml;utf8,&#x27; + encodeURIComponent(&#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;&gt;&lt;g fill=&quot;#f28bb4&quot;&gt;&lt;ellipse cx=&quot;50&quot; cy=&quot;62&quot; rx=&quot;20&quot; ry=&quot;16&quot;/&gt;&lt;ellipse cx=&quot;24&quot; cy=&quot;38&quot; rx=&quot;9&quot; ry=&quot;12&quot; transform=&quot;rotate(-18 24 38)&quot;/&gt;&lt;ellipse cx=&quot;42&quot; cy=&quot;28&quot; rx=&quot;9&quot; ry=&quot;12&quot; transform=&quot;rotate(-6 42 28)&quot;/&gt;&lt;ellipse cx=&quot;60&quot; cy=&quot;28&quot; rx=&quot;9&quot; ry=&quot;12&quot; transform=&quot;rotate(6 60 28)&quot;/&gt;&lt;ellipse cx=&quot;77&quot; cy=&quot;38&quot; rx=&quot;9&quot; ry=&quot;12&quot; transform=&quot;rotate(18 77 38)&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&#x27;);
+  var st = document.createElement(&#x27;style&#x27;);
+  st.textContent = &#x27;img,video{border-radius:14px!important}button,input,textarea,select{border-radius:12px!important}&#x27; +
+    &#x27;::-webkit-scrollbar{width:6px!important;height:6px!important}::-webkit-scrollbar-thumb{background:rgba(242,139,180,.55)!important;border-radius:3px!important}&#x27; +
+    &#x27;@keyframes ymPaw{0%{transform:scale(.6) rotate(var(--r));opacity:0}15%{transform:scale(1) rotate(var(--r));opacity:.95}70%{opacity:.8}100%{transform:scale(1.05) rotate(var(--r)) translateY(-8px);opacity:0}}&#x27;;
+  document.head.appendChild(st);
+  var step = 0;
+  // 猫爪印——同类只生效一个：猫系套和猫爪印单件谁先装谁生效
+  if (!window.ymPawDone) {
+    window.ymPawDone = true;
+    document.addEventListener(&#x27;pointerdown&#x27;, function (e) {
+    var p = document.createElement(&#x27;div&#x27;);
+    var size = 30 + Math.random() * 10;
+    p.style.cssText = &#x27;position:fixed;left:&#x27; + (e.clientX - size / 2) + &#x27;px;top:&#x27; + (e.clientY - size / 2) + &#x27;px;width:&#x27; + size + &#x27;px;height:&#x27; + size + &#x27;px;&#x27; +
+      &#x27;background:url(&quot;&#x27; + PAW + &#x27;&quot;) center/contain no-repeat;pointer-events:none;z-index:2147482001;--r:&#x27; + ((step++ % 2 ? -14 : 14) + (Math.random() * 10 - 5)) + &#x27;deg;animation:ymPaw 1.4s ease-out forwards;&#x27;;
+    document.documentElement.appendChild(p);
+    setTimeout(function () { p.remove(); }, 1450);
+    }, { passive: true });
+  }
+})();
+</pre>
+<script>
+function cp(t,b){function done(){b.textContent='已复制，去 Via 粘贴';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('长按复制：',t);}ta.remove();}}
+</script></body></html>

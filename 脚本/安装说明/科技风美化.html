@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科技风美化 · 安装说明</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;line-height:1.7;background:#ffffff;color:#111111}
+@media(prefers-color-scheme:dark){body{background:#111418;color:#f2f4f8}a{color:#7db4ff}pre{background:#1b1f26!important;color:#e8ecf2!important}}
+h1{font-size:24px} .btn{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#2563eb;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;border:0;width:100%;font-size:17px;box-sizing:border-box}
+.btn2{background:#e8eefc;color:#123!important} @media(prefers-color-scheme:dark){.btn2{background:#26314a;color:#eaf0ff!important}}
+pre{white-space:pre-wrap;word-break:break-all;background:#f2f4f8;color:#111;padding:14px;border-radius:12px;font-size:12px;max-height:40vh;overflow:auto}
+code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
+</style></head><body>
+<h1>科技风美化</h1><p>美化全套：全站暗色科技风（智能排除自带黑底的网站）+ 点击特效（波纹/飘字/爱心）+ 星星拖尾 + 樱花飘落 + 页面样式美化（选中霓虹、发光滚动条、输入框光圈、图片圆角微光、代码块）。安卓 Via 与 iPhone Safari（Userscripts）通用。</p>
+<p><b>先点下面大按钮安装。</b>Via 认出脚本会弹出安装确认，点「安装/确定」。</p>
+<a class="btn" href="https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%A7%91%E6%8A%80%E9%A3%8E%E7%BE%8E%E5%8C%96.user.js">点这里安装「科技风美化」</a>
+<p>如果点了只打开一页代码、没弹安装（Via 没认出中文链接时会这样），别慌，用下面任一办法：</p>
+<h2>办法一：复制链接去 Via 里装（推荐）</h2>
+<ol><li>点下面按钮复制脚本链接。</li><li>打开 Via → 右下角菜单 → 设置 → 脚本 → 右上角「+」→ 从 URL 安装（或添加脚本）。</li><li>粘贴链接，点确定，弹出安装再点确认。</li></ol>
+<button class="btn btn2" onclick="cp('https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%A7%91%E6%8A%80%E9%A3%8E%E7%BE%8E%E5%8C%96.user.js',this)">一键复制脚本链接</button>
+<p>链接：<code>https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%A7%91%E6%8A%80%E9%A3%8E%E7%BE%8E%E5%8C%96.user.js</code></p>
+<h2>办法二：复制代码手动加</h2>
+<ol><li>点下面按钮复制全部代码。</li><li>Via → 设置 → 脚本 →「+」→ 新建/手动添加，粘贴保存并开启。</li></ol>
+<button class="btn btn2" onclick="cp(document.getElementById('code').textContent,this)">一键复制全部代码</button>
+<p class="ok">成功标志：Via 设置 → 脚本 里能看到「科技风美化」且开关是开的。回主页刷新看效果；不喜欢在脚本列表关掉或删掉，主页不受影响。</p>
+<h2>脚本代码（日夜都看得清）</h2>
+<pre id="code">// ==UserScript==
+// @name         Via 美化全套
+// @namespace    ym.via.techstyle
+// @version      2.2.1
+// @description  美化全套：全站暗色科技风（智能排除自带黑底的网站）+ 点击特效（波纹/飘字/爱心）+ 星星拖尾 + 樱花飘落 + 页面样式美化（选中霓虹、发光滚动条、输入框光圈、图片圆角微光、代码块）。安卓 Via 与 iPhone Safari（Userscripts）通用。
+// @match        *://*/*
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  &#x27;use strict&#x27;;
+
+  /* ===== 开关（true=开，false=关，改完保存、刷新网页生效） ===== */
+  var DARK_TECH  = true;  // 全站暗色科技风（整页反色成深色，图片视频保持正常色；自带黑底的网站自动跳过）
+  var EYE_CARE   = false;  // 护眼（暖色调）——已关（YM 不要护眼）
+  var PAGE_STYLE = true;  // 页面样式美化（选中/滚动条/输入框/图片/按钮/代码块）
+  var CLICK_FX   = true;  // 点击特效（点哪儿出波纹 + 飘字 + 爱心）
+  var STAR_TRAIL = true;  // 星星拖尾（手指滑动时带小星星）
+  var SAKURA     = true;  // 樱花飘落（页面上一直有花瓣慢慢飘）
+
+  var OWN_PAGE = /(^|\.)yiming918\.github\.io$/.test(location.hostname);  // 自己的整页主页本身就是深色成品，不反色
+
+  /* ---------- 滤镜（暗色/护眼）：单独一个 style，方便智能排除时调整 ---------- */
+  function buildFilterCss(useDark) {
+    var chain = [];
+    if (useDark) chain.push(&#x27;invert(1) hue-rotate(180deg) brightness(.94) contrast(.96)&#x27;);
+    if (EYE_CARE) chain.push(&#x27;sepia(.30) brightness(.99)&#x27;);
+    var out = &#x27;&#x27;;
+    if (chain.length) out += &#x27;html { filter: &#x27; + chain.join(&#x27; &#x27;) + &#x27; !important; }\n&#x27;;
+    if (useDark) out += &#x27;img, video, canvas, picture, svg { filter: invert(1) hue-rotate(180deg) !important; }\n&#x27;;
+    return out;
+  }
+  var filterStyle = null;
+  function injectFilter(useDark) {
+    if (OWN_PAGE) useDark = false;
+    if (!document.documentElement) return;
+    if (!filterStyle) {
+      filterStyle = document.createElement(&#x27;style&#x27;);
+      filterStyle.id = &#x27;via-filter-style&#x27;;
+      (document.head || document.documentElement).appendChild(filterStyle);
+    }
+    filterStyle.textContent = buildFilterCss(useDark);
+  }
+
+  /* ---------- 主样式 ---------- */
+  var css = &#x27;html { background: #05090f !important; }\n&#x27;;
+
+  if (PAGE_STYLE) {
+    css += `
+::selection { background: rgba(0,229,255,.85) !important; color: #02141c !important; }
+::-webkit-scrollbar { width: 8px !important; height: 8px !important; }
+::-webkit-scrollbar-track { background: rgba(10,25,40,.25) !important; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#00e5ff,#7c4dff) !important; border-radius: 8px !important; }
+a { transition: text-shadow .18s ease !important; }
+a:hover, a:active { text-shadow: 0 0 7px rgba(0,229,255,.85), 0 0 2px rgba(0,229,255,.9) !important; }
+img, video { border-radius: 10px !important; box-shadow: 0 0 0 1px rgba(0,229,255,.28) !important; }
+input, textarea, select { transition: box-shadow .18s ease, border-color .18s ease !important; }
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(0,229,255,.75) !important;
+  box-shadow: 0 0 0 2px rgba(0,229,255,.45), 0 0 14px rgba(0,229,255,.28) !important;
+}
+button, [role=&quot;button&quot;], input[type=&quot;submit&quot;], input[type=&quot;button&quot;] { box-shadow: 0 0 8px rgba(0,229,255,.18) !important; }
+blockquote { border-left: 3px solid rgba(0,229,255,.65) !important; background: rgba(0,229,255,.05) !important; }
+`;
+    if (!DARK_TECH) {
+      css += `
+pre { background:#08131f !important; color:#a5f3fc !important; border:1px solid rgba(0,229,255,.28) !important; border-radius:10px !important; }
+pre code { background: transparent !important; color: inherit !important; }
+code { background: rgba(0,229,255,.10) !important; border-radius: 5px !important; padding: 0 4px !important; }
+`;
+    }
+  }
+
+  /* ---------- 特效层样式 ---------- */
+  css += `
+#via-fx-layer { position: fixed !important; inset: 0 !important; pointer-events: none !important; z-index: 2147483647 !important; overflow: hidden !important; }
+.via-ripple { position: absolute; border: 2px solid rgba(0,229,255,.9); border-radius: 50%; transform: translate(-50%,-50%); animation: viaRipple .65s ease-out forwards; }
+@keyframes viaRipple { from { width: 12px; height: 12px; opacity: .95; } to { width: 96px; height: 96px; opacity: 0; } }
+.via-float { position: absolute; transform: translate(-50%,-50%); font-weight: 700; pointer-events: none; animation: viaFloatUp .9s ease-out forwards; text-shadow: 0 0 8px rgba(0,229,255,.65); }
+@keyframes viaFloatUp { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -72px; } }
+.via-star { position: absolute; transform: translate(-50%,-50%); color: #7df9ff; pointer-events: none; animation: viaStarFade .7s ease-out forwards; text-shadow: 0 0 6px rgba(0,229,255,.9); }
+@keyframes viaStarFade { from { opacity: 1; } to { opacity: 0; margin-top: 16px; } }
+.via-petal { position: absolute; top: -4vh; background: radial-gradient(circle at 30% 30%, #ffe3ee, #ff9ec4); border-radius: 80% 0 80% 0; opacity: .85; pointer-events: none; animation-name: viaSakuraFall; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes viaSakuraFall {
+  0% { transform: translate3d(0,-4vh,0) rotate(0deg); }
+  50% { transform: translate3d(-4vw,50vh,0) rotate(170deg); }
+  100% { transform: translate3d(5vw,106vh,0) rotate(330deg); }
+}
+`;
+
+  function injectStyle() {
+    if (document.getElementById(&#x27;via-tech-style&#x27;)) return;
+    var s = document.createElement(&#x27;style&#x27;);
+    s.id = &#x27;via-tech-style&#x27;;
+    s.textContent = css;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  injectStyle();
+  injectFilter(DARK_TECH);
+  document.addEventListener(&#x27;DOMContentLoaded&#x27;, function () {
+    injectStyle();
+    injectFilter(DARK_TECH);
+    smartSkipDarkSites();
+  });
+
+  /* ---------- 智能排除：网站本身就是黑底时，撤掉反色 ---------- */
+  function pageIsDark() {
+    function lum(rgb) {
+      var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(rgb || &#x27;&#x27;);
+      if (!m) return null;
+      if (m[4] !== undefined &amp;&amp; parseFloat(m[4]) === 0) return null; // 透明不算
+      return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+    }
+    try {
+      var b = lum(getComputedStyle(document.body).backgroundColor);
+      if (b !== null) return b &lt; 0.25;
+      var h = lum(getComputedStyle(document.documentElement).backgroundColor);
+      if (h !== null) return h &lt; 0.25;
+    } catch (e) {}
+    return false;
+  }
+  var skipped = false;
+  function smartSkipDarkSites() {
+    if (!DARK_TECH || skipped) return;
+    setTimeout(function () {
+      if (pageIsDark()) {
+        skipped = true;
+        injectFilter(false);
+      }
+    }, 450);
+  }
+
+  /* ---------- 特效逻辑（只在主页面跑，iframe 里不重复） ---------- */
+  if (window.self !== window.top) return;
+  if (!CLICK_FX &amp;&amp; !STAR_TRAIL &amp;&amp; !SAKURA) return;
+
+  function ready(fn) {
+    if (document.body) fn();
+    else document.addEventListener(&#x27;DOMContentLoaded&#x27;, fn);
+  }
+
+  ready(function () {
+    var layer = document.createElement(&#x27;div&#x27;);
+    layer.id = &#x27;via-fx-layer&#x27;;
+    document.body.appendChild(layer);
+
+    function trim(max) {
+      while (layer.childElementCount &gt; max) layer.removeChild(layer.firstChild);
+    }
+    function spawn(cls, x, y, size, text, color) {
+      var el = document.createElement(&#x27;span&#x27;);
+      el.className = cls;
+      el.style.left = x + &#x27;px&#x27;;
+      el.style.top = y + &#x27;px&#x27;;
+      if (size) el.style.fontSize = size + &#x27;px&#x27;;
+      if (color) el.style.color = color;
+      if (text) el.textContent = text;
+      layer.appendChild(el);
+      return el;
+    }
+
+    if (CLICK_FX) {
+      var glyphs = [&#x27;✦&#x27;, &#x27;✧&#x27;, &#x27;⚡&#x27;, &#x27;❤&#x27;, &#x27;✪&#x27;, &#x27;科技&#x27;, &#x27;未来&#x27;, &#x27;AI&#x27;, &#x27;CYBER&#x27;, &#x27;✦&#x27;];
+      var colors = [&#x27;#00e5ff&#x27;, &#x27;#7c4dff&#x27;, &#x27;#ff5da2&#x27;, &#x27;#37ffb0&#x27;, &#x27;#ffd166&#x27;];
+      document.addEventListener(&#x27;pointerdown&#x27;, function (e) {
+        var r = document.createElement(&#x27;span&#x27;);
+        r.className = &#x27;via-ripple&#x27;;
+        r.style.left = e.clientX + &#x27;px&#x27;;
+        r.style.top = e.clientY + &#x27;px&#x27;;
+        layer.appendChild(r);
+        setTimeout(function () { r.remove(); }, 700);
+
+        var g = glyphs[Math.floor(Math.random() * glyphs.length)];
+        var f = spawn(&#x27;via-float&#x27;, e.clientX, e.clientY - 8, g.length &gt; 1 ? 13 : 17, g,
+                      colors[Math.floor(Math.random() * colors.length)]);
+        setTimeout(function () { f.remove(); }, 950);
+        trim(60);
+      }, { passive: true });
+    }
+
+    if (STAR_TRAIL) {
+      var last = 0;
+      function trail(x, y) {
+        var now = Date.now();
+        if (now - last &lt; 45) return;
+        last = now;
+        var st = spawn(&#x27;via-star&#x27;, x + (Math.random() * 16 - 8), y + (Math.random() * 16 - 8),
+                       9 + Math.random() * 7, Math.random() &lt; .25 ? &#x27;✧&#x27; : &#x27;✦&#x27;);
+        setTimeout(function () { st.remove(); }, 750);
+        trim(70);
+      }
+      document.addEventListener(&#x27;pointermove&#x27;, function (e) { trail(e.clientX, e.clientY); }, { passive: true });
+      document.addEventListener(&#x27;touchmove&#x27;, function (e) {
+        if (e.touches &amp;&amp; e.touches[0]) trail(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+    }
+
+    if (SAKURA) {
+      setInterval(function () {
+        if (document.hidden) return;
+        if (layer.querySelectorAll(&#x27;.via-petal&#x27;).length &gt;= 10) return;
+        var p = document.createElement(&#x27;span&#x27;);
+        p.className = &#x27;via-petal&#x27;;
+        var sz = 9 + Math.random() * 7;
+        p.style.width = sz + &#x27;px&#x27;;
+        p.style.height = sz + &#x27;px&#x27;;
+        p.style.left = (Math.random() * 96) + &#x27;vw&#x27;;
+        var dur = 6 + Math.random() * 5;
+        p.style.animationDuration = dur + &#x27;s&#x27;;
+        layer.appendChild(p);
+        setTimeout(function () { p.remove(); }, dur * 1000 + 300);
+      }, 1000);
+    }
+  });
+})();
+</pre>
+<script>
+function cp(t,b){function done(){b.textContent='已复制，去 Via 粘贴';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('长按复制：',t);}ta.remove();}}
+</script></body></html>

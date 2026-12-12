@@ -114,6 +114,7 @@ function homeUrl(h,fx,fav){
   return u;
 }
 function scriptUrl(s){return BASE+enc('脚本')+'/'+enc(s.n)+'.user.js';}
+function scriptPage(s){return BASE+enc('脚本')+'/'+enc('安装说明')+'/'+enc(s.n)+'.html';}
 function previewImg(h){return h.root?'':('预览图/'+h.n+'.jpg');}
 // 生成全部 2080 种
 var ALL=[];
@@ -160,7 +161,7 @@ function detail(c){
   if(c.s.none){
     html+='<li>这款不装脚本，到这就完事了。加书签：点书签区「＋ 添加」填名字和网址，成功标志是多出一个格子、点开能进网站。</li>';
   }else{
-    html+='<li>装脚本：在 Via 地址栏打开脚本安装链接 <a href="'+scriptUrl(c.s)+'">'+c.s.n+' 脚本安装链接</a>，弹出安装点确认。成功标志：Via 设置 → 脚本 里能看到「'+c.s.n+'」且是开启状态。</li>';
+    html+='<li>装脚本：点开 <a href="'+scriptPage(c.s)+'">'+c.s.n+' 安装说明页</a>，点里面大按钮安装；没弹安装就按说明页办法一复制链接去 Via 设置→脚本→+ 从 URL 安装。成功标志：Via 设置 → 脚本 里能看到「'+c.s.n+'」且是开启状态。</li>';
     html+='<li>回主页和随便打开一个网页看效果：'+c.s.d+'。不喜欢了：Via 设置 → 脚本 里关掉或删掉它，主页不受影响。</li>';
     html+='<li>加书签：点书签区「＋ 添加」填名字和网址。成功标志：多出格子、点开能进网站。书签只存在这台手机这个浏览器里，清数据会清掉。</li>';
   }
@@ -261,9 +262,9 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
     var pv=document.getElementById('cPreview'); if(pv.src!==u)pv.src=u;
     var sel=checked('cscript');
     document.getElementById('cScriptLinks').innerHTML=sel.length
-      ?'<p><b>选中的脚本逐个安装（在 Via 地址栏打开链接点确认）：</b></p><ul>'+sel.map(function(n){
+      ?'<p><b>选中的脚本逐个安装（点开安装说明页，点里面大按钮；没弹安装按说明页复制链接去装）：</b></p><ul>'+sel.map(function(n){
           var s=SCRIPTS.filter(function(x){return x.n===n;})[0];
-          return '<li><a href="'+scriptUrl(s)+'">'+n+' 安装链接</a> <button data-ccopy="'+scriptUrl(s)+'">复制安装链接</button>（'+s.d+'）</li>';
+          return '<li><a href="'+scriptPage(s)+'">'+n+' 安装说明页</a> <button data-ccopy="'+scriptUrl(s)+'">复制脚本链接</button>（'+s.d+'）</li>';
         }).join('')+'</ul>'
       :'<p>没选脚本，只用主页搭配也可以。</p>';
     document.querySelectorAll('[data-ccopy]').forEach(function(b){b.onclick=function(){copyText(b.getAttribute('data-ccopy'),b);};});
@@ -271,7 +272,7 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
       +'<li>主页套「'+h.n+'」＋效果「'+fx+'」＋收藏「'+fav+'」'+(cBg.value!=='原样'?'＋背景「'+cBg.value+'」':'')+(wallUrl?'＋壁纸（你填的图片网址）':cWall.value?'＋壁纸「'+cWall.value+'的壁纸」':'＋原壁纸')+(cEng.value!=='默认'?'＋搜索引擎「'+cEng.value+'」':'')+(comp.length?'＋组件「'+comp.join('、')+'」':'')+(hide.length?'＋藏起「'+hide.join('、')+'」':'')
       +'：全在这一条链接里，复制后填进 Via → 菜单 → 设置 → 通用 → 主页 → 网页。想改哪项，回搭配器改选、重新复制链接换上就行。</li>'
       +'<li>壁纸怎么换：搭配器选内置壁纸或填图片网址生成链接；也可以打开主页后点左下角「换壁纸」，输入内置壁纸名/图片网址/「本地」从相册选，选完记住。</li>'
-      +(sel.length?'<li>脚本「'+sel.join('、')+'」：逐个点上面安装链接点确认，管理在 Via 设置→脚本，可随时关/删，不影响主页链接。</li>':'<li>脚本：没选，不用装；想加就在上面勾选，安装链接会立刻出现。</li>')
+      +(sel.length?'<li>脚本「'+sel.join('、')+'」：逐个点上面安装说明页点大按钮确认，管理在 Via 设置→脚本，可随时关/删，不影响主页链接。</li>':'<li>脚本：没选，不用装；想加就在上面勾选，安装链接会立刻出现。</li>')
       +'<li>Via 定制（Logo/搜索框/背景/收藏/高级）：用这条主页链接时不生效，样子由链接决定；想调 Via 自带主页的样子看 <a href="Via定制详细说明.html">Via 定制详细说明</a>，每项有代码和预览。</li>'
       +'<li>预览：下面就是当前搭配打开后的真样子，先看满意再复制使用。</li></ul>';
     return u;

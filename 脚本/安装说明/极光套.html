@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极光套 · 安装说明</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;line-height:1.7;background:#ffffff;color:#111111}
+@media(prefers-color-scheme:dark){body{background:#111418;color:#f2f4f8}a{color:#7db4ff}pre{background:#1b1f26!important;color:#e8ecf2!important}}
+h1{font-size:24px} .btn{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#2563eb;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;border:0;width:100%;font-size:17px;box-sizing:border-box}
+.btn2{background:#e8eefc;color:#123!important} @media(prefers-color-scheme:dark){.btn2{background:#26314a;color:#eaf0ff!important}}
+pre{white-space:pre-wrap;word-break:break-all;background:#f2f4f8;color:#111;padding:14px;border-radius:12px;font-size:12px;max-height:40vh;overflow:auto}
+code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
+</style></head><body>
+<h1>极光套</h1><p>极光套：缓慢流动的极光光晕（紫/绿/蓝）+ 偶尔划过的流星 + 点击星尘小爆发 + 极光渐变阅读进度条。深色浅色站都搭，强度克制不晃眼。</p>
+<p><b>先点下面大按钮安装。</b>Via 认出脚本会弹出安装确认，点「安装/确定」。</p>
+<a class="btn" href="https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E6%9E%81%E5%85%89%E5%A5%97.user.js">点这里安装「极光套」</a>
+<p>如果点了只打开一页代码、没弹安装（Via 没认出中文链接时会这样），别慌，用下面任一办法：</p>
+<h2>办法一：复制链接去 Via 里装（推荐）</h2>
+<ol><li>点下面按钮复制脚本链接。</li><li>打开 Via → 右下角菜单 → 设置 → 脚本 → 右上角「+」→ 从 URL 安装（或添加脚本）。</li><li>粘贴链接，点确定，弹出安装再点确认。</li></ol>
+<button class="btn btn2" onclick="cp('https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E6%9E%81%E5%85%89%E5%A5%97.user.js',this)">一键复制脚本链接</button>
+<p>链接：<code>https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E6%9E%81%E5%85%89%E5%A5%97.user.js</code></p>
+<h2>办法二：复制代码手动加</h2>
+<ol><li>点下面按钮复制全部代码。</li><li>Via → 设置 → 脚本 →「+」→ 新建/手动添加，粘贴保存并开启。</li></ol>
+<button class="btn btn2" onclick="cp(document.getElementById('code').textContent,this)">一键复制全部代码</button>
+<p class="ok">成功标志：Via 设置 → 脚本 里能看到「极光套」且开关是开的。回主页刷新看效果；不喜欢在脚本列表关掉或删掉，主页不受影响。</p>
+<h2>脚本代码（日夜都看得清）</h2>
+<pre id="code">// ==UserScript==
+// @name         Via 美化大全套 · 极光套
+// @namespace    ym.via.beautify.sets
+// @version      1.0.0
+// @description  极光套：缓慢流动的极光光晕（紫/绿/蓝）+ 偶尔划过的流星 + 点击星尘小爆发 + 极光渐变阅读进度条。深色浅色站都搭，强度克制不晃眼。
+// @match        *://*/*
+// @run-at       document-end
+// @grant        none
+// ==/UserScript==
+(function () {
+  &#x27;use strict&#x27;;
+  if (window.__ymSetAurora) return; window.__ymSetAurora = true;
+  // 极光光晕层
+  var glow = document.createElement(&#x27;div&#x27;);
+  glow.style.cssText = &#x27;position:fixed;inset:-20%;pointer-events:none;z-index:2147482000;opacity:.16;&#x27; +
+    &#x27;background:radial-gradient(40% 35% at 25% 20%,#7c5cff 0%,transparent 70%),&#x27; +
+    &#x27;radial-gradient(45% 40% at 75% 15%,#2ee6a8 0%,transparent 70%),&#x27; +
+    &#x27;radial-gradient(50% 45% at 55% 85%,#37b6ff 0%,transparent 70%);&#x27; +
+    &#x27;filter:blur(30px);animation:ymAurora 16s ease-in-out infinite alternate;&#x27;;
+  var st = document.createElement(&#x27;style&#x27;);
+  st.textContent = &#x27;@keyframes ymAurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}&#x27; +
+    &#x27;::-webkit-scrollbar{width:5px!important;height:5px!important}::-webkit-scrollbar-thumb{background:rgba(124,92,255,.5)!important;border-radius:3px!important}&#x27;;
+  document.head.appendChild(st);
+  document.documentElement.appendChild(glow);
+  // 流星 + 点击星尘（共用一块画布）
+  var c = document.createElement(&#x27;canvas&#x27;);
+  c.style.cssText = &#x27;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482001;&#x27;;
+  document.documentElement.appendChild(c);
+  var ctx = c.getContext(&#x27;2d&#x27;), W, H, meteors = [], dust = [];
+  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize(); addEventListener(&#x27;resize&#x27;, resize);
+  var COL = [&#x27;#7c5cff&#x27;, &#x27;#2ee6a8&#x27;, &#x27;#37b6ff&#x27;, &#x27;#e6f7ff&#x27;];
+  function spawnMeteor() {
+    meteors.push({ x: Math.random() * W * 0.7 + W * 0.25, y: Math.random() * H * 0.25, vx: -(5 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 1 });
+  }
+  setInterval(function () { if (Math.random() &lt; 0.5 &amp;&amp; meteors.length &lt; 2) spawnMeteor(); }, 3500);
+  document.addEventListener(&#x27;pointerdown&#x27;, function (e) {
+    for (var i = 0; i &lt; 10; i++) {
+      var a = Math.random() * 6.283, v = 0.8 + Math.random() * 1.8;
+      dust.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: COL[i % 4] });
+    }
+  }, { passive: true });
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    meteors = meteors.filter(function (m) { return m.life &gt; 0; });
+    meteors.forEach(function (m) {
+      var g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+      g.addColorStop(0, &#x27;rgba(255,255,255,&#x27; + 0.85 * m.life + &#x27;)&#x27;); g.addColorStop(1, &#x27;rgba(255,255,255,0)&#x27;);
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12); ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+    });
+    dust = dust.filter(function (p) { return p.life &gt; 0; });
+    dust.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life -= 0.03;
+      ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+  // 阅读进度条（极光渐变）——同类只生效一个：谁先装谁生效
+  if (!window.ymBarDone) {
+    window.ymBarDone = true;
+    var bar = document.createElement(&#x27;div&#x27;);
+    bar.style.cssText = &#x27;position:fixed;top:0;left:0;height:3px;width:0;z-index:2147482002;pointer-events:none;background:linear-gradient(90deg,#7c5cff,#2ee6a8,#37b6ff);&#x27;;
+    document.documentElement.appendChild(bar);
+    addEventListener(&#x27;scroll&#x27;, function () {
+      var d = document.documentElement, max = d.scrollHeight - innerHeight;
+      bar.style.width = (max &gt; 0 ? (scrollY / max) * 100 : 0) + &#x27;%&#x27;;
+    }, { passive: true });
+  
+  }
+})();
+</pre>
+<script>
+function cp(t,b){function done(){b.textContent='已复制，去 Via 粘贴';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('长按复制：',t);}ta.remove();}}
+</script></body></html>

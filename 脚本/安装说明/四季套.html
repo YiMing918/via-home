@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四季套 · 安装说明</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;line-height:1.7;background:#ffffff;color:#111111}
+@media(prefers-color-scheme:dark){body{background:#111418;color:#f2f4f8}a{color:#7db4ff}pre{background:#1b1f26!important;color:#e8ecf2!important}}
+h1{font-size:24px} .btn{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#2563eb;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;border:0;width:100%;font-size:17px;box-sizing:border-box}
+.btn2{background:#e8eefc;color:#123!important} @media(prefers-color-scheme:dark){.btn2{background:#26314a;color:#eaf0ff!important}}
+pre{white-space:pre-wrap;word-break:break-all;background:#f2f4f8;color:#111;padding:14px;border-radius:12px;font-size:12px;max-height:40vh;overflow:auto}
+code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
+</style></head><body>
+<h1>四季套</h1><p>四季套：一个脚本管一年——按月份自动换：冬（12-2月）飘雪、春（3-5月）樱花瓣、夏（6-8月）上升气泡、秋（9-11月）落叶。到季节自己换，不用管。</p>
+<p><b>先点下面大按钮安装。</b>Via 认出脚本会弹出安装确认，点「安装/确定」。</p>
+<a class="btn" href="https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E5%9B%9B%E5%AD%A3%E5%A5%97.user.js">点这里安装「四季套」</a>
+<p>如果点了只打开一页代码、没弹安装（Via 没认出中文链接时会这样），别慌，用下面任一办法：</p>
+<h2>办法一：复制链接去 Via 里装（推荐）</h2>
+<ol><li>点下面按钮复制脚本链接。</li><li>打开 Via → 右下角菜单 → 设置 → 脚本 → 右上角「+」→ 从 URL 安装（或添加脚本）。</li><li>粘贴链接，点确定，弹出安装再点确认。</li></ol>
+<button class="btn btn2" onclick="cp('https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E5%9B%9B%E5%AD%A3%E5%A5%97.user.js',this)">一键复制脚本链接</button>
+<p>链接：<code>https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E5%9B%9B%E5%AD%A3%E5%A5%97.user.js</code></p>
+<h2>办法二：复制代码手动加</h2>
+<ol><li>点下面按钮复制全部代码。</li><li>Via → 设置 → 脚本 →「+」→ 新建/手动添加，粘贴保存并开启。</li></ol>
+<button class="btn btn2" onclick="cp(document.getElementById('code').textContent,this)">一键复制全部代码</button>
+<p class="ok">成功标志：Via 设置 → 脚本 里能看到「四季套」且开关是开的。回主页刷新看效果；不喜欢在脚本列表关掉或删掉，主页不受影响。</p>
+<h2>脚本代码（日夜都看得清）</h2>
+<pre id="code">// ==UserScript==
+// @name         Via 美化大全套 · 四季套
+// @namespace    ym.via.beautify.sets
+// @version      1.0.0
+// @description  四季套：一个脚本管一年——按月份自动换：冬（12-2月）飘雪、春（3-5月）樱花瓣、夏（6-8月）上升气泡、秋（9-11月）落叶。到季节自己换，不用管。
+// @match        *://*/*
+// @run-at       document-end
+// @grant        none
+// ==/UserScript==
+(function () {
+  &#x27;use strict&#x27;;
+  if (window.__ymSetSeasons) return; window.__ymSetSeasons = true;
+  var month = new Date().getMonth() + 1;
+  // 冬季飘雪——同类只生效一个：和下雪单件谁先装谁生效
+  var _m0 = new Date().getMonth() + 1;
+  if ((_m0 === 12 || _m0 &lt;= 2)) { if (window.ymSnowDone) return; window.ymSnowDone = true; }
+  var season = (month === 12 || month &lt;= 2) ? &#x27;winter&#x27; : month &lt;= 5 ? &#x27;spring&#x27; : month &lt;= 8 ? &#x27;summer&#x27; : &#x27;autumn&#x27;;
+  var CONF = {
+    winter: { n: 60, col: &#x27;#ffffff&#x27;, rMin: 1, rMax: 3.4, vyMin: 0.4, vyMax: 1.5, sway: 0.6, shape: &#x27;circle&#x27;, alpha: 0.9 },
+    spring: { n: 26, col: &#x27;#ffb7c5&#x27;, rMin: 3, rMax: 6, vyMin: 0.5, vyMax: 1.2, sway: 1.4, shape: &#x27;petal&#x27;, alpha: 0.85 },
+    summer: { n: 22, col: &#x27;#aee7ff&#x27;, rMin: 2, rMax: 5, vyMin: -1.1, vyMax: -0.4, sway: 0.5, shape: &#x27;bubble&#x27;, alpha: 0.5 },
+    autumn: { n: 24, col: &#x27;#e8a04c&#x27;, rMin: 3, rMax: 6, vyMin: 0.5, vyMax: 1.1, sway: 1.6, shape: &#x27;leaf&#x27;, alpha: 0.9 }
+  }[season];
+  var c = document.createElement(&#x27;canvas&#x27;);
+  c.style.cssText = &#x27;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482000;&#x27;;
+  document.documentElement.appendChild(c);
+  var ctx = c.getContext(&#x27;2d&#x27;), W, H, ps = [];
+  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize(); addEventListener(&#x27;resize&#x27;, resize);
+  function mk(init) {
+    return {
+      x: Math.random() * W,
+      y: CONF.vyMin &lt; 0 ? (init ? Math.random() * H : H + 10) : (init ? Math.random() * H : -10),
+      r: CONF.rMin + Math.random() * (CONF.rMax - CONF.rMin),
+      vy: CONF.vyMin + Math.random() * (CONF.vyMax - CONF.vyMin),
+      p: Math.random() * 6.283, rot: Math.random() * 6.283
+    };
+  }
+  for (var i = 0; i &lt; CONF.n; i++) ps.push(mk(true));
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = CONF.col; ctx.strokeStyle = CONF.col;
+    ps.forEach(function (f, i) {
+      f.y += f.vy; f.p += 0.012; f.x += Math.sin(f.p) * CONF.sway; f.rot += 0.01;
+      var out = CONF.vyMin &lt; 0 ? f.y &lt; -12 : f.y &gt; H + 12;
+      if (out) ps[i] = f = mk(false);
+      ctx.globalAlpha = CONF.alpha;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+      if (CONF.shape === &#x27;circle&#x27;) { ctx.beginPath(); ctx.arc(0, 0, f.r, 0, 7); ctx.fill(); }
+      else if (CONF.shape === &#x27;bubble&#x27;) { ctx.beginPath(); ctx.arc(0, 0, f.r, 0, 7); ctx.stroke(); }
+      else if (CONF.shape === &#x27;petal&#x27;) { ctx.beginPath(); ctx.ellipse(0, 0, f.r, f.r * 0.55, 0, 0, 7); ctx.fill(); }
+      else { ctx.beginPath(); ctx.ellipse(0, 0, f.r * 0.6, f.r, 0, 0, 7); ctx.fill(); }
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+})();
+</pre>
+<script>
+function cp(t,b){function done(){b.textContent='已复制，去 Via 粘贴';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('长按复制：',t);}ta.remove();}}
+</script></body></html>

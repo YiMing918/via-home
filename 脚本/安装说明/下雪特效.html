@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下雪特效 · 安装说明</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;line-height:1.7;background:#ffffff;color:#111111}
+@media(prefers-color-scheme:dark){body{background:#111418;color:#f2f4f8}a{color:#7db4ff}pre{background:#1b1f26!important;color:#e8ecf2!important}}
+h1{font-size:24px} .btn{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#2563eb;color:#fff!important;text-align:center;text-decoration:none;font-weight:700;border:0;width:100%;font-size:17px;box-sizing:border-box}
+.btn2{background:#e8eefc;color:#123!important} @media(prefers-color-scheme:dark){.btn2{background:#26314a;color:#eaf0ff!important}}
+pre{white-space:pre-wrap;word-break:break-all;background:#f2f4f8;color:#111;padding:14px;border-radius:12px;font-size:12px;max-height:40vh;overflow:auto}
+code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
+</style></head><body>
+<h1>下雪特效</h1><p>全屏飘雪，雪花大小和速度随机，带轻微左右摇摆；不挡点击、不挡滑动。和樱花特效是姐妹款，二选一开。</p>
+<p><b>先点下面大按钮安装。</b>Via 认出脚本会弹出安装确认，点「安装/确定」。</p>
+<a class="btn" href="https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E4%B8%8B%E9%9B%AA%E7%89%B9%E6%95%88.user.js">点这里安装「下雪特效」</a>
+<p>如果点了只打开一页代码、没弹安装（Via 没认出中文链接时会这样），别慌，用下面任一办法：</p>
+<h2>办法一：复制链接去 Via 里装（推荐）</h2>
+<ol><li>点下面按钮复制脚本链接。</li><li>打开 Via → 右下角菜单 → 设置 → 脚本 → 右上角「+」→ 从 URL 安装（或添加脚本）。</li><li>粘贴链接，点确定，弹出安装再点确认。</li></ol>
+<button class="btn btn2" onclick="cp('https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E4%B8%8B%E9%9B%AA%E7%89%B9%E6%95%88.user.js',this)">一键复制脚本链接</button>
+<p>链接：<code>https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E4%B8%8B%E9%9B%AA%E7%89%B9%E6%95%88.user.js</code></p>
+<h2>办法二：复制代码手动加</h2>
+<ol><li>点下面按钮复制全部代码。</li><li>Via → 设置 → 脚本 →「+」→ 新建/手动添加，粘贴保存并开启。</li></ol>
+<button class="btn btn2" onclick="cp(document.getElementById('code').textContent,this)">一键复制全部代码</button>
+<p class="ok">成功标志：Via 设置 → 脚本 里能看到「下雪特效」且开关是开的。回主页刷新看效果；不喜欢在脚本列表关掉或删掉，主页不受影响。</p>
+<h2>脚本代码（日夜都看得清）</h2>
+<pre id="code">// ==UserScript==
+// @name         Via 美化 · 下雪特效
+// @namespace    ym.via.beautify
+// @version      1.0.0
+// @description  全屏飘雪，雪花大小和速度随机，带轻微左右摇摆；不挡点击、不挡滑动。和樱花特效是姐妹款，二选一开。
+// @match        *://*/*
+// @run-at       document-end
+// @grant        none
+// ==/UserScript==
+(function () {
+  &#x27;use strict&#x27;;
+  if (window.__ymSnow) return; window.__ymSnow = true;
+  if (window.ymSnowDone) return; window.ymSnowDone = true; // 飘雪同类只生效一个（四季套冬季同理）
+  var N = 70; // 雪花数量，手机上 70 片不卡
+  var c = document.createElement(&#x27;canvas&#x27;);
+  c.style.cssText = &#x27;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482000;&#x27;;
+  document.documentElement.appendChild(c);
+  var ctx = c.getContext(&#x27;2d&#x27;), W, H, flakes = [];
+  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize(); addEventListener(&#x27;resize&#x27;, resize);
+  function mk(init) {
+    return { x: Math.random() * W, y: init ? Math.random() * H : -10, r: 1 + Math.random() * 2.6, s: 0.4 + Math.random() * 1.1, p: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.55 };
+  }
+  for (var i = 0; i &lt; N; i++) flakes.push(mk(true));
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = &#x27;#fff&#x27;;
+    flakes.forEach(function (f, i) {
+      f.y += f.s; f.p += 0.01; f.x += Math.sin(f.p) * 0.6;
+      if (f.y &gt; H + 10) flakes[i] = mk(false);
+      ctx.globalAlpha = f.a;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+})();
+</pre>
+<script>
+function cp(t,b){function done(){b.textContent='已复制，去 Via 粘贴';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){prompt('长按复制：',t);}ta.remove();}}
+</script></body></html>
