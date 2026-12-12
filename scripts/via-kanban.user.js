@@ -7,12 +7,4 @@
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
-
-(function () {
-  'use strict';
-  if (window.self !== window.top) return;
-  var s = document.createElement('script');
-  s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js';
-  s.charset = 'utf-8';
-  document.body.appendChild(s);
-})();
+// 已改中文名，请到新地址重装：https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E7%9C%8B%E6%9D%BF%E5%A8%98.user.js
