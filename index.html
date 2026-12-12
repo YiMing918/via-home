@@ -757,5 +757,173 @@
         renderMine();
       });
     </script>
-  </body>
+  <script>
+/* 查城市：认中文全称（陕西省咸阳市彬州市），自动拆省/市/区县逐级试，县级市也能查，给候选点选 */
+window.__wxSearchCityImpl=function(name,cb){
+  function segs(s){
+    var out=[],rest=s.replace(/\s+/g,''),re=/(.+?(?:省|自治区|市|区|县|州|盟|旗))/g,m,last=0;
+    while((m=re.exec(rest))){out.push(m[1]);last=re.lastIndex;}
+    if(last<rest.length)out.push(rest.slice(last));
+    return out.length?out:[rest];
+  }
+  function strip(s){return s.replace(/(省|市|区|县|自治区)$/,'');}
+  var parts=segs(name),queries=[];
+  function add(q){if(q&&queries.indexOf(q)<0)queries.push(q);}
+  add(name);
+  for(var i=parts.length-1;i>=0;i--){add(parts[i]);add(strip(parts[i]));}
+  if(parts.length>1)add(parts.slice(-2).join(''));
+  var found=[],seen={};
+  function push(c){var k=c.lat.toFixed(2)+','+c.lon.toFixed(2);if(seen[k])return;seen[k]=1;found.push(c);}
+  function om(q){
+    return fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=zh&format=json&name='+encodeURIComponent(q))
+      .then(function(r){return r.json();}).then(function(d){
+        (d.results||[]).forEach(function(h){
+          var label=h.name+((h.admin2&&h.admin2!==h.name)?' · '+h.admin2:'')+((h.admin1)?' · '+h.admin1:'')+(h.country?' · '+h.country:'');
+          push({name:h.name,label:label,lat:h.latitude,lon:h.longitude});
+        });
+      }).catch(function(){});
+  }
+  function nom(q){
+    return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=zh-CN&countrycodes=cn&q='+encodeURIComponent(q))
+      .then(function(r){return r.json();}).then(function(list){
+        (list||[]).filter(function(x){return x.category==='boundary'||x.category==='place';}).forEach(function(x){
+          push({name:x.name,label:x.display_name,lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
+        });
+      }).catch(function(){});
+  }
+  var chain=Promise.resolve();
+  queries.forEach(function(q){chain=chain.then(function(){return om(q);});});
+  chain.then(function(){return nom(name);})
+    .then(function(){return nom(queries[1]||name);})
+    .then(function(){
+      /* 和输入最像的排前面 */
+      var last=strip(parts[parts.length-1]);
+      found.sort(function(a,b){
+        var sa=(a.name===parts[parts.length-1]||a.name===last)?0:1;
+        var sb=(b.name===parts[parts.length-1]||b.name===last)?0:1;
+        return sa-sb;
+      });
+      cb(found.slice(0,8));
+    }).catch(function(){cb(found.slice(0,8));});
+};
+</script>
+<script>
+/* 自由搭配：网址参数选啥是啥（搭配器生成链接用）
+   ?fx=极光/下雪/樱花/天气变化  ?fav=fengwo(蜂窝收藏)/grid(格子收藏)
+   ?bg=深色/浅色/渐变蓝/渐变粉/无壁纸  ?eng=百度/必应/谷歌/搜狗/360/Duck/Yandex/神马
+   ?comp=天气,备忘,一言（加上这些组件） ?hide=天气,备忘,一言（藏起这些组件） */
+(function(){
+  var Q=new URLSearchParams(location.search);
+  var fx=Q.get('fx'), fav=Q.get('fav'), bg=Q.get('bg'), eng=Q.get('eng');
+  var comp=(Q.get('comp')||'').split(',').filter(Boolean);
+  var hide=(Q.get('hide')||'').split(',').filter(Boolean);
+  function tag(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},4000);}
+  /* 壁纸/背景 */
+  if(bg&&bg!=='原样'){
+    var bgs={'深色':'#0b1220','浅色':'#f6f1e7','渐变蓝':'linear-gradient(160deg,#0ea5e9,#1e3a8a 60%,#0b1220)','渐变粉':'linear-gradient(160deg,#f9a8d4,#a855f7 60%,#312e81)','无壁纸':'#111827'};
+    if(bgs[bg]){var st=document.createElement('style');st.textContent='body{background:'+bgs[bg]+'!important;background-image:'+(bg.indexOf('渐变')===0?bgs[bg]:'none')+'!important}';document.head.appendChild(st);}
+  }
+  /* 天气变化效果：背景随一天时段变色（清晨/正午/黄昏/夜晚） */
+  if(fx==='天气变化'){
+    var d=document.createElement('div');d.setAttribute('aria-hidden','true');
+    d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9997;transition:background 2s';
+    document.body.appendChild(d);
+    function paint(){
+      var h=new Date().getHours(),g,label;
+      if(h>=5&&h<9){g='linear-gradient(180deg,rgba(255,183,120,.45),rgba(255,120,150,.18) 55%,transparent)';label='清晨';}
+      else if(h>=9&&h<16){g='linear-gradient(180deg,rgba(125,211,252,.40),rgba(56,189,248,.12) 55%,transparent)';label='正午';}
+      else if(h>=16&&h<20){g='linear-gradient(180deg,rgba(251,146,60,.48),rgba(219,39,119,.22) 60%,transparent)';label='黄昏';}
+      else{g='linear-gradient(180deg,rgba(30,41,82,.55),rgba(76,29,149,.25) 60%,transparent)';label='夜晚';}
+      d.style.background=g; d.dataset.label=label;
+    }
+    paint();setInterval(paint,600000);
+    tag('已搭配效果：天气变化（现在是'+d.dataset.label+'色，背景随时间自动变）');
+  }
+  /* 收藏样式：格子 / 蜂窝（每套主页都支持） */
+  if(fav==='fengwo'||fav==='grid'){
+    var honey=fav==='fengwo';
+    var css='.tiles.honeycomb{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px 4px!important}'
+      +'.tiles.honeycomb .tile{grid-column:span 2;aspect-ratio:1/1.08;padding:18px 8px 12px;border-radius:0!important;border:0!important;background:#1e293b;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}'
+      +'.tiles.honeycomb .tile:nth-child(6n+4){grid-column:2/span 2}.tiles.honeycomb .tile:nth-child(6n+5){grid-column:4/span 2}'
+      +'#groups.honeycomb a{display:inline-flex;align-items:center;justify-content:center;width:104px;height:112px;margin:4px;padding:10px;background:#1e293b;color:#e5eef7;text-align:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);vertical-align:top}';
+    var st2=document.createElement('style');st2.textContent=css;document.head.appendChild(st2);
+    var tiles=document.getElementById('myTiles')||document.querySelector('.tiles');
+    var groups=document.getElementById('groups');
+    if(tiles)tiles.classList.toggle('honeycomb',honey);
+    if(groups)groups.classList.toggle('honeycomb',honey);
+    if(!tiles&&!groups){
+      /* 这套本来没书签区（如只剩搜索套）：补一个，共用同一份书签 */
+      var sec=document.createElement('section');
+      sec.style.cssText='max-width:640px;margin:24px auto;padding:0 16px;color:inherit';
+      var mine=[];try{mine=JSON.parse(localStorage.getItem('via-home-bookmarks-v1')||'[]');}catch(e){}
+      sec.innerHTML='<h2 style="font-size:16px">我的书签（'+(honey?'蜂窝收藏':'格子收藏')+'）</h2>'
+        +(mine.length?'<div class="tiles'+(honey?' honeycomb':'')+'" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
+          +mine.map(function(m){return '<a class="tile" style="display:flex;align-items:center;justify-content:center;min-height:64px;background:rgba(30,41,59,.85);color:#e5eef7;border-radius:14px;text-decoration:none;padding:10px;text-align:center" href="'+m.url+'">'+m.name+'</a>';}).join('')+'</div>'
+          :'<p>书签是空的——去任意一套主页点「＋ 添加」加好，这里会自动出现（所有套共用一份书签）。</p>');
+      document.body.appendChild(sec);
+    }
+    try{localStorage.setItem('via-home-fav-style',honey?'fengwo':'grid');}catch(e){}
+    tag('收藏样式：'+(honey?'蜂窝收藏':'格子收藏'));
+  }
+  /* 搜索引擎 */
+  if(eng){
+    var btns=document.querySelectorAll('#engines button, .engines button');
+    btns.forEach(function(b){if(b.textContent.trim()===eng)b.click();});
+  }
+  /* 组件显隐：天气/备忘/一言 */
+  function findCard(word){
+    var els=document.querySelectorAll('h2,h3');
+    for(var i=0;i<els.length;i++){if(els[i].textContent.indexOf(word)>=0){var p=els[i];for(var j=0;j<4&&p.parentElement;j++){p=p.parentElement;if(p.querySelector&&p.querySelector('input,ul,form'))break;}return p;}}
+    return null;
+  }
+  hide.forEach(function(w){var c=findCard(w);if(c)c.style.display='none';});
+  var QUOTES=['好事多磨，慢慢来。','生活明朗，万物可爱。','慢慢来，好戏都在烟火里。','不畏浮云遮望眼，自缘身在最高层。','海内存知己，天涯若比邻。'];
+  comp.forEach(function(w){
+    if(findCard(w))return; /* 本来就有，不重复加 */
+    var card=document.createElement('section');
+    card.style.cssText='max-width:640px;margin:16px auto;padding:16px;border-radius:16px;background:rgba(22,35,58,.92);color:#e5eef7';
+    if(w==='一言'){card.innerHTML='<h3 style="margin:0 0 6px;font-size:14px;opacity:.7">每日一言</h3><div>'+QUOTES[new Date().getDate()%QUOTES.length]+'</div>';}
+    else if(w==='备忘'){
+      card.innerHTML='<h3 style="margin:0 0 6px;font-size:14px;opacity:.7">备忘</h3><ul class="cmp-memo" style="margin:0;padding-left:18px"></ul>'
+        +'<form class="cmp-memo-form" style="display:flex;gap:8px;margin-top:8px"><input placeholder="记一件小事" style="flex:1;padding:8px;border-radius:10px;border:1px solid #334155;background:rgba(0,0,0,.25);color:inherit"><button style="padding:8px 12px;border-radius:10px;border:0;background:#2563eb;color:#fff">＋ 加</button></form>';
+      var ul=card.querySelector('.cmp-memo'),form=card.querySelector('.cmp-memo-form');
+      var memos=[];try{memos=JSON.parse(localStorage.getItem('via-home-memo-v1')||'[]');}catch(e){}
+      function draw(){ul.innerHTML=memos.length?memos.map(function(m){return '<li>'+m.text+'</li>';}).join(''):'<li style="opacity:.6">还没有记事</li>';}
+      draw();
+      form.addEventListener('submit',function(ev){ev.preventDefault();var v=form.querySelector('input').value.trim();if(!v)return;memos.push({text:v,done:false});try{localStorage.setItem('via-home-memo-v1',JSON.stringify(memos));}catch(e){}form.querySelector('input').value='';draw();});
+    }
+    else if(w==='天气'){
+      card.innerHTML='<h3 style="margin:0 0 6px;font-size:14px;opacity:.7">天气</h3><div class="cmp-wx">正在获取天气…</div>'
+        +'<form class="cmp-wx-form" style="display:flex;gap:8px;margin-top:8px"><input placeholder="输入你的城市，如：咸阳市彬州市" style="flex:1;padding:8px;border-radius:10px;border:1px solid #334155;background:rgba(0,0,0,.25);color:inherit"><button style="padding:8px 12px;border-radius:10px;border:0;background:#2563eb;color:#fff">改城市</button></form><div class="cmp-wx-cands"></div>';
+      var box=card.querySelector('.cmp-wx'),cands=card.querySelector('.cmp-wx-cands');
+      function loadWx(lat,lon,name){
+        fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+        .then(function(r){return r.json();}).then(function(d){
+          if(d&&d.current)box.textContent=name+' '+Math.round(d.current.temperature_2m)+'°，今日 '+Math.round(d.daily.temperature_2m_min[0])+'° ~ '+Math.round(d.daily.temperature_2m_max[0])+'°';
+          else box.textContent='天气数据没拿到，检查网络。';
+        }).catch(function(){box.textContent='天气数据没拿到，检查网络。';});
+      }
+      window.__wxSearchCity=function(name,cb){ /* 与仪表盘同一套查城市逻辑由页面脚本提供时复用 */
+        if(window.__wxSearchCityImpl)return window.__wxSearchCityImpl(name,cb);
+        cb([]);
+      };
+      var saved=null;try{saved=JSON.parse(localStorage.getItem('via-home-wx-city')||'null');}catch(e){}
+      if(saved&&saved.lat)loadWx(saved.lat,saved.lon,saved.name);
+      else box.textContent='在下面输入你的城市，选一次就记住（手动选的不会被定位覆盖）。';
+      card.querySelector('.cmp-wx-form').addEventListener('submit',function(ev){
+        ev.preventDefault();var name=card.querySelector('.cmp-wx-form input').value.trim();if(!name)return;
+        box.textContent='正在找「'+name+'」…';cands.innerHTML='';
+        window.__wxSearchCity(name,function(list){
+          if(!list.length){box.textContent='没查到「'+name+'」，试试只写市名或县名，如「彬州」「咸阳」。';return;}
+          cands.innerHTML='<p>点选你的城市：</p>'+list.map(function(c,i){return '<button data-i="'+i+'" style="padding:8px 12px;border-radius:10px;border:0;background:#334155;color:#fff;margin:4px">'+c.label+'</button>';}).join('');
+          cands.querySelectorAll('button').forEach(function(b){b.onclick=function(){var c=list[+b.dataset.i];try{localStorage.setItem('via-home-wx-city',JSON.stringify({name:c.name,lat:c.lat,lon:c.lon}));}catch(e){}cands.innerHTML='';loadWx(c.lat,c.lon,c.name);};});
+        });
+      });
+    }
+    else return;
+    document.body.appendChild(card);
+  });
+})();
+</script>
+</body>
 </html>
