@@ -695,5 +695,22 @@ editForm.addEventListener("submit", function (ev) {
 });
     
     </script>
-  </body>
+  
+<script>
+/* 搭配特效：网址加 ?fx=极光 / ?fx=下雪 / ?fx=樱花，打开就是搭配好的样子 */
+(function(){
+ var fx=new URLSearchParams(location.search).get('fx'); if(!fx) return;
+ var d=document.createElement('div'); d.setAttribute('aria-hidden','true');
+ d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden';
+ if(fx==='极光'){d.style.background='linear-gradient(120deg,rgba(0,255,170,.28),rgba(0,140,255,.10) 40%,rgba(190,0,255,.28) 75%,transparent)';d.style.mixBlendMode='screen';}
+ else{
+   var ch=fx==='下雪'?'❄':fx==='樱花'?'🌸':'✨';
+   for(var i=0;i<36;i++){var s=document.createElement('span');s.textContent=ch;s.style.cssText='position:absolute;top:-40px;left:'+(Math.random()*100)+'%;font-size:'+(12+Math.random()*16)+'px;opacity:'+(0.5+Math.random()*0.5)+';animation:fxfall '+(5+Math.random()*6)+'s linear '+(Math.random()*5)+'s infinite';d.appendChild(s);}
+   var st=document.createElement('style');st.textContent='@keyframes fxfall{to{transform:translateY(110vh) rotate(300deg)}}';document.head.appendChild(st);
+ }
+ document.body.appendChild(d);
+ var tag=document.createElement('div');tag.textContent='已搭配特效：'+fx;tag.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';document.body.appendChild(tag);
+})();
+</script>
+</body>
 </html>
