@@ -348,7 +348,7 @@
       /* 主题壁纸（AI 生成/程序绘制，2026-12-02） */
       body { background: linear-gradient(rgba(12,5,2,0.14), rgba(12,5,2,0.14)), url('壁纸.jpg') center / cover no-repeat fixed, #120b0a; }
     </style>
-  </head>
+  <style>@media (prefers-color-scheme:dark){body{filter:brightness(.94)}}</style></head>
   <body>
     <main>
       <div class="brand">恶龙咆哮</div>
@@ -705,6 +705,7 @@ editForm.addEventListener("submit", function (ev) {
 /* 搭配特效：网址加 ?fx=极光 / ?fx=下雪 / ?fx=樱花，打开就是搭配好的样子 */
 (function(){
  var fx=new URLSearchParams(location.search).get('fx'); if(!fx||fx==='天气变化') return;
+ if(['极光','下雪','樱花'].indexOf(fx)<0){var t=document.createElement('div');t.textContent='效果「'+fx+'」不存在，已按原样打开（可选：极光/下雪/樱花/天气变化）';t.style.cssText='position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(180,30,30,.85);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(t);setTimeout(function(){t.remove();},5000);return;}
  var d=document.createElement('div'); d.setAttribute('aria-hidden','true'); d.className='combo-fx';
  d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;opacity:.75';
  if(fx==='极光'){d.style.background='linear-gradient(120deg,rgba(0,255,170,.20),rgba(0,140,255,.08) 40%,rgba(190,0,255,.20) 75%,transparent)';d.style.mixBlendMode='screen';}
@@ -714,7 +715,7 @@ editForm.addEventListener("submit", function (ev) {
    var st=document.createElement('style');st.textContent='@keyframes fxfall{to{transform:translateY(110vh) rotate(300deg)}}';document.head.appendChild(st);
  }
  document.body.appendChild(d);
- var tag=document.createElement('div');tag.textContent='已搭配特效：'+fx;tag.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';document.body.appendChild(tag);
+ var tag=document.createElement('div');tag.textContent='已搭配特效：'+fx;tag.style.cssText='position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';document.body.appendChild(tag);
 })();
 </script>
 <script>
@@ -777,16 +778,16 @@ window.__wxSearchCityImpl=function(name,cb){
   var fx=Q.get('fx'), fav=Q.get('fav'), bg=Q.get('bg'), eng=Q.get('eng');
   var comp=(Q.get('comp')||'').split(',').filter(Boolean);
   var hide=(Q.get('hide')||'').split(',').filter(Boolean);
-  function tag(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},4000);}
+  function tag(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},4000);}
   /* 壁纸/背景 */
   if(bg&&bg!=='原样'){
     var bgs={'深色':'#0b1220','浅色':'#f6f1e7','渐变蓝':'linear-gradient(160deg,#0ea5e9,#1e3a8a 60%,#0b1220)','渐变粉':'linear-gradient(160deg,#f9a8d4,#a855f7 60%,#312e81)','无壁纸':'#111827'};
-    if(bgs[bg]){var st=document.createElement('style');st.textContent='body{background:'+bgs[bg]+'!important;background-image:'+(bg.indexOf('渐变')===0?bgs[bg]:'none')+'!important}';document.head.appendChild(st);}
+    if(bgs[bg]){document.querySelectorAll('#bgA,#bgB,.bg-layer').forEach(function(e){e.style.display='none';});var st=document.createElement('style');st.textContent='body{background:'+bgs[bg]+'!important;background-image:'+(bg.indexOf('渐变')===0?bgs[bg]:'none')+'!important}'+(bg==='浅色'?'body{color:#1f2937!important}body h1,body h2,body h3,body p,body .clock,body #clock,body .poem,body #poem,body .date,body #greet,body .greet{color:#1f2937!important;text-shadow:none!important}':'');document.head.appendChild(st);}
   }
   /* 天气变化效果：背景随一天时段变色（清晨/正午/黄昏/夜晚） */
   if(fx==='天气变化'){
     var d=document.createElement('div');d.setAttribute('aria-hidden','true');
-    d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9997;transition:background 2s';
+    d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3;transition:background 2s';
     document.body.appendChild(d);
     function paint(){
       var h=new Date().getHours(),g,label;
@@ -805,7 +806,7 @@ window.__wxSearchCityImpl=function(name,cb){
     var css='.tiles.gridforce{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}'+'.tiles.gridforce .tile{grid-column:auto!important;aspect-ratio:auto!important;clip-path:none!important;border-radius:14px!important;padding:14px 8px!important}'+'#groups.gridforce a{clip-path:none!important;border-radius:14px!important;width:auto!important;height:auto!important}'+'.tiles.honeycomb{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px 4px!important}'
       +'.tiles.honeycomb .tile{grid-column:span 2;aspect-ratio:1/1.08;padding:18px 8px 12px;border-radius:0!important;border:0!important;background:#1e293b!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}'
       +'.tiles.honeycomb .tile:nth-child(6n+4){grid-column:2/span 2}.tiles.honeycomb .tile:nth-child(6n+5){grid-column:4/span 2}'
-      +'#groups.honeycomb a{display:inline-flex;align-items:center;justify-content:center;width:104px;height:112px;margin:4px;padding:10px;background:#1e293b;color:#e5eef7;text-align:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);vertical-align:top}';
+      +'#groups{display:block}#groups.honeycomb{display:flex!important;flex-wrap:wrap;gap:6px 4px;justify-content:center}#groups.honeycomb a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:78px;height:86px;margin:2px;padding:8px 6px;background:#1e293b;color:#e5eef7;text-align:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);vertical-align:top;font-size:13px;overflow:hidden}#groups.honeycomb a>*:last-child{display:none}#groups.gridforce a{clip-path:none!important}.tiles.honeycomb .tile .ico,.tiles.honeycomb .tile img{background:transparent!important;box-shadow:none!important;border-radius:0!important}';
     var st2=document.createElement('style');st2.textContent=css;document.head.appendChild(st2);
     var tiles=document.getElementById('myTiles')||document.querySelector('.tiles');
     var groups=document.getElementById('groups');
@@ -816,10 +817,35 @@ window.__wxSearchCityImpl=function(name,cb){
       var sec=document.createElement('section');
       sec.style.cssText='max-width:640px;margin:24px auto;padding:0 16px;color:inherit';
       var mine=[];try{mine=JSON.parse(localStorage.getItem('via-home-bookmarks-v1')||'[]');}catch(e){}
-      sec.innerHTML='<h2 style="font-size:16px">我的书签（'+(honey?'蜂窝收藏':'格子收藏')+'）</h2>'
-        +(mine.length?'<div class="tiles'+(honey?' honeycomb':'')+'" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
-          +mine.map(function(m){return '<a class="tile" style="display:flex;align-items:center;justify-content:center;min-height:64px;background:rgba(30,41,59,.85);color:#e5eef7;border-radius:14px;text-decoration:none;padding:10px;text-align:center" href="'+m.url+'">'+m.name+'</a>';}).join('')+'</div>'
-          :'<p>书签是空的——去任意一套主页点「＋ 添加」加好，这里会自动出现（所有套共用一份书签）。</p>');
+      document.body.style.flexWrap='wrap';
+      sec.style.cssText='flex:0 0 auto;width:min(640px,92vw);box-sizing:border-box;margin:24px auto;padding:0 16px;color:inherit';
+      function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+      function drawSec(){
+        sec.innerHTML='<h2 style="font-size:16px">我的书签（'+(honey?'蜂窝收藏':'格子收藏')+'） <button type="button" class="cmp-bm-add" style="padding:6px 12px;border-radius:99px;border:0;background:#2563eb;color:#fff">＋ 添加</button> <button type="button" class="cmp-bm-manage" style="padding:6px 12px;border-radius:99px;border:0;background:#334155;color:#fff">管理</button></h2>'
+          +(mine.length?'<div class="tiles'+(honey?' honeycomb':' gridforce')+'" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
+            +mine.map(function(m,i){return '<a class="tile" data-i="'+i+'" style="display:flex;align-items:center;justify-content:center;min-height:64px;background:rgba(30,41,59,.85);color:#e5eef7;border-radius:14px;text-decoration:none;padding:10px;text-align:center" href="'+esc(m.url)+'">'+esc(m.name)+'</a>';}).join('')+'</div>'
+            :'<p>书签是空的——点上面「＋ 添加」加好，所有套共用一份书签，换套不会丢。</p>')
+          +'<p style="font-size:12px;opacity:.7">书签只存在这台设备这个浏览器里，清除浏览器数据会一并清掉。</p>';
+        sec.querySelector('.cmp-bm-add').onclick=function(){
+          var name=prompt('书签名字（如 我的博客）','');if(!name)return;
+          var url=prompt('书签网址（如 example.com）','');if(!url)return;
+          if(!/^https?:\/\//.test(url))url='https://'+url;
+          mine.push({name:name,url:url});
+          try{localStorage.setItem('via-home-bookmarks-v1',JSON.stringify(mine));}catch(e){}
+          drawSec();
+        };
+        sec.querySelector('.cmp-bm-manage').onclick=function(){
+          if(!mine.length){alert('还没有书签，先点「＋ 添加」。');return;}
+          var list=mine.map(function(m,i){return (i+1)+'. '+m.name;}).join('\n');
+          var n=prompt('要删除哪个书签？输入序号：\n'+list,'');
+          var i=parseInt(n,10)-1;
+          if(isNaN(i)||i<0||i>=mine.length)return;
+          mine.splice(i,1);
+          try{localStorage.setItem('via-home-bookmarks-v1',JSON.stringify(mine));}catch(e){}
+          drawSec();
+        };
+      }
+      drawSec();
       document.body.appendChild(sec);
     }
     try{localStorage.setItem('via-home-fav-style',honey?'fengwo':'grid');}catch(e){}
@@ -827,13 +853,14 @@ window.__wxSearchCityImpl=function(name,cb){
   }
   /* 搜索引擎 */
   if(eng){
-    var btns=document.querySelectorAll('#engines button, .engines button');
-    btns.forEach(function(b){if(b.textContent.trim()===eng)b.click();});
+    var btns=document.querySelectorAll('#engines button, .engines button'),found=false;
+    btns.forEach(function(b){if(b.textContent.trim()===eng){found=true;b.click();}});
+    if(!found)tag('搜索引擎「'+eng+'」不存在，已按默认打开（可选：百度/必应/谷歌/搜狗/360/Duck/Yandex/神马）');
   }
   /* 组件显隐：天气/备忘/一言 */
   function findCard(word){
     var els=document.querySelectorAll('h2,h3');
-    for(var i=0;i<els.length;i++){if(els[i].textContent.indexOf(word)>=0){var p=els[i];for(var j=0;j<4&&p.parentElement;j++){p=p.parentElement;if(p.querySelector&&p.querySelector('input,ul,form'))break;}return p;}}
+    for(var i=0;i<els.length;i++){if(els[i].textContent.indexOf(word)>=0){var p=els[i];for(var j=0;j<5&&p.parentElement&&p.parentElement!==document.body;j++){var par=p.parentElement;if(par.querySelectorAll('h2,h3').length>1)break;p=par;if(p.querySelector&&p.querySelector('input,ul,form'))break;}return p;}}
     return null;
   }
   hide.forEach(function(w){var c=findCard(w);if(c)c.style.display='none';});
@@ -841,14 +868,22 @@ window.__wxSearchCityImpl=function(name,cb){
   comp.forEach(function(w){
     if(findCard(w))return; /* 本来就有，不重复加 */
     var card=document.createElement('section');
-    card.style.cssText='max-width:640px;margin:16px auto;padding:16px;border-radius:16px;background:rgba(22,35,58,.92);color:#e5eef7';
+    document.body.style.flexWrap='wrap';card.style.cssText='flex:0 0 auto;width:min(640px,92vw);box-sizing:border-box;margin:16px auto;padding:16px;border-radius:16px;background:rgba(22,35,58,.92);color:#e5eef7';
     if(w==='一言'){card.innerHTML='<h3 style="margin:0 0 6px;font-size:14px;opacity:.7">每日一言</h3><div>'+QUOTES[new Date().getDate()%QUOTES.length]+'</div>';}
     else if(w==='备忘'){
       card.innerHTML='<h3 style="margin:0 0 6px;font-size:14px;opacity:.7">备忘</h3><ul class="cmp-memo" style="margin:0;padding-left:18px"></ul>'
         +'<form class="cmp-memo-form" style="display:flex;gap:8px;margin-top:8px"><input placeholder="记一件小事" style="flex:1;padding:8px;border-radius:10px;border:1px solid #334155;background:rgba(0,0,0,.25);color:inherit"><button style="padding:8px 12px;border-radius:10px;border:0;background:#2563eb;color:#fff">＋ 加</button></form>';
       var ul=card.querySelector('.cmp-memo'),form=card.querySelector('.cmp-memo-form');
       var memos=[];try{memos=JSON.parse(localStorage.getItem('via-home-memo-v1')||'[]');}catch(e){}
-      function draw(){ul.innerHTML=memos.length?memos.map(function(m){return '<li>'+m.text+'</li>';}).join(''):'<li style="opacity:.6">还没有记事</li>';}
+      function save(){try{localStorage.setItem('via-home-memo-v1',JSON.stringify(memos));}catch(e){}}
+      function draw(){ul.innerHTML='';if(!memos.length){var li=document.createElement('li');li.style.opacity='.6';li.textContent='还没有记事';ul.appendChild(li);return;}
+        memos.forEach(function(m,i){var li=document.createElement('li');li.style.cssText='display:flex;gap:8px;align-items:center;margin:4px 0';
+          var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!m.done;cb.setAttribute('aria-label','完成');
+          cb.onchange=function(){m.done=cb.checked;save();draw();};
+          var sp=document.createElement('span');sp.textContent=m.text;sp.style.flex='1';if(m.done)sp.style.textDecoration='line-through';
+          var del=document.createElement('button');del.type='button';del.textContent='删除';del.style.cssText='padding:4px 10px;border-radius:8px;border:0;background:#334155;color:#fff';
+          del.onclick=function(){memos.splice(i,1);save();draw();};
+          li.appendChild(cb);li.appendChild(sp);li.appendChild(del);ul.appendChild(li);});}
       draw();
       form.addEventListener('submit',function(ev){ev.preventDefault();var v=form.querySelector('input').value.trim();if(!v)return;memos.push({text:v,done:false});try{localStorage.setItem('via-home-memo-v1',JSON.stringify(memos));}catch(e){}form.querySelector('input').value='';draw();});
     }
@@ -869,14 +904,24 @@ window.__wxSearchCityImpl=function(name,cb){
       };
       var saved=null;try{saved=JSON.parse(localStorage.getItem('via-home-wx-city')||'null');}catch(e){}
       if(saved&&saved.lat)loadWx(saved.lat,saved.lon,saved.name);
+      else if(navigator.geolocation){box.textContent='正在定位…定位不到就在下面输入城市，选一次就记住。';
+        navigator.geolocation.getCurrentPosition(function(pos){
+          var la=pos.coords.latitude,lo=pos.coords.longitude;
+          fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=zh')
+            .then(function(r){return r.json();}).then(function(d){loadWx(la,lo,d.city||d.locality||'当前位置');})
+            .catch(function(){loadWx(la,lo,'当前位置');});
+        },function(){box.textContent='定位没成功，在下面输入你的城市，选一次就记住（手动选的不会被定位覆盖）。';},{timeout:6000});
+      }
       else box.textContent='在下面输入你的城市，选一次就记住（手动选的不会被定位覆盖）。';
       card.querySelector('.cmp-wx-form').addEventListener('submit',function(ev){
         ev.preventDefault();var name=card.querySelector('.cmp-wx-form input').value.trim();if(!name)return;
         box.textContent='正在找「'+name+'」…';cands.innerHTML='';
         window.__wxSearchCity(name,function(list){
           if(!list.length){box.textContent='没查到「'+name+'」，试试只写市名或县名，如「彬州」「咸阳」。';return;}
-          cands.innerHTML='<p>点选你的城市：</p>'+list.map(function(c,i){return '<button data-i="'+i+'" style="padding:8px 12px;border-radius:10px;border:0;background:#334155;color:#fff;margin:4px">'+c.label+'</button>';}).join('');
-          cands.querySelectorAll('button').forEach(function(b){b.onclick=function(){var c=list[+b.dataset.i];try{localStorage.setItem('via-home-wx-city',JSON.stringify({name:c.name,lat:c.lat,lon:c.lon}));}catch(e){}cands.innerHTML='';loadWx(c.lat,c.lon,c.name);};});
+          cands.innerHTML='<p>点选你的城市：</p>';
+          list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.label;b.style.cssText='padding:8px 12px;border-radius:10px;border:0;background:#334155;color:#fff;margin:4px';
+            b.onclick=function(){try{localStorage.setItem('via-home-wx-city',JSON.stringify({name:c.name,lat:c.lat,lon:c.lon}));}catch(e){}cands.innerHTML='';loadWx(c.lat,c.lon,c.name);};
+            cands.appendChild(b);});
         });
       });
     }
@@ -890,12 +935,13 @@ window.__wxSearchCityImpl=function(name,cb){
 (function(){
   var Q=new URLSearchParams(location.search),wall=Q.get('wall');
   function applyWall(src,label){
-    if(src&&src.indexOf('data:')!==0){var im=new Image();im.onerror=function(){var d=document.createElement('div');d.textContent='壁纸没换上：图片打不开（'+label+'），检查网址或换一张';d.style.cssText='position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(180,30,30,.85);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},5000);};im.src=src;}
+    if(src&&src.indexOf('data:')!==0){var im=new Image();im.onerror=function(){var d=document.createElement('div');d.textContent='壁纸没换上：图片打不开（'+label+'），检查网址或换一张';d.style.cssText='position:fixed;bottom:104px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(180,30,30,.85);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},5000);};im.src=src;}
+    document.querySelectorAll('#bgA,#bgB,.bg-layer').forEach(function(e){e.style.display='none';});
     var st=document.createElement('style');
     st.textContent='body{background-image:url("'+src.replace(/"/g,'')+'")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}';
     document.head.appendChild(st);
     var d=document.createElement('div');d.textContent='壁纸已换：'+label;
-    d.style.cssText='position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';
+    d.style.cssText='position:fixed;bottom:104px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';
     document.body.appendChild(d);setTimeout(function(){d.remove();},4000);
   }
   function resolve(w){
@@ -908,7 +954,7 @@ window.__wxSearchCityImpl=function(name,cb){
     return base+encodeURIComponent(w)+'/'+encodeURIComponent('壁纸.jpg');
   }
   var saved=null;try{saved=localStorage.getItem('via-home-wallpaper');}catch(e){}
-  if(wall)applyWall(resolve(wall),wall);
+  if(wall){applyWall(resolve(wall),wall);if(Q.get('bg')&&Q.get('bg')!=='原样'){var n=document.createElement('div');n.textContent='壁纸和背景同时选了，以壁纸为准（背景不生效）';n.style.cssText='position:fixed;bottom:150px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;max-width:92vw;text-align:center';document.body.appendChild(n);setTimeout(function(){n.remove();},5000);}}
   else if(saved)applyWall(saved,'你选的图');
   var btn=document.createElement('button');btn.textContent='换壁纸';
   btn.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;padding:8px 14px;border-radius:99px;border:0;background:rgba(37,99,235,.9);color:#fff;font-size:13px';

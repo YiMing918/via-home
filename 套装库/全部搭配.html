@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Via 主页全部搭配清单（2080 种）</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Via 主页全部搭配清单（2080 种）</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
 <style>
 body{font-family:sans-serif;background:#0b1220;color:#e5eef7;margin:0;padding:16px;line-height:1.65}
 h1{font-size:22px}h2{font-size:17px;margin-top:22px}a{color:#7dd3fc}
@@ -19,11 +19,12 @@ iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
 <li><b>主页 13 套</b>：套装库 12 套（暗夜套、变天套、奶油配色套、恶龙套、蜂窝套、只剩搜索套、夸克风、宁静套、晚安套、纯文字套、仪表盘套、樱花动态套）＋根目录科技风整页 1 套。每套都能自由搭配下面全部维度，不许配不了。</li>
 <li><b>效果 5 种</b>：原样、极光、下雪、樱花、天气变化（背景随清晨/正午/黄昏/夜晚变色）。网址尾巴 <code>?fx=极光</code> 这样选。</li>
 <li><b>收藏样式 2 种</b>：格子收藏 / 蜂窝收藏（六边形），每套主页都支持，网址尾巴 <code>?fav=fengwo</code> 是蜂窝。</li>
-<li><b>壁纸/背景 6 种</b>：原样、深色、浅色、渐变蓝、渐变粉、无壁纸，<code>?bg=渐变蓝</code>。</li>
-<li><b>搜索引擎 9 种</b>：默认＋百度/必应/谷歌/搜狗/360/Duck/Yandex/神马，<code>?eng=谷歌</code>。</li>
+<li><b>壁纸 15 种选法</b>：原壁纸、13 套内置壁纸任选、自定义图片网址（本地相册选图在主页点「换壁纸」）。</li>
+<li><b>背景 6 种</b>：原样、深色、浅色、渐变蓝、渐变粉、无壁纸，<code>?bg=渐变蓝</code>。壁纸与背景同选时以壁纸为准。</li>
+<li><b>搜索引擎 8 种</b>：百度（默认）/必应/谷歌/搜狗/360/Duck/Yandex/神马，<code>?eng=谷歌</code>。</li>
 <li><b>组件开关</b>：天气、备忘、一言各能加能藏（<code>?comp=天气,备忘</code> 加上，<code>?hide=一言</code> 藏起），共 2×2×2＝8 种组合。仪表盘套本来就有这三件；别的套选了会给你加上。</li>
 <li><b>脚本 15 个可多选叠加</b>：11 个美化特效＋4 个专用（下面搭配器里逐个写清干啥、和谁打架）。每个脚本装或不装，共 2^15＝32768 种选法。</li>
-<li><b>总数</b>：13 主页 × 5 效果 × 2 收藏 × 6 壁纸 × 9 搜索引擎 × 8 组件 × 32768 脚本选法 ＝ <b>25,763,512,320 种</b>，全在下面搭配器里你自己选、实时预览、生成链接。下面清单列的是最常用的基础搭配：13×5×2×16（单脚本或不装）＝<b>2080 种</b>，逐条详情。</li>
+<li><b>总数</b>：13 主页 × 5 效果 × 2 收藏 × 15 壁纸选法（原壁纸/13 套内置壁纸/自定义图片网址，本地选图另计）× 6 背景 × 8 搜索引擎（默认就是百度，不重复算）× 8 组件 × 32768 脚本选法 ＝ <b>24,536,678,400 种</b>（壁纸与背景同选时以壁纸为准），全在下面搭配器里你自己选、实时预览、生成链接一键复制。</li>
 </ul>
 <p><b>怎么用这页：</b>下面用筛选挑主页/效果/脚本，或搜名字；点任意一条「点开看详情」，里面有预览、用了哪些东西、一步一步怎么装、搭配后网址一键复制、直接打开看效果、脚本安装链接。</p>
 <p><a href="Via定制详细说明.html"><b>Via 定制每个类目怎么调、填什么代码（详细说明+预览）→</b></a></p>
@@ -108,14 +109,14 @@ function enc(s){return encodeURIComponent(s);}
 function homeUrl(h,fx,fav){
   var u=h.root?BASE:(BASE+enc('套装库')+'/'+enc(h.n)+'/');
   var q=[];
-  if(fav==='蜂窝收藏')q.push('fav=fengwo');
+  if(fav==='蜂窝收藏')q.push('fav=fengwo');else if(fav==='格子收藏')q.push('fav=grid');
   if(fx&&fx!=='原样')q.push('fx='+enc(fx));
   if(q.length)u+='?'+q.join('&');
   return u;
 }
 function scriptUrl(s){return BASE+enc('脚本')+'/'+enc(s.n)+'.user.js';}
 function scriptPage(s){return BASE+enc('脚本')+'/'+enc('安装说明')+'/'+enc(s.n)+'.html';}
-function previewImg(h){return h.root?'':('预览图/'+h.n+'.jpg');}
+function previewImg(h){return h.root?'../sets/previews/tech-bare.jpg':('预览图/'+h.n+'.jpg');}
 // 生成全部 2080 种
 var ALL=[];
 HOMES.forEach(function(h){
@@ -211,12 +212,12 @@ function bindDetail(d){
   });
 }
 function apply(){
-  var q=fQ.value.trim();
+  var terms=fQ.value.trim().split(/\s+/).filter(Boolean);
   filtered=ALL.filter(function(c){
     if(fHome.value&&c.h.n!==fHome.value)return false;
     if(fFx.value&&c.fx.n!==fFx.value)return false;
     if(fScript.value&&c.s.n!==fScript.value)return false;
-    if(q&&c.name.indexOf(q)<0)return false;
+    if(terms.length&&!terms.every(function(t){return c.name.indexOf(t)>=0;}))return false;
     return true;
   });
   shown=60;render();
@@ -284,7 +285,12 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
   }
   document.getElementById('cCopy').onclick=function(){copyText(build(),this);};
-  document.getElementById('configurator').addEventListener('change',build);
+  document.getElementById('configurator').addEventListener('change',function(ev){
+    var t=ev.target;
+    if(t.classList&&t.classList.contains('ccomp')&&t.checked)document.querySelectorAll('.chide').forEach(function(x){if(x.value===t.value)x.checked=false;});
+    if(t.classList&&t.classList.contains('chide')&&t.checked)document.querySelectorAll('.ccomp').forEach(function(x){if(x.value===t.value)x.checked=false;});
+    build();
+  });
   document.getElementById('cWallUrl').addEventListener('input',build);
   build();
 })();

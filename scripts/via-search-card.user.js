@@ -14,4 +14,39 @@
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
-// 已改中文名，请到新地址重装：https://yiming918.github.io/via-home/%E8%84%9A%E6%9C%AC/%E6%90%9C%E7%B4%A2%E5%8D%A1%E7%89%87%E7%BE%8E%E5%8C%96.user.js
+
+(function () {
+  'use strict';
+  var css = `
+/* Google */
+#search .g, #rso .g {
+  background: #ffffff !important; border-radius: 16px !important;
+  padding: 16px 20px !important; margin-bottom: 14px !important;
+  box-shadow: 0 1px 6px rgba(32,33,36,.14) !important;
+}
+/* 百度（电脑版结果列） */
+#content_left .result, #content_left .result-op {
+  background: #ffffff !important; border-radius: 14px !important;
+  padding: 14px 18px !important; margin-bottom: 14px !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,.10) !important;
+}
+/* 百度（手机版容器微调） */
+#results .c-container { border-radius: 14px !important; }
+/* Bing */
+.b_algo {
+  background: #ffffff !important; border-radius: 14px !important;
+  padding: 16px 20px !important; margin-bottom: 14px !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,.10) !important;
+  list-style: none !important;
+}
+`;
+  function inject() {
+    if (document.getElementById('via-search-card')) return;
+    var s = document.createElement('style');
+    s.id = 'via-search-card';
+    s.textContent = css;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  inject();
+  document.addEventListener('DOMContentLoaded', inject);
+})();
