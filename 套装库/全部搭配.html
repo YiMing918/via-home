@@ -23,7 +23,7 @@ iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
 <li><b>搜索引擎 9 种</b>：默认＋百度/必应/谷歌/搜狗/360/Duck/Yandex/神马，<code>?eng=谷歌</code>。</li>
 <li><b>组件开关</b>：天气、备忘、一言各能加能藏（<code>?comp=天气,备忘</code> 加上，<code>?hide=一言</code> 藏起），共 2×2×2＝8 种组合。仪表盘套本来就有这三件；别的套选了会给你加上。</li>
 <li><b>脚本 15 个可多选叠加</b>：11 个美化特效＋4 个专用（下面搭配器里逐个写清干啥、和谁打架）。每个脚本装或不装，共 2^15＝32768 种选法。</li>
-<li><b>总数</b>：13 主页 × 5 效果 × 2 收藏 × 6 壁纸 × 9 搜索引擎 × 8 组件 × 32768 脚本选法 ＝ <b>1,840,250,880 种</b>，全在下面搭配器里你自己选、实时预览、生成链接。下面清单列的是最常用的基础搭配：13×5×2×16（单脚本或不装）＝<b>2080 种</b>，逐条详情。</li>
+<li><b>总数</b>：13 主页 × 5 效果 × 2 收藏 × 6 壁纸 × 9 搜索引擎 × 8 组件 × 32768 脚本选法 ＝ <b>25,763,512,320 种</b>，全在下面搭配器里你自己选、实时预览、生成链接。下面清单列的是最常用的基础搭配：13×5×2×16（单脚本或不装）＝<b>2080 种</b>，逐条详情。</li>
 </ul>
 <p><b>怎么用这页：</b>下面用筛选挑主页/效果/脚本，或搜名字；点任意一条「点开看详情」，里面有预览、用了哪些东西、一步一步怎么装、搭配后网址一键复制、直接打开看效果、脚本安装链接。</p>
 <p><a href="Via定制详细说明.html"><b>Via 定制每个类目怎么调、填什么代码（详细说明+预览）→</b></a></p>
@@ -37,6 +37,8 @@ iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
 <p>2. 效果（页面上加的动态/变色）：<span id="cFx"></span></p>
 <p>3. 收藏样式（书签区排布）：<span id="cFav"></span></p>
 <p><label>4. 壁纸/背景 <select id="cBg"></select></label> 原样＝这套自己的壁纸；选别的就换成纯色/渐变。</p>
+<p><label>4b. 壁纸（固定壁纸不好看就换）<select id="cWall"></select></label> 选内置壁纸库任意一套的壁纸，或下面填图片网址；本地相册选图在预览主页左下角点「换壁纸」→输入「本地」。</p>
+<p><label>或填图片网址 <input id="cWallUrl" type="url" placeholder="https://…/图.jpg" style="width:260px;padding:8px;border-radius:8px"></label></p>
 <p><label>5. 默认搜索引擎 <select id="cEng"></select></label> 打开主页时默认选中哪个引擎搜。</p>
 <p>6. 组件（加上或藏起）：<span id="cComp"></span> 天气＝天气卡（自动定位/手动选城市记住）；备忘＝记小事；一言＝每日一句。</p>
 <p>7. 脚本（可多选叠加，装在 Via 里对所有网页生效；不选也行）：</p>
@@ -45,6 +47,7 @@ iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
 <p><button id="cCopy">一键复制搭配链接</button> <a id="cOpen" target="_blank" rel="noopener">直接打开看效果</a></p>
 <div id="cScriptLinks"></div>
 <p><b>设为主页步骤：</b>①点「一键复制搭配链接」；②打开 Via → 右下角菜单 → 设置 → 通用 → 主页 → 选「网页」→ 粘贴保存；③回主页下拉刷新，成功标志是主页变成下面预览的样子，没变就关掉 Via 重开；④选了脚本的，再逐个点上面脚本安装链接点确认，成功标志是 Via 设置→脚本 里能看到它们且开启。</p>
+<div class="box" id="cHow" style="background:#0f1c30"></div>
 <iframe id="cPreview" title="搭配实时预览"></iframe>
 <p>上面就是你选的搭配打开后的真样子（书签区空的，自己加；所有套共用一份书签）。</p>
 </div>
@@ -226,6 +229,8 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
   var BGS=['原样','深色','浅色','渐变蓝','渐变粉','无壁纸'];
   var ENGS=['默认','百度','必应','谷歌','搜狗','360','Duck','Yandex','神马'];
   var COMPS=['天气','备忘','一言'];
+  var cWall=document.getElementById('cWall');
+  cWall.innerHTML='<option value="">原壁纸（这套自己的）</option>'+HOMES.filter(function(h){return !h.root;}).map(function(h){return '<option value="'+h.n+'">'+h.n+'的壁纸</option>';}).join('');
   var cHome=document.getElementById('cHome'),cBg=document.getElementById('cBg'),cEng=document.getElementById('cEng');
   cHome.innerHTML=HOMES.map(function(h){return '<option>'+h.n+'</option>';}).join('');
   cBg.innerHTML=BGS.map(function(x){return '<option>'+x+'</option>';}).join('');
@@ -246,6 +251,8 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
     var u=homeUrl(h,fx,fav),sep=u.indexOf('?')>=0?'&':'?';
     function add(k,v){u+=sep+k+'='+encodeURIComponent(v);sep='&';}
     if(cBg.value!=='原样')add('bg',cBg.value);
+    var wallUrl=document.getElementById('cWallUrl').value.trim();
+    if(wallUrl)add('wall',wallUrl);else if(cWall.value)add('wall',cWall.value);
     if(cEng.value!=='默认')add('eng',cEng.value);
     var comp=checked('ccomp'),hide=checked('chide');
     if(comp.length)add('comp',comp.join(','));
@@ -261,6 +268,13 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
         }).join('')+'</ul>'
       :'<p>没选脚本，只用主页搭配也可以。</p>';
     document.querySelectorAll('[data-ccopy]').forEach(function(b){b.onclick=function(){copyText(b.getAttribute('data-ccopy'),b);};});
+    document.getElementById('cHow').innerHTML='<b>当前搭配每一项在哪设置、怎么改（选一项这里跟着变）：</b><ul>'
+      +'<li>主页套「'+h.n+'」＋效果「'+fx+'」＋收藏「'+fav+'」'+(cBg.value!=='原样'?'＋背景「'+cBg.value+'」':'')+(wallUrl?'＋壁纸（你填的图片网址）':cWall.value?'＋壁纸「'+cWall.value+'的壁纸」':'＋原壁纸')+(cEng.value!=='默认'?'＋搜索引擎「'+cEng.value+'」':'')+(comp.length?'＋组件「'+comp.join('、')+'」':'')+(hide.length?'＋藏起「'+hide.join('、')+'」':'')
+      +'：全在这一条链接里，复制后填进 Via → 菜单 → 设置 → 通用 → 主页 → 网页。想改哪项，回搭配器改选、重新复制链接换上就行。</li>'
+      +'<li>壁纸怎么换：搭配器选内置壁纸或填图片网址生成链接；也可以打开主页后点左下角「换壁纸」，输入内置壁纸名/图片网址/「本地」从相册选，选完记住。</li>'
+      +(sel.length?'<li>脚本「'+sel.join('、')+'」：逐个点上面安装链接点确认，管理在 Via 设置→脚本，可随时关/删，不影响主页链接。</li>':'<li>脚本：没选，不用装；想加就在上面勾选，安装链接会立刻出现。</li>')
+      +'<li>Via 定制（Logo/搜索框/背景/收藏/高级）：用这条主页链接时不生效，样子由链接决定；想调 Via 自带主页的样子看 <a href="Via定制详细说明.html">Via 定制详细说明</a>，每项有代码和预览。</li>'
+      +'<li>预览：下面就是当前搭配打开后的真样子，先看满意再复制使用。</li></ul>';
     return u;
   }
   function copyText(txt,btn){
@@ -271,6 +285,7 @@ document.getElementById('more').onclick=function(){shown+=60;render();};
   }
   document.getElementById('cCopy').onclick=function(){copyText(build(),this);};
   document.getElementById('configurator').addEventListener('change',build);
+  document.getElementById('cWallUrl').addEventListener('input',build);
   build();
 })();
 
