@@ -758,6 +758,7 @@ function wxFail(msg) {
   D.getElementById('wxSub').textContent = msg || '定位没成功——在下面输入你的城市，选一次就记住，下次自动显示。';
 }
 function wxLoad(lat, lon, place) {
+  if (place && place !== '当前位置') D.getElementById('wxBig').textContent = place + ' 天气加载中…';
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
   fetch(url).then(function (r) { return r.json(); }).then(function (data) {
     if (data && data.current) wxRender(data, place, false); else wxFail('天气数据没拿到，检查网络，或在下面改城市。');
