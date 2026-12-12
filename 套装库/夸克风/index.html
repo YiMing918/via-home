@@ -893,5 +893,46 @@ window.__wxSearchCityImpl=function(name,cb){
   });
 })();
 </script>
+<script>
+/* 换壁纸：?wall=暗夜套（内置壁纸库任意一张）或 ?wall=https://图片网址；页面左下角「换壁纸」可本地选图/填网址，记住 */
+(function(){
+  var Q=new URLSearchParams(location.search),wall=Q.get('wall');
+  function applyWall(src,label){
+    var st=document.createElement('style');
+    st.textContent='body{background-image:url("'+src.replace(/"/g,'')+'")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}';
+    document.head.appendChild(st);
+    var d=document.createElement('div');d.textContent='壁纸已换：'+label;
+    d.style.cssText='position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px';
+    document.body.appendChild(d);setTimeout(function(){d.remove();},4000);
+  }
+  function resolve(w){
+    if(!w)return null;
+    if(/^https?:\/\//.test(w))return w;
+    var base=location.pathname.indexOf('/套装库/')>=0?'../':'套装库/';
+    return base+encodeURIComponent(w)+'/'+encodeURIComponent('壁纸.jpg');
+  }
+  var saved=null;try{saved=localStorage.getItem('via-home-wallpaper');}catch(e){}
+  if(wall)applyWall(resolve(wall),wall);
+  else if(saved)applyWall(saved,'你选的图');
+  var btn=document.createElement('button');btn.textContent='换壁纸';
+  btn.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;padding:8px 14px;border-radius:99px;border:0;background:rgba(37,99,235,.9);color:#fff;font-size:13px';
+  btn.onclick=function(){
+    var mode=prompt('换壁纸：输入内置壁纸名（如 暗夜套、恶龙套、樱花动态套），或图片网址（https://…），或输入「本地」从相册选图。留空取消。','');
+    if(!mode)return;
+    if(mode==='本地'){
+      var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+      inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();
+        r.onload=function(){try{localStorage.setItem('via-home-wallpaper',r.result);}catch(e){alert('图太大存不下，换小一点的图，或用图片网址。');}
+          applyWall(r.result,'本地选的图');};
+        r.readAsDataURL(f);};
+      inp.click();
+    }else{
+      try{localStorage.setItem('via-home-wallpaper',resolve(mode));}catch(e){}
+      applyWall(resolve(mode),mode);
+    }
+  };
+  document.body.appendChild(btn);
+})();
+</script>
 </body>
 </html>
