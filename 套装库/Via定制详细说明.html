@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Via 定制详细说明：每个类目怎么调、填什么代码</title>
+<style>
+body{font-family:sans-serif;background:#0b1220;color:#e5eef7;margin:0;padding:16px;line-height:1.7}
+h1{font-size:22px}h2{font-size:19px;margin-top:28px}h3{font-size:16px;margin-top:20px}
+a{color:#7dd3fc}.box{background:#16233a;border-radius:14px;padding:14px;margin:12px 0}
+button{padding:8px 12px;border-radius:9px;border:0;background:#2563eb;color:#fff;margin:4px 2px}
+pre{background:#0b1220;padding:12px;border-radius:10px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+code{background:#0b1220;padding:2px 6px;border-radius:6px}
+.mock{background:linear-gradient(160deg,#1e3a5f,#0b1220);border-radius:16px;padding:22px 14px;text-align:center;margin:10px 0}
+.mock .logo{font-size:34px;font-weight:700;margin:8px 0 16px}
+.mock .bar{margin:0 auto;background:rgba(255,255,255,.92);color:#64748b;display:flex;align-items:center;justify-content:center}
+.mock .icons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.mock .ic{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 4px;color:#e5eef7;font-size:12px}
+input[type=range]{width:220px;vertical-align:middle}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #334155;padding:8px;text-align:left}
+.warn{color:#fbbf24}
+</style></head><body>
+<h1>Via 定制详细说明：每个类目怎么调、填什么代码、调完啥样</h1>
+<div class="box">
+<p><b>先说清两条路，别混：</b></p>
+<ul>
+<li><b>路一：用我们的主页套</b>（<a href="全部搭配.html">搭配器</a>选主页/效果/收藏/壁纸/组件/脚本，生成链接填进 Via 设置→通用→主页）。这条路下，Via「定制」里的 Logo/搜索框/背景/收藏基本用不上，因为主页是整页网页，样子由主页套决定；定制里改了也不会显示，别白改。</li>
+<li><b>路二：用 Via 自带主页 + 定制</b>（不填我们的主页链接，用 Via 官方主页）。这时下面每个类目都生效，逐项调。</li>
+<li>两条路能叠的：<b>脚本</b>（Via 设置→脚本）对两条路都生效；<b>高级→自定义 CSS</b> 只对 Via 自带主页生效，对我们的主页套不生效（我们的主页样式在链接参数里选）。</li>
+</ul>
+<p>入口：Via 右下角菜单 → 设置 → <b>定制</b>，底部有五个类目：<b>Logo、搜索框、背景、收藏、高级</b>。下面逐个写：是啥、怎么调、填什么、调完啥样、和主页套/脚本冲不冲突。</p>
+</div>
+
+<h2>一、Logo（主页顶部大标志）</h2>
+<div class="box">
+<p><b>是啥：</b>Via 自带主页搜索框上方那块大标志。</p>
+<p><b>怎么调：</b>定制 → Logo，点上面的 Logo 图选类型：</p>
+<table><tr><th>类型</th><th>怎么弄</th><th>调完啥样</th></tr>
+<tr><td>默认</td><td>啥都不用填</td><td>Via 官方标志</td></tr>
+<tr><td>图片</td><td>从相册选一张图（支持动图 GIF）</td><td>主页顶部显示你的图，动图会动</td></tr>
+<tr><td>HTML 代码</td><td>粘贴一小段 HTML，右上角保存</td><td>显示代码做出来的东西：文字、时钟、天气、诗句都行</td></tr>
+<tr><td>隐藏/无</td><td>选无或把代码清空保存</td><td>顶部空着，主页更简洁</td></tr></table>
+<p><b>现成代码（点复制，粘进 Logo→HTML 代码，保存）：</b></p>
+<p>① 大字标题（改成你的字）：</p>
+<pre id="code-logo1">&lt;div style="text-align:center;font-size:36px;font-weight:700;padding:18px 0"&gt;我的主页&lt;/div&gt;</pre>
+<button data-copy="code-logo1">复制这段代码</button>
+<p>② 随机一句古诗词（每次打开换一句）：</p>
+<pre id="code-logo2">&lt;div id="poem" style="text-align:center;font-size:18px;padding:20px 0"&gt;&lt;/div&gt;
+&lt;script&gt;
+var p=['海内存知己，天涯若比邻。','不畏浮云遮望眼，自缘身在最高层。','长风破浪会有时，直挂云帆济沧海。','好事多磨，慢慢来。'];
+document.getElementById('poem').textContent=p[Math.floor(Math.random()*p.length)];
+&lt;/script&gt;</pre>
+<button data-copy="code-logo2">复制这段代码</button>
+<p>③ 搜索框提示字改成你的话（Logo 代码里也能顺手改搜索框）：</p>
+<pre id="code-logo3">&lt;script&gt;
+window.onload=function(){document.querySelector('#search_input').placeholder='搜点什么？';};
+&lt;/script&gt;</pre>
+<button data-copy="code-logo3">复制这段代码</button>
+<p><b>和主页套/脚本冲突吗：</b>用我们的主页套时 Logo 不显示（整页是网页）；脚本不冲突。Logo 代码里别放太大的图，会拖慢主页打开。</p>
+<div class="mock"><div class="logo">我的主页</div><div class="bar" style="width:83%;height:44px;border-radius:50px">搜点什么？</div><p>↑ 调后预览示意：大字标题＋搜索框</p></div>
+</div>
+
+<h2>二、搜索框（宽度/高度/圆角/透明/阴影）</h2>
+<div class="box">
+<p><b>是啥：</b>Via 自带主页中间的搜索框。定制→搜索框里有现成选项（样式、效果等点选），更细的宽度/高度/圆角靠「高级→自定义 CSS」填数值。</p>
+<p><b>先拖滑杆看调前调后（这就是你填数值后的样子）：</b></p>
+<p>宽度 <input type="range" id="rW" min="50" max="100" value="83"> <span id="vW">83%</span>（50% 窄条，100% 顶满屏）</p>
+<p>高度 <input type="range" id="rH" min="32" max="64" value="44"> <span id="vH">44px</span></p>
+<p>圆角 <input type="range" id="rR" min="0" max="50" value="50"> <span id="vR">50px</span>（0 是方角，50 是胶囊形）</p>
+<p>透明度 <input type="range" id="rO" min="10" max="100" value="92"> <span id="vO">92%</span>（越小越透明，透出背景）</p>
+<div class="mock"><div class="logo">Via</div><div class="bar" id="mockBar">搜索，或输入网址</div><p>↑ 拖滑杆实时变，调好把下面生成的代码粘进 高级→自定义 CSS</p></div>
+<p><b>你拖出来的代码（自动生成，点复制）：</b></p>
+<pre id="code-search"></pre>
+<button data-copy="code-search">复制这段代码</button>
+<p><b>数值怎么填（大白话）：</b><code>width</code> 是宽度，填百分比（83% 是常用值，和下面图标对齐）；<code>height</code> 是高度，填 px（40 左右顺手）；<code>border-radius</code> 是圆角，填 px（50 胶囊、12 小圆角、0 方角）；<code>background:rgba(255,255,255,0.5)</code> 是半透明，最后的 0.5 是透明程度（0 全透、1 不透）；<code>box-shadow</code> 是阴影晕影，数字越大晕得越开。</p>
+<p><b>更多现成代码：</b></p>
+<p>搜索框和书签整体上移（改 10% 这个数，越小越靠上）：</p>
+<pre id="code-up">#content{ top: 10%; }</pre><button data-copy="code-up">复制</button>
+<p>搜索框和书签互换位置（书签在上、搜索框在下）：</p>
+<pre id="code-swap">#content{ display:flex; flex-direction:column-reverse; bottom:10%; }</pre><button data-copy="code-swap">复制</button>
+<p>提示字改颜色居中：</p>
+<pre id="code-ph">#search_input::-webkit-input-placeholder{ color:#2563eb; text-align:center; }</pre><button data-copy="code-ph">复制</button>
+<p><b>冲突：</b>只对 Via 自带主页生效；用我们的主页套时搜索框样子在搭配器里选套决定。脚本里的搜索卡片美化管的是搜索结果页，不冲突。</p>
+</div>
+
+<h2>三、背景（颜色/图片/模糊）</h2>
+<div class="box">
+<p><b>是啥：</b>Via 自带主页的底图。</p>
+<p><b>怎么调：</b>定制 → 背景：选纯色（点色块）、选图片（相册选图）、或模糊效果（把背景图虚化，图标更清楚）。</p>
+<table><tr><th>选法</th><th>调完啥样</th><th>适合</th></tr>
+<tr><td>纯色深色</td><td>整页深底，晚上不刺眼</td><td>夜里用</td></tr>
+<tr><td>纯色浅色</td><td>白纸一样干净</td><td>白天、简洁党</td></tr>
+<tr><td>图片</td><td>你的照片/壁纸铺满主页</td><td>想个性化</td></tr>
+<tr><td>图片＋模糊</td><td>壁纸虚化，搜索框图标浮在上面更清楚</td><td>壁纸太花看不清字时</td></tr></table>
+<p><b>和主页套搭配：</b>用我们的主页套时，背景在搭配器「壁纸/背景」里选（原样/深色/浅色/渐变蓝/渐变粉/无壁纸），Via 定制背景不生效。两边别同时改，改了没效果就是走错路了。</p>
+<p><b>坑：</b>背景图太亮时把搜索框调半透明深色或开模糊，不然字看不清。</p>
+</div>
+
+<h2>四、收藏（主页图标样式/每行几个/间距）</h2>
+<div class="box">
+<p><b>是啥：</b>Via 自带主页搜索框下面那排收藏图标（你添加到主页的网站）。</p>
+<p><b>定制→收藏里点选的：</b>图标样式（文字为主/图标为主）、图标颜色（彩色/透明）、显示不显示名称等，点完立刻生效，回主页看。</p>
+<p><b>每行几个、间距靠代码（高级→自定义 CSS）：先拖滑杆预览：</b></p>
+<p>图标宽度 <input type="range" id="rI" min="48" max="96" value="72"> <span id="vI">72px</span>（数字越小一排越多）</p>
+<div class="mock"><div class="icons" id="mockIcons"></div><p>↑ 拖滑杆看一排几个</p></div>
+<pre id="code-icons"></pre><button data-copy="code-icons">复制这段代码</button>
+<p>图标离屏幕两边太宽、想顶满：</p>
+<pre id="code-box">#box_container{ width:100%; }</pre><button data-copy="code-box">复制</button>
+<p>搜索框宽度和图标对齐（一套常用数值，83% 和 6px 按你手机微调）：</p>
+<pre id="code-align">.search_bar{ width:83%; }
+#bookmark_part{ padding-left:6px; }
+#box_container{ width:100%; }</pre><button data-copy="code-align">复制</button>
+<p>主页加「书签」「历史」入口：菜单→添加书签，标题写「书签」地址写 <code>folder://</code> 勾「添加到主页」；标题写「历史」地址写 <code>history://</code> 同样勾上。</p>
+<p><b>和主页套搭配：</b>我们的主页套书签区是网页自己的（格子/蜂窝在搭配器选），和 Via 收藏是两份东西，互不影响；想两边都有就两边各加一份。</p>
+</div>
+
+<h2>五、高级（自定义 CSS / 备份还原）</h2>
+<div class="box">
+<p><b>是啥：</b>定制 → 高级，里面最重要的是<b>自定义 CSS</b>：把上面各节的代码粘进去、右上角保存，就对 Via 自带主页生效。</p>
+<p><b>怎么用不翻车：</b></p>
+<ol>
+<li>一次只粘一段，保存后回主页看效果，对了再加下一段。</li>
+<li>改数值只改数字，别动英文符号（大括号、分号、冒号少一个就全失效）。</li>
+<li>调乱了：把自定义 CSS 全删光保存，就回到默认样子，不会坏。</li>
+<li>粘之前先把现在的内容复制存到备忘录，当备份。</li>
+</ol>
+<p><b>一整套现成 CSS（搜索框胶囊半透明＋晕影＋图标顶满，粘进去就能用）：</b></p>
+<pre id="code-all">.search_bar{
+  width:83%; height:44px; border-radius:50px;
+  background:rgba(255,255,255,.55);
+  box-shadow:0 0 18px rgba(70,70,40,.25);
+  margin:10px auto;
+}
+#box_container{ width:100%; }
+#box_container .box{ width:64px; }</pre>
+<button data-copy="code-all">复制整套代码</button>
+<p><b>冲突总表：</b></p>
+<table><tr><th>东西</th><th>用我们的主页套</th><th>用 Via 自带主页</th></tr>
+<tr><td>Logo/搜索框/背景/收藏定制</td><td>不生效（样子在搭配器选）</td><td>生效</td></tr>
+<tr><td>高级自定义 CSS</td><td>不生效</td><td>生效</td></tr>
+<tr><td>脚本（15 个）</td><td>生效</td><td>生效</td></tr>
+<tr><td>搭配器链接参数（效果/收藏/壁纸/组件）</td><td>生效</td><td>不适用</td></tr></table>
+</div>
+
+<h2>六、全部维度算总账（不怕多，全都要）</h2>
+<div class="box">
+<table>
+<tr><th>维度</th><th>几种</th><th>怎么配</th></tr>
+<tr><td>主页套</td><td>13</td><td>搭配器选，生成链接</td></tr>
+<tr><td>效果</td><td>5（原样/极光/下雪/樱花/天气变化）</td><td>搭配器选，链接参数 fx</td></tr>
+<tr><td>收藏样式</td><td>2（格子/蜂窝）</td><td>搭配器选，链接参数 fav</td></tr>
+<tr><td>壁纸/背景</td><td>6</td><td>搭配器选，链接参数 bg</td></tr>
+<tr><td>搜索引擎</td><td>9</td><td>搭配器选，链接参数 eng</td></tr>
+<tr><td>组件开关</td><td>8（天气/备忘/一言各加或藏）</td><td>搭配器勾，链接参数 comp/hide</td></tr>
+<tr><td>脚本多选</td><td>32768（15 个各装或不装）</td><td>搭配器勾，逐个安装链接</td></tr>
+<tr><td>Via 定制（自带主页路线）</td><td>Logo 4 种 × 搜索框宽度档 5 × 圆角档 5 × 背景 4 种 × 收藏图标样式 4 种 × 每行图标档 5 ＝ 8000 种档位组合（滑杆数值连续填，实际无上限）</td><td>Via 设置→定制逐项调，代码在本页复制</td></tr>
+</table>
+<p><b>乘积总数：</b>搭配器路线 13×5×2×6×9×8×32768 ＝ <b>1,840,250,880 种</b>；再叠 Via 定制档位 8000 种，理论组合 1,840,250,880×8000 ＝ <b>14,722,007,040,000 种</b>。清单页列基础搭配 2080 种逐条详情，其余任意组合在<a href="全部搭配.html">搭配器</a>里选完即生成链接、先预览再决定用不用。</p>
+<p><a href="全部搭配.html">← 回搭配器自己配</a> · <a href="图库.html">看图库</a></p>
+</div>
+
+<script>
+function copyText(t,btn){var old=btn.textContent;function done(){btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent=old;},1500);}
+function fb(){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done();}catch(e){prompt('复制这段代码',t);}i.remove();}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyText(document.getElementById(b.getAttribute('data-copy')).textContent,b);};});
+var bar=document.getElementById('mockBar');
+function updBar(){
+  var w=document.getElementById('rW').value,h=document.getElementById('rH').value,r=document.getElementById('rR').value,o=document.getElementById('rO').value;
+  document.getElementById('vW').textContent=w+'%';document.getElementById('vH').textContent=h+'px';
+  document.getElementById('vR').textContent=r+'px';document.getElementById('vO').textContent=o+'%';
+  bar.style.width=w+'%';bar.style.height=h+'px';bar.style.borderRadius=r+'px';
+  bar.style.background='rgba(255,255,255,'+(o/100)+')';
+  document.getElementById('code-search').textContent='.search_bar{\n  width:'+w+'%; height:'+h+'px; border-radius:'+r+'px;\n  background:rgba(255,255,255,'+(o/100)+');\n  box-shadow:0 0 18px rgba(70,70,40,.25);\n  margin:10px auto;\n}';
+}
+['rW','rH','rR','rO'].forEach(function(id){document.getElementById(id).oninput=updBar;});updBar();
+var names=['百度','必应','谷歌','搜狗','360','Duck','Yandex','神马','书签','历史'];
+function updIcons(){
+  var w=document.getElementById('rI').value;
+  document.getElementById('vI').textContent=w+'px';
+  document.getElementById('mockIcons').innerHTML=names.map(function(n){return '<div class="ic" style="width:'+w+'px">'+n+'</div>';}).join('');
+  document.getElementById('code-icons').textContent='#box_container .box{ width:'+w+'px; }';
+}
+document.getElementById('rI').oninput=updIcons;updIcons();
+</script></body></html>
