@@ -26,7 +26,7 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
 <pre id="code">// ==UserScript==
 // @name         Via 美化大全套 · 莫兰迪套
 // @namespace    ym.via.beautify.sets
-// @version      1.0.0
+// @version      1.0.1
 // @description  莫兰迪套：不安特效，主打精致——莫兰迪粉灰配色点缀（选字高亮、链接悬停、滚动条）、图片圆角带柔光、文字渲染顺滑、阅读进度细线。安静耐看款。
 // @match        *://*/*
 // @run-at       document-end
@@ -53,10 +53,13 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
     var bar = document.createElement(&#x27;div&#x27;);
     bar.style.cssText = &#x27;position:fixed;top:0;left:0;height:2px;width:0;z-index:2147482002;pointer-events:none;background:linear-gradient(90deg,#b5838d,#cdb4db);&#x27;;
     document.documentElement.appendChild(bar);
-    addEventListener(&#x27;scroll&#x27;, function () {
+    function upd() {
       var d = document.documentElement, max = d.scrollHeight - innerHeight;
       bar.style.width = (max &gt; 0 ? (scrollY / max) * 100 : 0) + &#x27;%&#x27;;
-    }, { passive: true });
+    }
+    addEventListener(&#x27;scroll&#x27;, upd, { passive: true });
+    addEventListener(&#x27;resize&#x27;, upd, { passive: true });
+    upd(); // 装上先按当前滚动位置显示，不等第一次滑动
   
   }
 })();

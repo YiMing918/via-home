@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化大全套 · 四季套
 // @namespace    ym.via.beautify.sets
-// @version      1.0.0
+// @version      1.0.1
 // @description  四季套：一个脚本管一年——按月份自动换：冬（12-2月）飘雪、春（3-5月）樱花瓣、夏（6-8月）上升气泡、秋（9-11月）落叶。到季节自己换，不用管。
 // @match        *://*/*
 // @run-at       document-end
@@ -37,7 +37,11 @@
     };
   }
   for (var i = 0; i < CONF.n; i++) ps.push(mk(true));
-  (function loop() {
+  var running = false;
+  function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(loop); } }
+  // 页面切到后台就停画、切回来继续，省电（粒子本身是持续效果，前台照常飘）
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  function loop() {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = CONF.col; ctx.strokeStyle = CONF.col;
     ps.forEach(function (f, i) {
@@ -53,6 +57,8 @@
       ctx.restore();
     });
     ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
-  })();
+    if (!document.hidden) requestAnimationFrame(loop);
+    else running = false;
+  }
+  kick();
 })();

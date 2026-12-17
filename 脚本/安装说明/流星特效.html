@@ -26,7 +26,7 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
 <pre id="code">// ==UserScript==
 // @name         Via 美化 · 流星特效
 // @namespace    ym.via.beautify
-// @version      1.0.0
+// @version      1.0.1
 // @description  时不时有一颗流星斜划过屏幕，带一条渐渐变淡的尾巴。纯装饰，不挡点击、不挡滑动；和极光套里的流星是同款效果，装了极光套就不用再装这个。
 // @match        *://*/*
 // @run-at       document-end
@@ -44,8 +44,14 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
   function spawn() {
     meteors.push({ x: Math.random() * W * 0.7 + W * 0.25, y: Math.random() * H * 0.25, vx: -(5 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 1 });
   }
-  setInterval(function () { if (Math.random() &lt; 0.5 &amp;&amp; meteors.length &lt; 2) spawn(); }, 3500);
-  (function loop() {
+  var running = false;
+  function kick() { if (!running &amp;&amp; !document.hidden) { running = true; requestAnimationFrame(loop); } }
+  setInterval(function () {
+    if (document.hidden) return; // 页面切到后台就不生成、不画，省电
+    if (Math.random() &lt; 0.5 &amp;&amp; meteors.length &lt; 2) { spawn(); kick(); }
+  }, 3500);
+  document.addEventListener(&#x27;visibilitychange&#x27;, function () { if (!document.hidden &amp;&amp; meteors.length) kick(); });
+  function loop() {
     ctx.clearRect(0, 0, W, H);
     meteors = meteors.filter(function (mt) { return mt.life &gt; 0; });
     meteors.forEach(function (mt) {
@@ -56,8 +62,10 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
       ctx.moveTo(mt.x, mt.y); ctx.lineTo(mt.x - mt.vx * 12, mt.y - mt.vy * 12); ctx.stroke();
       mt.x += mt.vx; mt.y += mt.vy; mt.life -= 0.012;
     });
-    requestAnimationFrame(loop);
-  })();
+    // 没有流星在飞（或页面切到后台）就停下循环，不空转耗电；下一颗生成时再启动
+    if (meteors.length &amp;&amp; !document.hidden) requestAnimationFrame(loop);
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
 })();
 </pre>
 <script>

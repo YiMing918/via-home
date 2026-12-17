@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化 · 页面精致化（进度条+圆角阴影+细滚动条）
 // @namespace    ym.via.beautify
-// @version      1.0.0
+// @version      1.0.1
 // @description  三件套：①顶部阅读进度条，读多少走多少；②图片/视频/输入框/按钮统一圆角加淡阴影；③滚动条换成细窄半透明。对已是深色底的站不改背景，只加这三样。
 // @match        *://*/*
 // @run-at       document-end
@@ -21,7 +21,9 @@
       var max = d.scrollHeight - innerHeight;
       bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
     }
-    addEventListener('scroll', upd, { passive: true }); upd();
+    addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd, { passive: true });
+    upd(); // 装上先按当前滚动位置显示
   }
   // 2) 圆角阴影 + 3) 细滚动条
   var st = document.createElement('style');

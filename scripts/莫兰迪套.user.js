@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化大全套 · 莫兰迪套
 // @namespace    ym.via.beautify.sets
-// @version      1.0.0
+// @version      1.0.1
 // @description  莫兰迪套：不安特效，主打精致——莫兰迪粉灰配色点缀（选字高亮、链接悬停、滚动条）、图片圆角带柔光、文字渲染顺滑、阅读进度细线。安静耐看款。
 // @match        *://*/*
 // @run-at       document-end
@@ -28,10 +28,13 @@
     var bar = document.createElement('div');
     bar.style.cssText = 'position:fixed;top:0;left:0;height:2px;width:0;z-index:2147482002;pointer-events:none;background:linear-gradient(90deg,#b5838d,#cdb4db);';
     document.documentElement.appendChild(bar);
-    addEventListener('scroll', function () {
+    function upd() {
       var d = document.documentElement, max = d.scrollHeight - innerHeight;
       bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-    }, { passive: true });
+    }
+    addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd, { passive: true });
+    upd(); // 装上先按当前滚动位置显示，不等第一次滑动
   
   }
 })();

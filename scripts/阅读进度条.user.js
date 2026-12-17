@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化 · 阅读进度条
 // @namespace    ym.via.beautify
-// @version      1.0.0
+// @version      1.0.1
 // @description  屏幕最顶上加一条 3px 的细线，看长文章时读到哪儿它就走到哪儿，颜色是中性的蓝紫渐变。和页面精致化、极光套、莫兰迪套里的进度条是同类，只会生效一个，谁先装谁生效，不用操心装重了。
 // @match        *://*/*
 // @run-at       document-end
@@ -21,5 +21,6 @@
     bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
   }
   addEventListener('scroll', upd, { passive: true });
-  upd();
+  addEventListener('resize', upd, { passive: true });
+  upd(); // 装上先按当前滚动位置显示
 })();

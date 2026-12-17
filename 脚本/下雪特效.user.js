@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化 · 下雪特效
 // @namespace    ym.via.beautify
-// @version      1.0.0
+// @version      1.0.1
 // @description  全屏飘雪，雪花大小和速度随机，带轻微左右摇摆；不挡点击、不挡滑动。和樱花特效是姐妹款，二选一开。
 // @match        *://*/*
 // @run-at       document-end
@@ -22,7 +22,11 @@
     return { x: Math.random() * W, y: init ? Math.random() * H : -10, r: 1 + Math.random() * 2.6, s: 0.4 + Math.random() * 1.1, p: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.55 };
   }
   for (var i = 0; i < N; i++) flakes.push(mk(true));
-  (function loop() {
+  var running = false;
+  function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(loop); } }
+  // 页面切到后台就停画、切回来继续，省电（雪本身是持续效果，前台照常飘）
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  function loop() {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#fff';
     flakes.forEach(function (f, i) {
@@ -32,6 +36,8 @@
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
     });
     ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
-  })();
+    if (!document.hidden) requestAnimationFrame(loop);
+    else running = false;
+  }
+  kick();
 })();

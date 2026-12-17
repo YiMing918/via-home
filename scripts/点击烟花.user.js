@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Via 美化 · 点击烟花
 // @namespace    ym.via.beautify
-// @version      1.0.0
+// @version      1.0.1
 // @description  点屏幕哪里，哪里炸开一小朵彩色烟花（18 粒火花带重力散落）。不影响正常点击。
 // @match        *://*/*
 // @run-at       document-end
@@ -23,7 +23,7 @@
       var a = (Math.PI * 2 * i) / 18 + Math.random() * 0.3, v = 1.6 + Math.random() * 2.4;
       parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: col });
     }
-    if (!running) { running = true; requestAnimationFrame(loop); }
+    if (!running && !document.hidden) { running = true; requestAnimationFrame(loop); }
   }
   function loop() {
     ctx.clearRect(0, 0, W, H);
@@ -35,8 +35,12 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 7); ctx.fill();
     });
     ctx.globalAlpha = 1;
-    if (parts.length) requestAnimationFrame(loop);
-    else { running = false; ctx.clearRect(0, 0, W, H); }
+    // 没火花了（或页面切到后台）就停循环，不空转；切回前台还有火花就接着画
+    if (parts.length && !document.hidden) requestAnimationFrame(loop);
+    else { running = false; if (!parts.length) ctx.clearRect(0, 0, W, H); }
   }
   document.addEventListener('pointerdown', function (e) { boom(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && parts.length && !running) { running = true; requestAnimationFrame(loop); }
+  });
 })();

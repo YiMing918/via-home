@@ -26,7 +26,7 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
 <pre id="code">// ==UserScript==
 // @name         Via 美化大全套 · 极光套
 // @namespace    ym.via.beautify.sets
-// @version      1.0.0
+// @version      1.0.1
 // @description  极光套：缓慢流动的极光光晕（紫/绿/蓝）+ 偶尔划过的流星 + 点击星尘小爆发 + 极光渐变阅读进度条。深色浅色站都搭，强度克制不晃眼。
 // @match        *://*/*
 // @run-at       document-end
@@ -58,14 +58,25 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
   function spawnMeteor() {
     meteors.push({ x: Math.random() * W * 0.7 + W * 0.25, y: Math.random() * H * 0.25, vx: -(5 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 1 });
   }
-  setInterval(function () { if (Math.random() &lt; 0.5 &amp;&amp; meteors.length &lt; 2) spawnMeteor(); }, 3500);
+  var running = false;
+  function kick() { if (!running &amp;&amp; !document.hidden) { running = true; requestAnimationFrame(loop); } }
+  setInterval(function () {
+    if (document.hidden) return; // 页面切到后台就不生成、不画，省电
+    if (Math.random() &lt; 0.5 &amp;&amp; meteors.length &lt; 2) { spawnMeteor(); kick(); }
+  }, 3500);
+  // 切到后台：光晕动画也暂停（全屏模糊层一直动最耗电），切回来恢复
+  document.addEventListener(&#x27;visibilitychange&#x27;, function () {
+    glow.style.animationPlayState = document.hidden ? &#x27;paused&#x27; : &#x27;&#x27;;
+    if (!document.hidden &amp;&amp; (meteors.length || dust.length)) kick();
+  });
   document.addEventListener(&#x27;pointerdown&#x27;, function (e) {
     for (var i = 0; i &lt; 10; i++) {
       var a = Math.random() * 6.283, v = 0.8 + Math.random() * 1.8;
       dust.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: COL[i % 4] });
     }
+    kick();
   }, { passive: true });
-  (function loop() {
+  function loop() {
     ctx.clearRect(0, 0, W, H);
     meteors = meteors.filter(function (m) { return m.life &gt; 0; });
     meteors.forEach(function (m) {
@@ -82,18 +93,23 @@ code{word-break:break-all} .ok{color:#0a7a42;font-weight:700}
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill();
     });
     ctx.globalAlpha = 1;
-    requestAnimationFrame(loop);
-  })();
+    // 没有流星和星尘（或页面切到后台）就停下循环，不空转耗电
+    if ((meteors.length || dust.length) &amp;&amp; !document.hidden) requestAnimationFrame(loop);
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
   // 阅读进度条（极光渐变）——同类只生效一个：谁先装谁生效
   if (!window.ymBarDone) {
     window.ymBarDone = true;
     var bar = document.createElement(&#x27;div&#x27;);
     bar.style.cssText = &#x27;position:fixed;top:0;left:0;height:3px;width:0;z-index:2147482002;pointer-events:none;background:linear-gradient(90deg,#7c5cff,#2ee6a8,#37b6ff);&#x27;;
     document.documentElement.appendChild(bar);
-    addEventListener(&#x27;scroll&#x27;, function () {
+    function upd() {
       var d = document.documentElement, max = d.scrollHeight - innerHeight;
       bar.style.width = (max &gt; 0 ? (scrollY / max) * 100 : 0) + &#x27;%&#x27;;
-    }, { passive: true });
+    }
+    addEventListener(&#x27;scroll&#x27;, upd, { passive: true });
+    addEventListener(&#x27;resize&#x27;, upd, { passive: true });
+    upd(); // 装上先按当前滚动位置显示，不等第一次滑动
   
   }
 })();
